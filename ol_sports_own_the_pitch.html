@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OLÉ Sports | Own The Pitch — UAE's Premier Football & Padel Platform</title>
+
+  <!-- Google Fonts: Oswald, Montserrat & Cairo (Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ole: {
+              navy: '#0B132B',
+              navyLight: '#1C2541',
+              crimson: '#D90429',
+              crimsonDark: '#A80320',
+              emerald: '#10B981',
+              white: '#FFFFFF',
+            }
+          },
+          fontFamily: {
+            display: ['Oswald', 'Montserrat', 'Cairo', 'sans-serif'],
+            sans: ['Montserrat', 'Cairo', 'sans-serif'],
+            arabic: ['Cairo', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --ole-navy: #0B132B;
+      --ole-crimson: #D90429;
+      --ole-emerald: #10B981;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: #0B132B;
+      color: #FFFFFF;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B132B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D90429;
+      border-radius: 999px;
+    }
+
+    /* Radial Vignette Overlay */
+    .stadium-vignette {
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(11, 19, 43, 0.15) 0%,
+        rgba(11, 19, 43, 0.55) 65%,
+        rgba(11, 19, 43, 0.92) 100%
+      );
+    }
+
+    /* Glassmorphism Panels */
+    .glass-panel {
+      background: rgba(11, 19, 43, 0.58);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .glass-panel-crimson {
+      background: linear-gradient(135deg, rgba(11, 19, 43, 0.78) 0%, rgba(28, 37, 65, 0.65) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Subtle tactical grid pattern */
+    .pitch-grid-overlay {
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    /* Pulse ring for audio & live status */
+    @keyframes soundWave {
+      0%, 100% { height: 6px; }
+      50% { height: 16px; }
+    }
+    .eq-bar-1 { animation: soundWave 0.9s ease-in-out infinite; }
+    .eq-bar-2 { animation: soundWave 0.65s ease-in-out infinite 0.2s; }
+    .eq-bar-3 { animation: soundWave 0.8s ease-in-out infinite 0.35s; }
+
+    /* Arabic Typography Adjustments */
+    html[lang="ar"] .font-display-adaptive {
+      font-family: 'Cairo', sans-serif !important;
+      letter-spacing: 0 !important;
+    }
+    html[lang="ar"] body {
+      font-family: 'Cairo', sans-serif !important;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-ole-crimson selection:text-white">
+
+  <!-- =====================================================================
+       1. BACKGROUND MEDIA LAYER (VIDEO SCRUBBER + PROCEDURAL STADIUM FALLBACK)
+  ====================================================================== -->
+  <div class="fixed inset-0 w-full h-full z-0 overflow-hidden bg-ole-navy">
+    <!-- Procedural Fallback Canvas: Renders a 4-stage interactive stadium descent & OLÉ ball reveal if ole-hero.mp4 is unavailable -->
+    <canvas id="stadium-fallback-canvas" class="fixed inset-0 w-full h-full object-cover z-0"></canvas>
+
+    <!-- Primary HTML5 Video Scrubbing Target -->
+    <video
+      id="hero-video"
+      src="ole-hero.mp4"
+      muted
+      playsinline
+      preload="auto"
+      class="fixed inset-0 w-full h-full object-cover z-0 opacity-0 transition-opacity duration-500"
+    ></video>
+
+    <!-- Subtle Tactical Grid & Dark Radial Vignette Overlay for Text Legibility -->
+    <div class="fixed inset-0 pitch-grid-overlay pointer-events-none z-10"></div>
+    <div class="fixed inset-0 stadium-vignette pointer-events-none z-10"></div>
+    <div class="fixed inset-x-0 top-0 h-32 bg-gradient-to-b from-ole-navy/85 to-transparent pointer-events-none z-10"></div>
+    <div class="fixed inset-x-0 bottom-0 h-36 bg-gradient-to-t from-ole-navy/90 to-transparent pointer-events-none z-10"></div>
+  </div>
+
+  <!-- =====================================================================
+       2. MINIMAL FIXED TOP NAVBAR
+  ====================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 px-4 sm:px-8 lg:px-12 py-4 sm:py-5 transition-all duration-300">
+    <nav class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Left: Bold OLÉ Logo Badge (White, Red, Navy) -->
+      <a href="#top" class="group flex items-center gap-3 focus:outline-none" aria-label="OLÉ Sports Home">
+        <div class="relative flex items-center justify-center bg-ole-crimson text-white font-display font-bold text-xl sm:text-2xl tracking-wider px-3.5 py-1.5 rounded-xl shadow-lg shadow-ole-crimson/35 border-2 border-white/90 group-hover:scale-105 transition-transform duration-300">
+          <span>OLÉ</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ole-emerald ms-1.5 animate-pulse"></span>
+        </div>
+        <div class="hidden sm:flex flex-col">
+          <span class="text-xs font-extrabold tracking-[0.22em] text-white uppercase">SPORTS</span>
+          <span class="text-[10px] font-semibold tracking-widest text-ole-emerald uppercase" data-i18n="nav_uae">UAE ARENA NETWORK</span>
+        </div>
+      </a>
+
+      <!-- Right: Stadium Owners Link, Language Toggle, Ambient Stadium Audio Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3.5">
+        <!-- For Stadium Owners -->
+        <a
+          href="https://ole-app.ae/owners"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold tracking-wide text-white/90 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 backdrop-blur-md transition-all duration-200"
+        >
+          <span class="w-2 h-2 rounded-full bg-ole-emerald"></span>
+          <span data-i18n="nav_owners">For Stadium Owners</span>
+          <svg class="w-3.5 h-3.5 opacity-75 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+
+        <!-- Language Toggle (EN / عربي) -->
+        <button
+          id="lang-toggle-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-full text-xs font-extrabold tracking-wider bg-ole-navy/80 hover:bg-ole-crimson text-white border border-white/20 backdrop-blur-md transition-all duration-200 shadow-md cursor-pointer"
+          aria-label="Toggle Language between English and Arabic"
+        >
+          <span id="lang-toggle-label">عربي</span>
+        </button>
+
+        <!-- Subtle Ambient Stadium Audio Toggle Button -->
+        <button
+          id="audio-toggle-btn"
+          type="button"
+          class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-ole-navy/80 hover:bg-white/15 text-white border border-white/20 backdrop-blur-md transition-all duration-200 shadow-md cursor-pointer"
+          aria-label="Toggle Stadium Ambience Audio"
+          title="Stadium Ambience"
+        >
+          <div id="audio-eq" class="flex items-end gap-0.5 h-4 w-3.5 justify-center">
+            <span class="w-0.5 h-1.5 bg-white/60 rounded-full transition-all"></span>
+            <span class="w-0.5 h-1.5 bg-white/60 rounded-full transition-all"></span>
+            <span class="w-0.5 h-1.5 bg-white/60 rounded-full transition-all"></span>
+          </div>
+          <span id="audio-status-text" class="hidden sm:inline text-[11px] font-bold uppercase tracking-wider text-white/80" data-i18n="audio_off">Sound Off</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       3. VERTICAL TACTICAL PITCH PROGRESS BAR (DESKTOP)
+  ====================================================================== -->
+  <aside class="hidden lg:flex fixed right-7 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-3 pointer-events-none">
+    <span class="text-[10px] font-bold tracking-widest text-white/50 uppercase">00</span>
+    <div class="w-1 h-40 rounded-full bg-white/15 overflow-hidden relative">
+      <div id="scroll-progress-bar" class="w-full h-0 bg-gradient-to-b from-ole-emerald via-white to-ole-crimson rounded-full"></div>
+    </div>
+    <span id="scroll-percent-label" class="text-[10px] font-bold tracking-widest text-ole-emerald">0%</span>
+  </aside>
+
+  <!-- =====================================================================
+       4. SCROLL-SYNCHRONIZED CONTENT OVERLAYS (FIXED VIEWPORT STAGE)
+  ====================================================================== -->
+  <main class="fixed inset-0 z-20 pointer-events-none flex items-center justify-center px-4 sm:px-8 lg:px-14">
+
+    <!-- STAGE 1: 0% – 25% (The Arena Above) -->
+    <section
+      id="overlay-stage-1"
+      class="w-full max-w-4xl mx-auto text-center pointer-events-auto"
+    >
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel mb-5 border-ole-emerald/40">
+        <span class="w-2 h-2 rounded-full bg-ole-emerald animate-ping"></span>
+        <span class="text-xs sm:text-sm font-bold tracking-[0.2em] uppercase text-ole-emerald" data-i18n="stage1_badge">
+          DUBAI • ABU DHABI • SHARJAH
+        </span>
+      </div>
+
+      <div class="glass-panel rounded-3xl px-6 py-8 sm:px-12 sm:py-11 mx-auto max-w-3xl">
+        <h1
+          class="font-display font-display-adaptive font-bold text-5xl sm:text-7xl md:text-8xl tracking-tight text-white uppercase leading-[0.95] drop-shadow-lg"
+          data-i18n="stage1_title"
+        >
+          OWN THE PITCH
+        </h1>
+        <p
+          class="mt-4 sm:mt-5 text-base sm:text-xl md:text-2xl font-medium text-white/90 max-w-2xl mx-auto leading-relaxed"
+          data-i18n="stage1_subtitle"
+        >
+          100+ Premier Football &amp; Padel Arenas Across the UAE
+        </p>
+
+        <!-- Quick Stat Chips -->
+        <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm font-semibold text-white/80">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-ole-crimson"></span>
+            <span data-i18n="stat_1">FIFA-Grade Turf &amp; Panoramic Padel</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-ole-emerald"></span>
+            <span data-i18n="stat_2">24/7 Instant Slot Confirmation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: 30% – 55% (Instant Booking — Fixed Bottom-Left Glassmorphic Card) -->
+    <section
+      id="overlay-stage-2"
+      class="fixed bottom-8 sm:bottom-12 start-4 sm:start-10 lg:start-14 max-w-md w-[calc(100%-2rem)] opacity-0 translate-y-8 pointer-events-none"
+    >
+      <div class="glass-panel-crimson rounded-2xl p-6 sm:p-8 border-s-4 border-s-ole-crimson relative overflow-hidden">
+        <!-- Subtle Emerald Corner Glow -->
+        <div class="absolute -top-12 -right-12 w-28 h-28 bg-ole-emerald/20 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div class="flex items-center justify-between mb-3">
+          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-ole-crimson">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            <span data-i18n="stage2_tag">INSTANT RESERVATION</span>
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-ole-emerald/20 text-ole-emerald border border-ole-emerald/30" data-i18n="stage2_pill">
+            SPLIT PAY READY
+          </span>
+        </div>
+
+        <h2
+          class="font-display font-display-adaptive font-bold text-3xl sm:text-4xl text-white tracking-tight uppercase"
+          data-i18n="stage2_title"
+        >
+          Book in Seconds
+        </h2>
+
+        <p
+          class="mt-3 text-sm sm:text-base text-white/85 leading-relaxed font-normal"
+          data-i18n="stage2_desc"
+        >
+          Find top-rated turf near you, lock your slot, and split payments effortlessly.
+        </p>
+
+        <!-- Micro UI Preview Bar -->
+        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-white/75">
+          <span class="font-semibold" data-i18n="stage2_meta1">Apple Pay • Card • Wallet</span>
+          <span class="text-ole-emerald font-bold" data-i18n="stage2_meta2">0% Booking Friction</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: 60% – 80% (Competitive Edge — Fixed Bottom-Right Glassmorphic Badge) -->
+    <section
+      id="overlay-stage-3"
+      class="fixed bottom-8 sm:bottom-12 end-4 sm:end-10 lg:end-14 max-w-md w-[calc(100%-2rem)] opacity-0 translate-y-8 pointer-events-none"
+    >
+      <div class="glass-panel-crimson rounded-2xl p-6 sm:p-8 border-e-4 border-e-ole-emerald relative overflow-hidden">
+        <div class="absolute -bottom-12 -left-12 w-28 h-28 bg-ole-crimson/25 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div class="flex items-center justify-between mb-3">
+          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-ole-emerald">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+            <span data-i18n="stage3_tag">SQUAD &amp; MATCHMAKING</span>
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/10 text-white border border-white/15" data-i18n="stage3_pill">
+            PRO REFEREES
+          </span>
+        </div>
+
+        <h2
+          class="font-display font-display-adaptive font-bold text-3xl sm:text-4xl text-white tracking-tight uppercase"
+          data-i18n="stage3_title"
+        >
+          Challenge. Compete. Win.
+        </h2>
+
+        <p
+          class="mt-3 text-sm sm:text-base text-white/85 leading-relaxed font-normal"
+          data-i18n="stage3_desc"
+        >
+          Build your squad lineup, challenge rival teams, and invite official referees.
+        </p>
+
+        <!-- Tactical Lineup Mini Badges -->
+        <div class="mt-5 pt-4 border-t border-white/10 flex items-center gap-2 flex-wrap">
+          <span class="px-2.5 py-1 rounded-lg bg-ole-navy/80 border border-white/10 text-[11px] font-bold text-white/90" data-i18n="stage3_chip1">5v5 • 7v7 • 11v11</span>
+          <span class="px-2.5 py-1 rounded-lg bg-ole-navy/80 border border-white/10 text-[11px] font-bold text-white/90" data-i18n="stage3_chip2">Padel Doubles</span>
+          <span class="px-2.5 py-1 rounded-lg bg-ole-emerald/15 border border-ole-emerald/30 text-[11px] font-bold text-ole-emerald" data-i18n="stage3_chip3">UAE Leaderboards</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: 85% – 100% (The OLÉ Ball Reveal — Centered High-Impact Glassmorphic Modal) -->
+    <section
+      id="overlay-stage-4"
+      class="w-full max-w-2xl mx-auto opacity-0 scale-90 pointer-events-none"
+    >
+      <div class="glass-panel-crimson rounded-3xl p-7 sm:p-11 text-center relative overflow-hidden border border-white/20">
+        <!-- Decorative Top Accent Bar -->
+        <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-ole-navy via-ole-crimson to-ole-emerald"></div>
+
+        <!-- OLÉ Crest Emblem -->
+        <div class="mx-auto mb-5 w-16 h-16 rounded-2xl bg-ole-crimson border-2 border-white flex items-center justify-center shadow-xl shadow-ole-crimson/40">
+          <span class="font-display font-bold text-2xl text-white tracking-wider">OLÉ</span>
+        </div>
+
+        <!-- English Headline -->
+        <h2 class="font-display font-bold text-4xl sm:text-6xl text-white uppercase tracking-tight leading-none">
+          Ready to Kick Off?
+        </h2>
+
+        <!-- Arabic Sub-headline (Always preserved with dir="rtl") -->
+        <p
+          dir="rtl"
+          class="mt-4 font-arabic font-extrabold text-xl sm:text-2xl md:text-3xl text-ole-emerald leading-snug"
+        >
+          احجز ملعبك الآن وتحدى أقوى الفرق في الإمارات
+        </p>
+
+        <!-- Dual CTA Buttons -->
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <!-- Primary Crimson Button: Book a Pitch -->
+          <a
+            href="https://ole-sports.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-ole-crimson hover:bg-ole-crimsonDark text-white font-bold text-base tracking-wide shadow-lg shadow-ole-crimson/45 hover:shadow-ole-crimson/65 hover:-translate-y-0.5 transition-all duration-200"
+          >
+            <span data-i18n="cta_book">Book a Pitch</span>
+            <svg class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+            </svg>
+          </a>
+
+          <!-- Secondary Glass Button: Download OLÉ App (with iOS/Android badges) -->
+          <button
+            id="download-app-btn"
+            type="button"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-base tracking-wide border border-white/25 backdrop-blur-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+          >
+            <span data-i18n="cta_download">Download OLÉ App</span>
+            <span class="flex items-center gap-1.5 ps-2 border-s border-white/20">
+              <!-- Apple iOS SVG Icon -->
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-label="iOS">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/>
+              </svg>
+              <!-- Android SVG Icon -->
+              <svg class="w-4 h-4 fill-current text-ole-emerald" viewBox="0 0 24 24" aria-label="Android">
+                <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <!-- Mobile Stadium Owners Link inside Finale -->
+        <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-center gap-4 text-xs text-white/70">
+          <a href="https://ole-app.ae/owners" target="_blank" rel="noopener noreferrer" class="hover:text-ole-emerald underline underline-offset-4 transition-colors" data-i18n="nav_owners">
+            For Stadium Owners
+          </a>
+          <span>•</span>
+          <span>ole-sports.com</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       5. ANIMATED BOTTOM-CENTER "SCROLL TO KICK OFF" PILL INDICATOR
+  ====================================================================== -->
+  <div
+    id="scroll-cue-pill"
+    class="fixed bottom-7 left-1/2 -translate-x-1/2 z-30 pointer-events-none transition-opacity duration-300"
+  >
+    <div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full glass-panel border border-white/20 shadow-xl">
+      <span class="w-2 h-2 rounded-full bg-ole-crimson animate-ping"></span>
+      <span class="text-xs font-bold uppercase tracking-[0.18em] text-white" data-i18n="scroll_cue">
+        Scroll to Kick Off
+      </span>
+      <svg class="w-4 h-4 text-ole-emerald animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       6. APP DOWNLOAD STORE DRAWER / MODAL (NO ALERT() USED)
+  ====================================================================== -->
+  <div
+    id="app-store-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ole-navy/80 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="glass-panel-crimson rounded-3xl max-w-md w-full p-7 relative border border-white/20 shadow-2xl">
+      <button
+        id="close-modal-btn"
+        type="button"
+        class="absolute top-4 end-4 w-9 h-9 rounded-full bg-white/10 hover:bg-ole-crimson text-white flex items-center justify-center transition-colors cursor-pointer"
+        aria-label="Close App Download Modal"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-11 h-11 rounded-xl bg-ole-crimson border border-white flex items-center justify-center font-display font-bold text-lg">
+          OLÉ
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-2xl uppercase tracking-tight text-white" data-i18n="modal_title">Get the OLÉ App</h3>
+          <p class="text-xs text-ole-emerald font-semibold" data-i18n="modal_sub">Available on iOS &amp; Android in the UAE</p>
+        </div>
+      </div>
+
+      <p class="text-sm text-white/80 leading-relaxed mb-6" data-i18n="modal_desc">
+        Manage your squad, split pitch fees instantly, track match stats, and receive real-time stadium alerts.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <a
+          href="https://ole-sports.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-3 p-3.5 rounded-2xl bg-white text-ole-navy hover:bg-white/90 font-bold transition-transform hover:-translate-y-0.5"
+        >
+          <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/>
+          </svg>
+          <div class="text-start">
+            <div class="text-[10px] uppercase tracking-wider opacity-70">Download on the</div>
+            <div class="text-sm font-extrabold leading-tight">App Store</div>
+          </div>
+        </a>
+
+        <a
+          href="https://ole-sports.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-3 p-3.5 rounded-2xl bg-ole-emerald text-ole-navy hover:brightness-110 font-bold transition-transform hover:-translate-y-0.5"
+        >
+          <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24">
+            <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/>
+          </svg>
+          <div class="text-start">
+            <div class="text-[10px] uppercase tracking-wider opacity-80">Get it on</div>
+            <div class="text-sm font-extrabold leading-tight">Google Play</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       7. 500VH SCROLL CONTAINER FOR GSAP SCROLLTRIGGER SCRUBBING
+  ====================================================================== -->
+  <div id="top" class="relative w-full h-[500vh] pointer-events-none" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       8. INTERACTIVE ENGINE: GSAP SCRUBBING, PROCEDURAL CANVAS, BILINGUAL & AUDIO
+  ====================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      gsap.registerPlugin(ScrollTrigger);
+
+      /* -------------------------------------------------------------------
+         A. BILINGUAL DICTIONARY (EN / عربي)
+      ------------------------------------------------------------------- */
+      const translations = {
+        en: {
+          nav_uae: 'UAE ARENA NETWORK',
+          nav_owners: 'For Stadium Owners',
+          audio_off: 'Sound Off',
+          audio_on: 'Stadium Live',
+          stage1_badge: 'DUBAI • ABU DHABI • SHARJAH',
+          stage1_title: 'OWN THE PITCH',
+          stage1_subtitle: '100+ Premier Football & Padel Arenas Across the UAE',
+          stat_1: 'FIFA-Grade Turf & Panoramic Padel',
+          stat_2: '24/7 Instant Slot Confirmation',
+          stage2_tag: 'INSTANT RESERVATION',
+          stage2_pill: 'SPLIT PAY READY',
+          stage2_title: 'Book in Seconds',
+          stage2_desc: 'Find top-rated turf near you, lock your slot, and split payments effortlessly.',
+          stage2_meta1: 'Apple Pay • Card • Wallet',
+          stage2_meta2: '0% Booking Friction',
+          stage3_tag: 'SQUAD & MATCHMAKING',
+          stage3_pill: 'PRO REFEREES',
+          stage3_title: 'Challenge. Compete. Win.',
+          stage3_desc: 'Build your squad lineup, challenge rival teams, and invite official referees.',
+          stage3_chip1: '5v5 • 7v7 • 11v11',
+          stage3_chip2: 'Padel Doubles',
+          stage3_chip3: 'UAE Leaderboards',
+          cta_book: 'Book a Pitch',
+          cta_download: 'Download OLÉ App',
+          scroll_cue: 'Scroll to Kick Off',
+          modal_title: 'Get the OLÉ App',
+          modal_sub: 'Available on iOS & Android in the UAE',
+          modal_desc: 'Manage your squad, split pitch fees instantly, track match stats, and receive real-time stadium alerts.'
+        },
+        ar: {
+          nav_uae: 'شبكة ملاعب الإمارات',
+          nav_owners: 'لأصحاب الملاعب',
+          audio_off: 'الصوت مغلق',
+          audio_on: 'أجواء الملعب',
+          stage1_badge: 'دبي • أبوظبي • الشارقة',
+          stage1_title: 'سيطر على الملعب',
+          stage1_subtitle: 'أكثر من 100 ملعب كرة قدم وبادل بمواصفات عالمية في الإمارات',
+          stat_1: 'عشب معتمد من الفيفا وملاعب بادل بانورامية',
+          stat_2: 'تأكيد فوري للحجز على مدار الساعة',
+          stage2_tag: 'حجز فوري',
+          stage2_pill: 'تقسيم الدفع بسهولة',
+          stage2_title: 'احجز في ثوانٍ',
+          stage2_desc: 'اكتشف أفضل الملاعب القريبة منك، ثبّت موعدك، وقسّم تكلفة الحجز مع فريقك بكل سهولة.',
+          stage2_meta1: 'Apple Pay • بطاقة • محفظة',
+          stage2_meta2: 'بدون أي تعقيد',
+          stage3_tag: 'التشكيلة والتحديات',
+          stage3_pill: 'حكام معتمدون',
+          stage3_title: 'تحدَّ. نافس. انتصر.',
+          stage3_desc: 'ابنِ تشكيلة فريقك، تحدَّ الفرق المنافسة، وادعُ حكاماً رسميين لإدارة مبارياتك.',
+          stage3_chip1: '5×5 • 7×7 • 11×11',
+          stage3_chip2: 'بادل زوجي',
+          stage3_chip3: 'تصنيف فرق الإمارات',
+          cta_book: 'احجز ملعبك',
+          cta_download: 'حمّل تطبيق OLÉ',
+          scroll_cue: 'مرر للأسفل لركلة البداية',
+          modal_title: 'حمّل تطبيق OLÉ',
+          modal_sub: 'متوفر على iOS و Android في الإمارات',
+          modal_desc: 'أدر فريقك، قسّم رسوم الملعب فوراً، تابع إحصائيات المباريات، واستلم تنبيهات الملاعب مباشرة.'
+        }
+      };
+
+      let currentLang = 'en';
+      const langToggleBtn = document.getElementById('lang-toggle-btn');
+      const langToggleLabel = document.getElementById('lang-toggle-label');
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        const htmlEl = document.documentElement;
+        htmlEl.setAttribute('lang', lang);
+        htmlEl.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+        langToggleLabel.textContent = lang === 'en' ? 'عربي' : 'EN';
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (translations[lang] && translations[lang][key]) {
+            el.textContent = translations[lang][key];
+          }
+        });
+      }
+
+      langToggleBtn.addEventListener('click', () => {
+        applyLanguage(currentLang === 'en' ? 'ar' : 'en');
+      });
+
+      /* -------------------------------------------------------------------
+         B. PROCEDURAL STADIUM DESCENT CANVAS (FALLBACK WHEN MP4 IS ABSENT)
+         Renders a cinematic 4-act descent from Dubai skyline -> Stadium ->
+         Turf laser lines -> OLÉ Match Ball on the penalty spot synced to scroll!
+      ------------------------------------------------------------------- */
+      const canvas = document.getElementById('stadium-fallback-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+      let scrubProgress = 0;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        renderProceduralScene(scrubProgress);
+      });
+
+      function renderProceduralScene(p) {
+        ctx.clearRect(0, 0, width, height);
+
+        // Deep Navy Sky Gradient
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, height);
+        skyGrad.addColorStop(0, '#060B19');
+        skyGrad.addColorStop(0.55, '#0B132B');
+        skyGrad.addColorStop(1, '#102A2E');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        const cx = width / 2;
+        const cy = height / 2;
+
+        // Stadium Floodlight Beams (Intense at 0-35%, bokeh at 85-100%)
+        const beamAlpha = Math.max(0.12, 0.55 - p * 0.35);
+        for (let i = -3; i <= 3; i++) {
+          const angle = i * 0.22 + Math.sin(p * 3) * 0.04;
+          ctx.save();
+          ctx.translate(cx + i * (width * 0.14), height * 0.18);
+          ctx.rotate(angle);
+          const cone = ctx.createLinearGradient(0, 0, 0, height * 0.75);
+          cone.addColorStop(0, `rgba(255, 255, 255, ${beamAlpha})`);
+          cone.addColorStop(0.6, `rgba(16, 185, 129, ${beamAlpha * 0.25})`);
+          cone.addColorStop(1, 'rgba(11, 19, 43, 0)');
+          ctx.fillStyle = cone;
+          ctx.beginPath();
+          ctx.moveTo(-25, 0);
+          ctx.lineTo(25, 0);
+          ctx.lineTo(180 + p * 120, height * 0.75);
+          ctx.lineTo(-180 - p * 120, height * 0.75);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Perspective Turf Horizon & Tactical Pitch Lines (Zooms in with scroll)
+        const horizonY = height * (0.48 - p * 0.14);
+        const turfGrad = ctx.createLinearGradient(0, horizonY, 0, height);
+        turfGrad.addColorStop(0, '#062B22');
+        turfGrad.addColorStop(0.45, '#0A4D38');
+        turfGrad.addColorStop(1, '#0F6B4B');
+        ctx.fillStyle = turfGrad;
+        ctx.fillRect(0, horizonY, width, height - horizonY);
+
+        // Tactical Glowing Pitch Lines (Strongest in 30%-80%)
+        const lineGlow = Math.sin(Math.min(1, p * 1.15) * Math.PI) * 0.55 + 0.15;
+        ctx.strokeStyle = `rgba(16, 185, 129, ${lineGlow})`;
+        ctx.lineWidth = 2;
+
+        // Perspective converging lines
+        const numLines = 9;
+        for (let i = -numLines; i <= numLines; i++) {
+          ctx.beginPath();
+          ctx.moveTo(cx + i * 35, horizonY);
+          ctx.lineTo(cx + i * (160 + p * 260), height);
+          ctx.stroke();
+        }
+
+        // Center Circle & Penalty Box Projection
+        ctx.save();
+        ctx.translate(cx, horizonY + (height - horizonY) * (0.42 + p * 0.18));
+        ctx.scale(1 + p * 1.3, 0.36 + p * 0.24);
+        ctx.strokeStyle = `rgba(255, 255, 255, ${0.28 + lineGlow * 0.45})`;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(0, 0, Math.min(width, height) * 0.24, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // Final Stage (75% - 100%): OLÉ Hero Match Ball Rising onto the Spot
+        if (p > 0.72) {
+          const ballT = Math.min(1, (p - 0.72) / 0.28);
+          const easeOut = 1 - Math.pow(1 - ballT, 3);
+          const ballRadius = Math.min(width, height) * 0.17 * easeOut;
+          const ballY = cy + (1 - easeOut) * 140 + 40;
+
+          // Stadium Bokeh Lights behind ball
+          const bokehPositions = [-0.36, -0.22, -0.08, 0.08, 0.22, 0.36];
+          bokehPositions.forEach((bx, idx) => {
+            ctx.beginPath();
+            ctx.arc(cx + bx * width, height * 0.25 + (idx % 2) * 28, 22 * easeOut, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${0.22 * easeOut})`;
+            ctx.fill();
+          });
+
+          // Ground Shadow
+          ctx.beginPath();
+          ctx.ellipse(cx, ballY + ballRadius * 0.95, ballRadius * 1.15, ballRadius * 0.28, 0, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(0, 0, 0, ${0.65 * easeOut})`;
+          ctx.fill();
+
+          // Ball Sphere
+          const ballGrad = ctx.createRadialGradient(
+            cx - ballRadius * 0.3,
+            ballY - ballRadius * 0.3,
+            ballRadius * 0.1,
+            cx,
+            ballY,
+            ballRadius
+          );
+          ballGrad.addColorStop(0, '#FFFFFF');
+          ballGrad.addColorStop(0.75, '#E2E8F0');
+          ballGrad.addColorStop(1, '#64748B');
+          ctx.beginPath();
+          ctx.arc(cx, ballY, ballRadius, 0, Math.PI * 2);
+          ctx.fillStyle = ballGrad;
+          ctx.fill();
+
+          // Crimson & Navy Dynamic Ribbons on Ball
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, ballY, ballRadius, 0, Math.PI * 2);
+          ctx.clip();
+
+          ctx.strokeStyle = '#D90429';
+          ctx.lineWidth = ballRadius * 0.16;
+          ctx.beginPath();
+          ctx.arc(cx - ballRadius * 0.65, ballY, ballRadius * 0.85, -0.8, 0.8);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#0B132B';
+          ctx.lineWidth = ballRadius * 0.12;
+          ctx.beginPath();
+          ctx.arc(cx + ballRadius * 0.65, ballY, ballRadius * 0.85, Math.PI - 0.8, Math.PI + 0.8);
+          ctx.stroke();
+
+          // Center Crimson OLÉ Crest on Ball
+          ctx.beginPath();
+          ctx.arc(cx, ballY, ballRadius * 0.34, 0, Math.PI * 2);
+          ctx.fillStyle = '#D90429';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.stroke();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = `900 ${Math.max(12, Math.floor(ballRadius * 0.26))}px Oswald, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('OLÉ', cx, ballY + 1);
+          ctx.restore();
+        }
+      }
+
+      renderProceduralScene(0);
+
+      /* -------------------------------------------------------------------
+         C. VIDEO SCRUBBING ENGINE (GSAP SCROLLTRIGGER + SMOOTH SCRUB: 0.8)
+      ------------------------------------------------------------------- */
+      const video = document.getElementById('hero-video');
+      let videoReady = false;
+
+      function enableVideoLayer() {
+        if (video.duration && !isNaN(video.duration)) {
+          videoReady = true;
+          video.classList.remove('opacity-0');
+          video.classList.add('opacity-100');
+          // Prime iOS/Safari video decoding
+          video.pause();
+        }
+      }
+
+      video.addEventListener('loadedmetadata', enableVideoLayer);
+      video.addEventListener('canplay', enableVideoLayer);
+      if (video.readyState >= 1) enableVideoLayer();
+
+      // Master ScrollTrigger Timeline (500vh container, smooth scrub: 0.8)
+      const videoState = { progress: 0 };
+      const scrollCuePill = document.getElementById('scroll-cue-pill');
+      const progressBar = document.getElementById('scroll-progress-bar');
+      const percentLabel = document.getElementById('scroll-percent-label');
+
+      gsap.to(videoState, {
+        progress: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#top',
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.8,
+          onUpdate: (self) => {
+            const p = self.progress;
+            scrubProgress = p;
+
+            // Update Vertical Pitch Progress Indicator
+            if (progressBar) progressBar.style.height = `${(p * 100).toFixed(1)}%`;
+            if (percentLabel) percentLabel.textContent = `${Math.round(p * 100)}%`;
+
+            // Fade out "Scroll to Kick Off" pill as soon as scrolling starts
+            if (p > 0.015) {
+              scrollCuePill.style.opacity = '0';
+              scrollCuePill.style.transform = 'translate(-50%, 14px)';
+            } else {
+              scrollCuePill.style.opacity = '1';
+              scrollCuePill.style.transform = 'translate(-50%, 0)';
+            }
+
+            // Always update fallback canvas smoothly
+            renderProceduralScene(p);
+          }
+        },
+        onUpdate: () => {
+          // Bind interpolated progress directly to video.currentTime without stuttering
+          if (videoReady && video.duration) {
+            const targetTime = Math.min(video.duration - 0.01, Math.max(0, videoState.progress * video.duration));
+            if (Math.abs(video.currentTime - targetTime) > 0.01) {
+              try {
+                video.currentTime = targetTime;
+              } catch (e) {
+                // Ignore seek exceptions while buffering
+              }
+            }
+          }
+        }
+      });
+
+      /* -------------------------------------------------------------------
+         D. SCROLL-SYNCHRONIZED CONTENT OVERLAYS TIMELINE
+         0% - 25%  : Stage 1 (The Arena Above)
+         30% - 55% : Stage 2 (Instant Booking)
+         60% - 80% : Stage 3 (Competitive Edge)
+         85% - 100%: Stage 4 (The OLÉ Ball Reveal)
+      ------------------------------------------------------------------- */
+      const overlayTL = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#top',
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.8
+        }
+      });
+
+      // Stage 1: Visible at 0%, fades out cleanly by 25%
+      overlayTL
+        .fromTo('#overlay-stage-1',
+          { opacity: 1, y: 0, scale: 1 },
+          { opacity: 1, y: 0, scale: 1, duration: 18 },
+          0
+        )
+        .to('#overlay-stage-1',
+          { opacity: 0, y: -36, scale: 0.96, pointerEvents: 'none', duration: 7 },
+          18
+        );
+
+      // Stage 2: Enters at 30%, holds, fades out at 55%
+      overlayTL
+        .fromTo('#overlay-stage-2',
+          { opacity: 0, y: 32, pointerEvents: 'none' },
+          { opacity: 1, y: 0, pointerEvents: 'auto', duration: 6 },
+          30
+        )
+        .to('#overlay-stage-2',
+          { opacity: 0, y: -24, pointerEvents: 'none', duration: 6 },
+          49
+        );
+
+      // Stage 3: Enters at 60%, holds, fades out at 80%
+      overlayTL
+        .fromTo('#overlay-stage-3',
+          { opacity: 0, y: 32, pointerEvents: 'none' },
+          { opacity: 1, y: 0, pointerEvents: 'auto', duration: 6 },
+          60
+        )
+        .to('#overlay-stage-3',
+          { opacity: 0, y: -24, pointerEvents: 'none', duration: 5 },
+          75
+        );
+
+      // Stage 4: Enters smoothly at 85% -> 100% (scale: 0.9 -> 1, opacity: 0 -> 1)
+      overlayTL
+        .fromTo('#overlay-stage-4',
+          { opacity: 0, scale: 0.9, y: 24, pointerEvents: 'none' },
+          { opacity: 1, scale: 1, y: 0, pointerEvents: 'auto', ease: 'power2.out', duration: 10 },
+          85
+        )
+        .to('#overlay-stage-4',
+          { opacity: 1, scale: 1, duration: 5 },
+          95
+        );
+
+      /* -------------------------------------------------------------------
+         E. APP STORE DOWNLOAD MODAL INTERACTIONS
+      ------------------------------------------------------------------- */
+      const downloadBtn = document.getElementById('download-app-btn');
+      const appStoreModal = document.getElementById('app-store-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+
+      downloadBtn.addEventListener('click', () => {
+        appStoreModal.classList.remove('hidden');
+        appStoreModal.classList.add('flex');
+      });
+
+      closeModalBtn.addEventListener('click', () => {
+        appStoreModal.classList.add('hidden');
+        appStoreModal.classList.remove('flex');
+      });
+
+      appStoreModal.addEventListener('click', (e) => {
+        if (e.target === appStoreModal) {
+          appStoreModal.classList.add('hidden');
+          appStoreModal.classList.remove('flex');
+        }
+      });
+
+      /* -------------------------------------------------------------------
+         F. AMBIENT STADIUM AUDIO SYNTHESIZER (WEB AUDIO API - NO EXTERNAL URLS)
+      ------------------------------------------------------------------- */
+      const audioToggleBtn = document.getElementById('audio-toggle-btn');
+      const audioEq = document.getElementById('audio-eq');
+      const audioStatusText = document.getElementById('audio-status-text');
+      let audioCtx = null;
+      let masterGain = null;
+      let isAudioPlaying = false;
+
+      function initStadiumAmbience() {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+
+        // Create Pink/Brown Noise for warm distant stadium crowd murmur
+        const bufferSize = 2 * audioCtx.sampleRate;
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let lastOut = 0.0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          output[i] = (lastOut + (0.02 * white)) / 1.02;
+          lastOut = output[i];
+          output[i] *= 2.8;
+        }
+
+        const crowdSource = audioCtx.createBufferSource();
+        crowdSource.buffer = noiseBuffer;
+        crowdSource.loop = true;
+
+        // Bandpass filter to sculpt stadium roar warmth
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 340;
+        filter.Q.value = 0.7;
+
+        // Subtle LFO modulation for natural crowd swell
+        const lfo = audioCtx.createOscillator();
+        const lfoGain = audioCtx.createGain();
+        lfo.frequency.value = 0.18;
+        lfoGain.gain.value = 90;
+        lfo.connect(lfoGain);
+        lfoGain.connect(filter.frequency);
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+
+        crowdSource.connect(filter);
+        filter.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+
+        crowdSource.start();
+        lfo.start();
+      }
+
+      audioToggleBtn.addEventListener('click', () => {
+        if (!audioCtx) {
+          initStadiumAmbience();
+        }
+
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        isAudioPlaying = !isAudioPlaying;
+        const bars = audioEq.querySelectorAll('span');
+
+        if (isAudioPlaying) {
+          masterGain.gain.exponentialRampToValueAtTime(0.16, audioCtx.currentTime + 0.8);
+          bars[0].className = 'w-0.5 bg-ole-emerald rounded-full eq-bar-1';
+          bars[1].className = 'w-0.5 bg-ole-emerald rounded-full eq-bar-2';
+          bars[2].className = 'w-0.5 bg-ole-emerald rounded-full eq-bar-3';
+          audioStatusText.setAttribute('data-i18n', 'audio_on');
+          audioStatusText.textContent = translations[currentLang].audio_on;
+          audioStatusText.classList.replace('text-white/80', 'text-ole-emerald');
+        } else {
+          masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.5);
+          bars.forEach(b => {
+            b.className = 'w-0.5 h-1.5 bg-white/60 rounded-full transition-all';
+          });
+          audioStatusText.setAttribute('data-i18n', 'audio_off');
+          audioStatusText.textContent = translations[currentLang].audio_off;
+          audioStatusText.classList.replace('text-ole-emerald', 'text-white/80');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
