@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OLÉ Sports | Own The Pitch — UAE's Premier Football & Padel Platform</title>
 
+  <!-- Preload Hero Poster & Video for Instant First Paint -->
+  <link rel="preload" as="image" href="assets/brand/hero-poster.jpg" />
+  <link rel="preload" as="video" href="ole-hero.mp4" type="video/mp4" />
+
   <!-- Google Fonts: Oswald, Montserrat & Cairo (Arabic) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -131,8 +135,19 @@
        1. BACKGROUND MEDIA LAYER (VIDEO SCRUBBER + PROCEDURAL STADIUM FALLBACK)
   ====================================================================== -->
   <div class="fixed inset-0 w-full h-full z-0 overflow-hidden bg-ole-navy">
-    <!-- Procedural Fallback Canvas: Renders a 4-stage interactive stadium descent & OLÉ ball reveal if ole-hero.mp4 is unavailable -->
-    <canvas id="stadium-fallback-canvas" class="fixed inset-0 w-full h-full object-cover z-0"></canvas>
+    <!-- Instant First-Paint Poster Frame (eliminates initial load flash/delay) -->
+    <img
+      id="hero-poster-img"
+      src="assets/brand/hero-poster.jpg"
+      alt=""
+      aria-hidden="true"
+      fetchpriority="high"
+      decoding="sync"
+      class="fixed inset-0 w-full h-full object-cover z-0"
+    />
+
+    <!-- Procedural Fallback Canvas: Shown only if ole-hero.mp4 fails to load -->
+    <canvas id="stadium-fallback-canvas" class="fixed inset-0 w-full h-full object-cover z-0 hidden"></canvas>
 
     <!-- Primary HTML5 Video Scrubbing Target -->
     <video
@@ -142,8 +157,9 @@
       playsinline
       webkit-playsinline
       preload="auto"
+      poster="assets/brand/hero-poster.jpg"
       disablepictureinpicture
-      class="fixed inset-0 w-full h-full object-cover z-0 opacity-0 transition-opacity duration-500"
+      class="fixed inset-0 w-full h-full object-cover z-0 opacity-0 transition-opacity duration-300"
     >
       <source src="ole-hero.mp4" type="video/mp4" />
     </video>
@@ -855,22 +871,35 @@
         }
       }
 
-      renderProceduralScene(0);
+      // Procedural scene is drawn only if video fails to load
 
       /* -------------------------------------------------------------------
          C. VIDEO SCRUBBING ENGINE (GSAP SCROLLTRIGGER + SMOOTH SCRUB: 0.8)
       ------------------------------------------------------------------- */
       const video = document.getElementById('hero-video');
+      const heroPosterImg = document.getElementById('hero-poster-img');
       video.muted = true;
       video.defaultMuted = true;
       video.playsInline = true;
 
       let videoReady = false;
+      let videoFailed = false;
       let videoPrimed = false;
       let primingInFlight = false;
       let loadRequested = false;
       let pendingSeekTime = null;
       const videoState = { progress: 0 };
+
+      function showProceduralFallback() {
+        videoFailed = true;
+        canvas.classList.remove('hidden');
+        if (heroPosterImg) heroPosterImg.classList.add('hidden');
+        renderProceduralScene(scrubProgress);
+      }
+
+      video.addEventListener('error', showProceduralFallback);
+      const videoSource = video.querySelector('source');
+      if (videoSource) videoSource.addEventListener('error', showProceduralFallback);
 
       function syncVideoToProgress() {
         if (!videoReady || !video.duration) return;
@@ -983,8 +1012,10 @@
               scrollCuePill.style.transform = 'translate(-50%, 0)';
             }
 
-            // Always update fallback canvas smoothly
-            renderProceduralScene(p);
+            // Only redraw procedural fallback canvas if video failed to load
+            if (videoFailed) {
+              renderProceduralScene(p);
+            }
           }
         },
         onUpdate: syncVideoToProgress
