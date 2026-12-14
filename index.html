@@ -18,11 +18,11 @@
         extend: {
           colors: {
             ole: {
-              navy: '#14345D',
-              navyDeep: '#0D2340',
-              blue: '#015A9E',
-              cyan: '#60C2E7',
-              ice: '#A2E0EF',
+              navy: '#0B132B',
+              navyLight: '#1C2541',
+              crimson: '#D90429',
+              crimsonDark: '#A80320',
+              emerald: '#10B981',
               white: '#FFFFFF',
             }
           },
@@ -42,10 +42,9 @@
 
   <style>
     :root {
-      --ole-navy: #14345D;
-      --ole-blue: #015A9E;
-      --ole-cyan: #60C2E7;
-      --ole-ice: #A2E0EF;
+      --ole-navy: #0B132B;
+      --ole-crimson: #D90429;
+      --ole-emerald: #10B981;
     }
 
     * {
@@ -53,7 +52,7 @@
     }
 
     html, body {
-      background-color: #14345D;
+      background-color: #0B132B;
       color: #FFFFFF;
       overflow-x: hidden;
       margin: 0;
@@ -65,10 +64,10 @@
       width: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #14345D;
+      background: #0B132B;
     }
     ::-webkit-scrollbar-thumb {
-      background: #60C2E7;
+      background: #D90429;
       border-radius: 999px;
     }
 
@@ -76,27 +75,27 @@
     .stadium-vignette {
       background: radial-gradient(
         circle at 50% 50%,
-        rgba(20, 52, 93, 0.16) 0%,
-        rgba(20, 52, 93, 0.56) 65%,
-        rgba(13, 35, 64, 0.92) 100%
+        rgba(11, 19, 43, 0.15) 0%,
+        rgba(11, 19, 43, 0.55) 65%,
+        rgba(11, 19, 43, 0.92) 100%
       );
     }
 
     /* Glassmorphism Panels */
     .glass-panel {
-      background: rgba(20, 52, 93, 0.62);
+      background: rgba(11, 19, 43, 0.58);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(162, 224, 239, 0.22);
-      box-shadow: 0 24px 60px -12px rgba(5, 18, 38, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.65);
     }
 
-    .glass-panel-brand {
-      background: linear-gradient(135deg, rgba(20, 52, 93, 0.84) 0%, rgba(1, 90, 158, 0.66) 100%);
+    .glass-panel-crimson {
+      background: linear-gradient(135deg, rgba(11, 19, 43, 0.78) 0%, rgba(28, 37, 65, 0.65) 100%);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(96, 194, 231, 0.28);
-      box-shadow: 0 25px 50px -12px rgba(5, 18, 38, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
     }
 
     /* Subtle tactical grid pattern */
@@ -126,7 +125,7 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-ole-cyan selection:text-ole-navy">
+<body class="antialiased selection:bg-ole-crimson selection:text-white">
 
   <!-- =====================================================================
        1. BACKGROUND MEDIA LAYER (VIDEO SCRUBBER + PROCEDURAL STADIUM FALLBACK)
@@ -161,14 +160,15 @@
   ====================================================================== -->
   <header class="fixed top-0 inset-x-0 z-50 px-4 sm:px-8 lg:px-12 py-4 sm:py-5 transition-all duration-300">
     <nav class="max-w-7xl mx-auto flex items-center justify-between">
-      <!-- Left: Official OLÉ Logo -->
+      <!-- Left: Bold OLÉ Logo Badge (Official White Logo on Crimson/Navy) -->
       <a href="#top" class="group flex items-center gap-3 focus:outline-none" aria-label="OLÉ Sports Home">
-        <div class="relative flex items-center justify-center bg-gradient-to-br from-ole-blue to-ole-navy px-3 py-1.5 rounded-xl shadow-lg shadow-ole-blue/40 border border-ole-cyan/45 group-hover:scale-105 transition-transform duration-300">
+        <div class="relative flex items-center justify-center bg-ole-crimson px-3 py-1.5 rounded-xl shadow-lg shadow-ole-crimson/35 border-2 border-white/90 group-hover:scale-105 transition-transform duration-300">
           <img src="assets/brand/ole-logo-white.png" alt="OLÉ Logo" class="h-7 sm:h-8 w-auto object-contain" />
+          <span class="w-1.5 h-1.5 rounded-full bg-ole-emerald ms-1.5 animate-pulse"></span>
         </div>
         <div class="hidden sm:flex flex-col">
           <span class="text-xs font-extrabold tracking-[0.22em] text-white uppercase">SPORTS</span>
-          <span class="text-[10px] font-semibold tracking-widest text-ole-cyan uppercase" data-i18n="nav_uae">UAE ARENA NETWORK</span>
+          <span class="text-[10px] font-semibold tracking-widest text-ole-emerald uppercase" data-i18n="nav_uae">UAE ARENA NETWORK</span>
         </div>
       </a>
 
@@ -177,9 +177,9 @@
         <!-- For Stadium Owners -->
         <a
           href="owners.html"
-          class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold tracking-wide text-white/90 hover:text-white bg-ole-blue/35 hover:bg-ole-blue/60 border border-ole-cyan/35 backdrop-blur-md transition-all duration-200"
+          class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold tracking-wide text-white/90 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 backdrop-blur-md transition-all duration-200"
         >
-          <span class="w-2 h-2 rounded-full bg-ole-cyan"></span>
+          <span class="w-2 h-2 rounded-full bg-ole-emerald"></span>
           <span data-i18n="nav_owners">For Stadium Owners</span>
           <svg class="w-3.5 h-3.5 opacity-75 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
@@ -190,7 +190,7 @@
         <button
           id="lang-toggle-btn"
           type="button"
-          class="px-3.5 py-2 rounded-full text-xs font-extrabold tracking-wider bg-ole-navy/85 hover:bg-ole-blue text-white border border-ole-cyan/35 backdrop-blur-md transition-all duration-200 shadow-md cursor-pointer"
+          class="px-3.5 py-2 rounded-full text-xs font-extrabold tracking-wider bg-ole-navy/80 hover:bg-ole-crimson text-white border border-white/20 backdrop-blur-md transition-all duration-200 shadow-md cursor-pointer"
           aria-label="Toggle Language between English and Arabic"
         >
           <span id="lang-toggle-label">عربي</span>
@@ -219,11 +219,11 @@
        3. VERTICAL TACTICAL PITCH PROGRESS BAR (DESKTOP)
   ====================================================================== -->
   <aside class="hidden lg:flex fixed right-7 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-3 pointer-events-none">
-    <span class="text-[10px] font-bold tracking-widest text-ole-ice/70 uppercase">00</span>
+    <span class="text-[10px] font-bold tracking-widest text-white/50 uppercase">00</span>
     <div class="w-1 h-40 rounded-full bg-white/15 overflow-hidden relative">
-      <div id="scroll-progress-bar" class="w-full h-0 bg-gradient-to-b from-ole-ice via-ole-cyan to-ole-blue rounded-full"></div>
+      <div id="scroll-progress-bar" class="w-full h-0 bg-gradient-to-b from-ole-emerald via-white to-ole-crimson rounded-full"></div>
     </div>
-    <span id="scroll-percent-label" class="text-[10px] font-bold tracking-widest text-ole-cyan">0%</span>
+    <span id="scroll-percent-label" class="text-[10px] font-bold tracking-widest text-ole-emerald">0%</span>
   </aside>
 
   <!-- =====================================================================
@@ -236,9 +236,9 @@
       id="overlay-stage-1"
       class="w-full max-w-4xl mx-auto text-center pointer-events-auto"
     >
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel mb-5 border-ole-cyan/40">
-        <span class="w-2 h-2 rounded-full bg-ole-cyan animate-ping"></span>
-        <span class="text-xs sm:text-sm font-bold tracking-[0.2em] uppercase text-ole-ice" data-i18n="stage1_badge">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel mb-5 border-ole-emerald/40">
+        <span class="w-2 h-2 rounded-full bg-ole-emerald animate-ping"></span>
+        <span class="text-xs sm:text-sm font-bold tracking-[0.2em] uppercase text-ole-emerald" data-i18n="stage1_badge">
           DUBAI • ABU DHABI • SHARJAH
         </span>
       </div>
@@ -258,13 +258,13 @@
         </p>
 
         <!-- Quick Stat Chips -->
-        <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm font-semibold text-ole-ice/90">
+        <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm font-semibold text-white/80">
           <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-ole-blue"></span>
+            <span class="w-2 h-2 rounded-full bg-ole-crimson"></span>
             <span data-i18n="stat_1">FIFA-Grade Turf &amp; Panoramic Padel</span>
           </div>
           <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-ole-cyan"></span>
+            <span class="w-2 h-2 rounded-full bg-ole-emerald"></span>
             <span data-i18n="stat_2">24/7 Instant Slot Confirmation</span>
           </div>
         </div>
@@ -276,18 +276,18 @@
       id="overlay-stage-2"
       class="fixed bottom-8 sm:bottom-12 start-4 sm:start-10 lg:start-14 max-w-md w-[calc(100%-2rem)] opacity-0 translate-y-8 pointer-events-none"
     >
-      <div class="glass-panel-brand rounded-2xl p-6 sm:p-8 border-s-4 border-s-ole-cyan relative overflow-hidden">
-        <!-- Subtle Cyan Corner Glow -->
-        <div class="absolute -top-12 -right-12 w-28 h-28 bg-ole-cyan/25 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="glass-panel-crimson rounded-2xl p-6 sm:p-8 border-s-4 border-s-ole-crimson relative overflow-hidden">
+        <!-- Subtle Emerald Corner Glow -->
+        <div class="absolute -top-12 -right-12 w-28 h-28 bg-ole-emerald/20 rounded-full blur-2xl pointer-events-none"></div>
 
         <div class="flex items-center justify-between mb-3">
-          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-ole-cyan">
+          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-ole-crimson">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
             </svg>
             <span data-i18n="stage2_tag">INSTANT RESERVATION</span>
           </span>
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-ole-cyan/20 text-ole-ice border border-ole-cyan/35" data-i18n="stage2_pill">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-ole-emerald/20 text-ole-emerald border border-ole-emerald/30" data-i18n="stage2_pill">
             SPLIT PAY READY
           </span>
         </div>
@@ -309,7 +309,7 @@
         <!-- Micro UI Preview Bar -->
         <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-white/75">
           <span class="font-semibold" data-i18n="stage2_meta1">Apple Pay • Card • Wallet</span>
-          <span class="text-ole-ice font-bold" data-i18n="stage2_meta2">0% Booking Friction</span>
+          <span class="text-ole-emerald font-bold" data-i18n="stage2_meta2">0% Booking Friction</span>
         </div>
       </div>
     </section>
@@ -319,11 +319,11 @@
       id="overlay-stage-3"
       class="fixed bottom-8 sm:bottom-12 end-4 sm:end-10 lg:end-14 max-w-md w-[calc(100%-2rem)] opacity-0 translate-y-8 pointer-events-none"
     >
-      <div class="glass-panel-brand rounded-2xl p-6 sm:p-8 border-e-4 border-e-ole-ice relative overflow-hidden">
-        <div class="absolute -bottom-12 -left-12 w-28 h-28 bg-ole-blue/35 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="glass-panel-crimson rounded-2xl p-6 sm:p-8 border-e-4 border-e-ole-emerald relative overflow-hidden">
+        <div class="absolute -bottom-12 -left-12 w-28 h-28 bg-ole-crimson/25 rounded-full blur-2xl pointer-events-none"></div>
 
         <div class="flex items-center justify-between mb-3">
-          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-ole-ice">
+          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-ole-emerald">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
             </svg>
@@ -350,9 +350,9 @@
 
         <!-- Tactical Lineup Mini Badges -->
         <div class="mt-5 pt-4 border-t border-white/10 flex items-center gap-2 flex-wrap">
-          <span class="px-2.5 py-1 rounded-lg bg-ole-navy/85 border border-white/15 text-[11px] font-bold text-white/90" data-i18n="stage3_chip1">5v5 • 7v7 • 11v11</span>
-          <span class="px-2.5 py-1 rounded-lg bg-ole-navy/85 border border-white/15 text-[11px] font-bold text-white/90" data-i18n="stage3_chip2">Padel Doubles</span>
-          <span class="px-2.5 py-1 rounded-lg bg-ole-cyan/20 border border-ole-cyan/35 text-[11px] font-bold text-ole-ice" data-i18n="stage3_chip3">UAE Leaderboards</span>
+          <span class="px-2.5 py-1 rounded-lg bg-ole-navy/80 border border-white/10 text-[11px] font-bold text-white/90" data-i18n="stage3_chip1">5v5 • 7v7 • 11v11</span>
+          <span class="px-2.5 py-1 rounded-lg bg-ole-navy/80 border border-white/10 text-[11px] font-bold text-white/90" data-i18n="stage3_chip2">Padel Doubles</span>
+          <span class="px-2.5 py-1 rounded-lg bg-ole-emerald/15 border border-ole-emerald/30 text-[11px] font-bold text-ole-emerald" data-i18n="stage3_chip3">UAE Leaderboards</span>
         </div>
       </div>
     </section>
@@ -362,12 +362,12 @@
       id="overlay-stage-4"
       class="w-full max-w-3xl mx-auto opacity-0 scale-90 pointer-events-none"
     >
-      <div class="glass-panel-brand rounded-3xl p-5 sm:p-9 text-center relative overflow-hidden border border-ole-cyan/30">
+      <div class="glass-panel-crimson rounded-3xl p-5 sm:p-9 text-center relative overflow-hidden border border-white/20">
         <!-- Decorative Top Accent Bar -->
-        <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-ole-navy via-ole-blue via-ole-cyan to-ole-ice"></div>
+        <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-ole-navy via-ole-crimson to-ole-emerald"></div>
 
-        <!-- Official OLÉ Logo Crest -->
-        <div class="mx-auto mb-3 sm:mb-4 w-28 h-14 rounded-2xl bg-gradient-to-br from-ole-blue to-ole-navy border border-ole-cyan/45 flex items-center justify-center shadow-xl shadow-ole-blue/40 px-3">
+        <!-- OLÉ Crest Emblem -->
+        <div class="mx-auto mb-3 sm:mb-4 w-28 h-14 rounded-2xl bg-ole-crimson border-2 border-white flex items-center justify-center shadow-xl shadow-ole-crimson/40 px-3">
           <img src="assets/brand/ole-logo-white.png" alt="OLÉ Logo" class="h-9 w-auto object-contain" />
         </div>
 
@@ -381,7 +381,7 @@
 
         <!-- Sub-headline -->
         <p
-          class="mt-2.5 text-sm sm:text-base font-medium text-ole-ice"
+          class="mt-2.5 text-sm sm:text-base font-medium text-ole-emerald"
           data-i18n="stage4_subtitle"
         >
           Choose how you want to experience OLÉ Sports in the UAE
@@ -392,14 +392,14 @@
           <!-- Option 1: I am the Owner -->
           <a
             href="owners.html"
-            class="group relative flex flex-col justify-between rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-ole-blue/65 via-ole-navy/95 to-ole-navyDeep border border-ole-cyan/45 hover:border-ole-ice shadow-lg hover:shadow-ole-cyan/25 hover:-translate-y-1 transition-all duration-200"
+            class="group relative flex flex-col justify-between rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-emerald-950/90 via-ole-navy/90 to-ole-navyLight/90 border border-ole-emerald/45 hover:border-ole-emerald shadow-lg hover:shadow-ole-emerald/25 hover:-translate-y-1 transition-all duration-200"
           >
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-ole-cyan/20 text-ole-ice border border-ole-cyan/40" data-i18n="role_owner_badge">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-ole-emerald/20 text-ole-emerald border border-ole-emerald/35" data-i18n="role_owner_badge">
                   STADIUM &amp; CLUBS
                 </span>
-                <span class="w-9 h-9 rounded-xl bg-ole-cyan/15 border border-ole-cyan/35 flex items-center justify-center text-ole-ice group-hover:bg-ole-cyan group-hover:text-ole-navy transition-colors">
+                <span class="w-9 h-9 rounded-xl bg-ole-emerald/15 border border-ole-emerald/30 flex items-center justify-center text-ole-emerald group-hover:bg-ole-emerald group-hover:text-ole-navy transition-colors">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
                   </svg>
@@ -412,7 +412,7 @@
                 Manage pitches, live bookings, empty-slot sharing, finance, promotions, staff &amp; analytics.
               </p>
             </div>
-            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-ole-ice">
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-ole-emerald">
               <span data-i18n="role_owner_cta">Explore Owner Guide</span>
               <svg class="w-4 h-4 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
@@ -423,14 +423,14 @@
           <!-- Option 2: I am a Player -->
           <a
             href="players.html"
-            class="group relative flex flex-col justify-between rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-ole-navyDeep via-ole-navy/95 to-ole-blue/45 border border-ole-ice/35 hover:border-ole-cyan shadow-lg hover:shadow-ole-blue/35 hover:-translate-y-1 transition-all duration-200"
+            class="group relative flex flex-col justify-between rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-rose-950/75 via-ole-navy/90 to-ole-navyLight/90 border border-ole-crimson/45 hover:border-ole-crimson shadow-lg hover:shadow-ole-crimson/25 hover:-translate-y-1 transition-all duration-200"
           >
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-ole-blue/40 text-ole-ice border border-ole-ice/35" data-i18n="role_player_badge">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-ole-crimson/20 text-white border border-ole-crimson/40" data-i18n="role_player_badge">
                   FOOTBALL &amp; PADEL
                 </span>
-                <span class="w-9 h-9 rounded-xl bg-ole-blue/35 border border-ole-ice/35 flex items-center justify-center text-ole-ice group-hover:bg-ole-blue group-hover:text-white transition-colors">
+                <span class="w-9 h-9 rounded-xl bg-ole-crimson/20 border border-ole-crimson/40 flex items-center justify-center text-white group-hover:bg-ole-crimson transition-colors">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
                   </svg>
@@ -443,7 +443,7 @@
                 Discover UAE stadiums, reserve slots, create lineups &amp; challenge rival squads.
               </p>
             </div>
-            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-ole-cyan group-hover:text-white">
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-rose-300 group-hover:text-white">
               <span data-i18n="role_player_cta">Open Player Page</span>
               <svg class="w-4 h-4 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
@@ -457,12 +457,12 @@
           <button
             id="download-app-btn"
             type="button"
-            class="inline-flex items-center gap-2 hover:text-ole-ice font-semibold underline underline-offset-4 transition-colors cursor-pointer"
+            class="inline-flex items-center gap-2 hover:text-white font-semibold underline underline-offset-4 transition-colors cursor-pointer"
           >
             <span data-i18n="cta_download">Download OLÉ App</span>
           </button>
           <span>•</span>
-          <a href="https://ole-sports.com" target="_blank" rel="noopener noreferrer" class="hover:text-ole-cyan transition-colors">
+          <a href="https://ole-sports.com" target="_blank" rel="noopener noreferrer" class="hover:text-ole-emerald transition-colors">
             ole-sports.com
           </a>
         </div>
@@ -477,12 +477,12 @@
     id="scroll-cue-pill"
     class="fixed bottom-7 left-1/2 -translate-x-1/2 z-30 pointer-events-none transition-opacity duration-300"
   >
-    <div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full glass-panel border border-ole-cyan/35 shadow-xl">
-      <span class="w-2 h-2 rounded-full bg-ole-cyan animate-ping"></span>
+    <div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full glass-panel border border-white/20 shadow-xl">
+      <span class="w-2 h-2 rounded-full bg-ole-crimson animate-ping"></span>
       <span class="text-xs font-bold uppercase tracking-[0.18em] text-white" data-i18n="scroll_cue">
         Scroll to Kick Off
       </span>
-      <svg class="w-4 h-4 text-ole-ice animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-4 h-4 text-ole-emerald animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
       </svg>
     </div>
@@ -493,15 +493,15 @@
   ====================================================================== -->
   <div
     id="app-store-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ole-navyDeep/85 backdrop-blur-md"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ole-navy/80 backdrop-blur-md"
     role="dialog"
     aria-modal="true"
   >
-    <div class="glass-panel-brand rounded-3xl max-w-md w-full p-7 relative border border-ole-cyan/35 shadow-2xl">
+    <div class="glass-panel-crimson rounded-3xl max-w-md w-full p-7 relative border border-white/20 shadow-2xl">
       <button
         id="close-modal-btn"
         type="button"
-        class="absolute top-4 end-4 w-9 h-9 rounded-full bg-white/10 hover:bg-ole-blue text-white flex items-center justify-center transition-colors cursor-pointer"
+        class="absolute top-4 end-4 w-9 h-9 rounded-full bg-white/10 hover:bg-ole-crimson text-white flex items-center justify-center transition-colors cursor-pointer"
         aria-label="Close App Download Modal"
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -510,12 +510,12 @@
       </button>
 
       <div class="flex items-center gap-3 mb-4">
-        <div class="w-16 h-11 rounded-xl bg-gradient-to-br from-ole-blue to-ole-navy border border-ole-cyan/45 flex items-center justify-center px-2">
+        <div class="w-16 h-11 rounded-xl bg-ole-crimson border border-white flex items-center justify-center px-2">
           <img src="assets/brand/ole-logo-white.png" alt="OLÉ Logo" class="h-7 w-auto object-contain" />
         </div>
         <div>
           <h3 class="font-display font-bold text-2xl uppercase tracking-tight text-white" data-i18n="modal_title">Get the OLÉ App</h3>
-          <p class="text-xs text-ole-ice font-semibold" data-i18n="modal_sub">Available on iOS &amp; Android in the UAE</p>
+          <p class="text-xs text-ole-emerald font-semibold" data-i18n="modal_sub">Available on iOS &amp; Android in the UAE</p>
         </div>
       </div>
 
@@ -528,7 +528,7 @@
           href="https://ole-sports.com"
           target="_blank"
           rel="noopener noreferrer"
-          class="flex items-center gap-3 p-3.5 rounded-2xl bg-white text-ole-navy hover:bg-ole-ice font-bold transition-transform hover:-translate-y-0.5"
+          class="flex items-center gap-3 p-3.5 rounded-2xl bg-white text-ole-navy hover:bg-white/90 font-bold transition-transform hover:-translate-y-0.5"
         >
           <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24">
             <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/>
@@ -543,7 +543,7 @@
           href="https://ole-sports.com"
           target="_blank"
           rel="noopener noreferrer"
-          class="flex items-center gap-3 p-3.5 rounded-2xl bg-ole-cyan text-ole-navy hover:bg-ole-ice font-bold transition-transform hover:-translate-y-0.5"
+          class="flex items-center gap-3 p-3.5 rounded-2xl bg-ole-emerald text-ole-navy hover:brightness-110 font-bold transition-transform hover:-translate-y-0.5"
         >
           <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24">
             <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/>
@@ -698,11 +698,11 @@
       function renderProceduralScene(p) {
         ctx.clearRect(0, 0, width, height);
 
-        // Deep Brand Navy Sky Gradient
+        // Deep Navy Sky Gradient
         const skyGrad = ctx.createLinearGradient(0, 0, 0, height);
-        skyGrad.addColorStop(0, '#0D2340');
-        skyGrad.addColorStop(0.55, '#14345D');
-        skyGrad.addColorStop(1, '#015A9E');
+        skyGrad.addColorStop(0, '#060B19');
+        skyGrad.addColorStop(0.55, '#0B132B');
+        skyGrad.addColorStop(1, '#102A2E');
         ctx.fillStyle = skyGrad;
         ctx.fillRect(0, 0, width, height);
 
@@ -717,9 +717,9 @@
           ctx.translate(cx + i * (width * 0.14), height * 0.18);
           ctx.rotate(angle);
           const cone = ctx.createLinearGradient(0, 0, 0, height * 0.75);
-          cone.addColorStop(0, `rgba(162, 224, 239, ${beamAlpha})`);
-          cone.addColorStop(0.6, `rgba(96, 194, 231, ${beamAlpha * 0.3})`);
-          cone.addColorStop(1, 'rgba(20, 52, 93, 0)');
+          cone.addColorStop(0, `rgba(255, 255, 255, ${beamAlpha})`);
+          cone.addColorStop(0.6, `rgba(16, 185, 129, ${beamAlpha * 0.25})`);
+          cone.addColorStop(1, 'rgba(11, 19, 43, 0)');
           ctx.fillStyle = cone;
           ctx.beginPath();
           ctx.moveTo(-25, 0);
@@ -734,15 +734,15 @@
         // Perspective Turf Horizon & Tactical Pitch Lines (Zooms in with scroll)
         const horizonY = height * (0.48 - p * 0.14);
         const turfGrad = ctx.createLinearGradient(0, horizonY, 0, height);
-        turfGrad.addColorStop(0, '#0D2340');
-        turfGrad.addColorStop(0.45, '#14345D');
-        turfGrad.addColorStop(1, '#015A9E');
+        turfGrad.addColorStop(0, '#062B22');
+        turfGrad.addColorStop(0.45, '#0A4D38');
+        turfGrad.addColorStop(1, '#0F6B4B');
         ctx.fillStyle = turfGrad;
         ctx.fillRect(0, horizonY, width, height - horizonY);
 
         // Tactical Glowing Pitch Lines (Strongest in 30%-80%)
         const lineGlow = Math.sin(Math.min(1, p * 1.15) * Math.PI) * 0.55 + 0.15;
-        ctx.strokeStyle = `rgba(96, 194, 231, ${lineGlow})`;
+        ctx.strokeStyle = `rgba(16, 185, 129, ${lineGlow})`;
         ctx.lineWidth = 2;
 
         // Perspective converging lines
@@ -804,31 +804,31 @@
           ctx.fillStyle = ballGrad;
           ctx.fill();
 
-          // Royal Blue & Deep Navy Dynamic Ribbons on Ball
+          // Crimson & Navy Dynamic Ribbons on Ball
           ctx.save();
           ctx.beginPath();
           ctx.arc(cx, ballY, ballRadius, 0, Math.PI * 2);
           ctx.clip();
 
-          ctx.strokeStyle = '#015A9E';
+          ctx.strokeStyle = '#D90429';
           ctx.lineWidth = ballRadius * 0.16;
           ctx.beginPath();
           ctx.arc(cx - ballRadius * 0.65, ballY, ballRadius * 0.85, -0.8, 0.8);
           ctx.stroke();
 
-          ctx.strokeStyle = '#14345D';
+          ctx.strokeStyle = '#0B132B';
           ctx.lineWidth = ballRadius * 0.12;
           ctx.beginPath();
           ctx.arc(cx + ballRadius * 0.65, ballY, ballRadius * 0.85, Math.PI - 0.8, Math.PI + 0.8);
           ctx.stroke();
 
-          // Center OLÉ Crest on Ball
+          // Center Crimson OLÉ Crest on Ball
           ctx.beginPath();
           ctx.arc(cx, ballY, ballRadius * 0.34, 0, Math.PI * 2);
-          ctx.fillStyle = '#015A9E';
+          ctx.fillStyle = '#D90429';
           ctx.fill();
           ctx.lineWidth = 2;
-          ctx.strokeStyle = '#60C2E7';
+          ctx.strokeStyle = '#FFFFFF';
           ctx.stroke();
 
           ctx.fillStyle = '#FFFFFF';
@@ -1132,12 +1132,12 @@
 
         if (isAudioPlaying) {
           masterGain.gain.exponentialRampToValueAtTime(0.16, audioCtx.currentTime + 0.8);
-          bars[0].className = 'w-0.5 bg-ole-cyan rounded-full eq-bar-1';
-          bars[1].className = 'w-0.5 bg-ole-cyan rounded-full eq-bar-2';
-          bars[2].className = 'w-0.5 bg-ole-cyan rounded-full eq-bar-3';
+          bars[0].className = 'w-0.5 bg-ole-emerald rounded-full eq-bar-1';
+          bars[1].className = 'w-0.5 bg-ole-emerald rounded-full eq-bar-2';
+          bars[2].className = 'w-0.5 bg-ole-emerald rounded-full eq-bar-3';
           audioStatusText.setAttribute('data-i18n', 'audio_on');
           audioStatusText.textContent = translations[currentLang].audio_on;
-          audioStatusText.classList.replace('text-white/80', 'text-ole-cyan');
+          audioStatusText.classList.replace('text-white/80', 'text-ole-emerald');
         } else {
           masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.5);
           bars.forEach(b => {
@@ -1145,7 +1145,7 @@
           });
           audioStatusText.setAttribute('data-i18n', 'audio_off');
           audioStatusText.textContent = translations[currentLang].audio_off;
-          audioStatusText.classList.replace('text-ole-cyan', 'text-white/80');
+          audioStatusText.classList.replace('text-ole-emerald', 'text-white/80');
         }
       });
     });
