@@ -655,24 +655,40 @@
         }
       };
 
-      let currentLang = 'en';
+      const LANG_STORAGE_KEY = 'ole_lang';
+      function getSavedLanguage() {
+        try {
+          const saved = localStorage.getItem(LANG_STORAGE_KEY);
+          return saved === 'ar' ? 'ar' : 'en';
+        } catch (e) {
+          return 'en';
+        }
+      }
+
+      let currentLang = getSavedLanguage();
       const langToggleBtn = document.getElementById('lang-toggle-btn');
       const langToggleLabel = document.getElementById('lang-toggle-label');
 
       function applyLanguage(lang) {
-        currentLang = lang;
+        currentLang = lang === 'ar' ? 'ar' : 'en';
+        try {
+          localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+        } catch (e) {}
+
         const htmlEl = document.documentElement;
-        htmlEl.setAttribute('lang', lang);
-        htmlEl.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
-        langToggleLabel.textContent = lang === 'en' ? 'عربي' : 'EN';
+        htmlEl.setAttribute('lang', currentLang);
+        htmlEl.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+        langToggleLabel.textContent = currentLang === 'en' ? 'عربي' : 'EN';
 
         document.querySelectorAll('[data-i18n]').forEach(el => {
           const key = el.getAttribute('data-i18n');
-          if (translations[lang] && translations[lang][key]) {
-            el.textContent = translations[lang][key];
+          if (translations[currentLang] && translations[currentLang][key]) {
+            el.textContent = translations[currentLang][key];
           }
         });
       }
+
+      applyLanguage(currentLang);
 
       langToggleBtn.addEventListener('click', () => {
         applyLanguage(currentLang === 'en' ? 'ar' : 'en');

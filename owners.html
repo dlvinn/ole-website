@@ -663,7 +663,17 @@
       { icon: '🏆', en: ['Tournament', 'Organize knockout cups and leagues, manage team registrations, schedules, and standings.'], ar: ['البطولات (Tournament)', 'تنظيم البطولات والدوريات، وإدارة تسجيل الفرق والجدول والنتائج.'] }
     ];
 
-    let currentLang = 'en';
+    const LANG_STORAGE_KEY = 'ole_lang';
+    function getSavedLanguage() {
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        return saved === 'ar' ? 'ar' : 'en';
+      } catch (e) {
+        return 'en';
+      }
+    }
+
+    let currentLang = getSavedLanguage();
     let activeScreenIndex = 0;
 
     const tabsContainer = document.getElementById('screen-tabs');
@@ -749,14 +759,17 @@
     }
 
     function applyLanguage(lang) {
-      currentLang = lang;
-      document.documentElement.setAttribute('lang', lang);
-      document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
-      document.getElementById('lang-toggle-label').textContent = lang === 'en' ? 'عربي' : 'EN';
+      currentLang = lang === 'ar' ? 'ar' : 'en';
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+      } catch (e) {}
+      document.documentElement.setAttribute('lang', currentLang);
+      document.documentElement.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+      document.getElementById('lang-toggle-label').textContent = currentLang === 'en' ? 'عربي' : 'EN';
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (uiText[lang][key]) el.textContent = uiText[lang][key];
+        if (uiText[currentLang][key]) el.textContent = uiText[currentLang][key];
       });
 
       renderInteractiveTour();
@@ -768,7 +781,7 @@
       applyLanguage(currentLang === 'en' ? 'ar' : 'en');
     });
 
-    applyLanguage('en');
+    applyLanguage(currentLang);
   </script>
 </body>
 </html>

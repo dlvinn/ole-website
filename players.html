@@ -155,12 +155,25 @@
       }
     };
 
-    let currentLang = 'en';
+    const LANG_STORAGE_KEY = 'ole_lang';
+    function getSavedLanguage() {
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        return saved === 'ar' ? 'ar' : 'en';
+      } catch (e) {
+        return 'en';
+      }
+    }
+
+    let currentLang = getSavedLanguage();
     const btn = document.getElementById('lang-toggle-btn');
     const label = document.getElementById('lang-toggle-label');
 
-    btn.addEventListener('click', () => {
-      currentLang = currentLang === 'en' ? 'ar' : 'en';
+    function applyLanguage(lang) {
+      currentLang = lang === 'ar' ? 'ar' : 'en';
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+      } catch (e) {}
       document.documentElement.setAttribute('lang', currentLang);
       document.documentElement.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
       label.textContent = currentLang === 'en' ? 'عربي' : 'EN';
@@ -168,6 +181,12 @@
         const key = el.getAttribute('data-i18n');
         if (translations[currentLang][key]) el.textContent = translations[currentLang][key];
       });
+    }
+
+    applyLanguage(currentLang);
+
+    btn.addEventListener('click', () => {
+      applyLanguage(currentLang === 'en' ? 'ar' : 'en');
     });
   </script>
 </body>
