@@ -137,12 +137,16 @@
     <!-- Primary HTML5 Video Scrubbing Target -->
     <video
       id="hero-video"
-      src="ole-hero.mp4"
+      autoplay
       muted
       playsinline
+      webkit-playsinline
       preload="auto"
+      disablepictureinpicture
       class="fixed inset-0 w-full h-full object-cover z-0 opacity-0 transition-opacity duration-500"
-    ></video>
+    >
+      <source src="ole-hero.mp4" type="video/mp4" />
+    </video>
 
     <!-- Subtle Tactical Grid & Dark Radial Vignette Overlay for Text Legibility -->
     <div class="fixed inset-0 pitch-grid-overlay pointer-events-none z-10"></div>
@@ -785,24 +789,99 @@
          C. VIDEO SCRUBBING ENGINE (GSAP SCROLLTRIGGER + SMOOTH SCRUB: 0.8)
       ------------------------------------------------------------------- */
       const video = document.getElementById('hero-video');
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+
       let videoReady = false;
+      let videoPrimed = false;
+      let primingInFlight = false;
+      let loadRequested = false;
+      let pendingSeekTime = null;
+      const videoState = { progress: 0 };
+
+      function syncVideoToProgress() {
+        if (!videoReady || !video.duration) return;
+        const targetTime = Math.min(video.duration - 0.01, Math.max(0, videoState.progress * video.duration));
+        if (video.seeking) {
+          pendingSeekTime = targetTime;
+          return;
+        }
+        if (Math.abs(video.currentTime - targetTime) > 0.01) {
+          try {
+            video.currentTime = targetTime;
+          } catch (e) {
+            // Ignore seek exceptions while buffering
+          }
+        }
+      }
 
       function enableVideoLayer() {
         if (video.duration && !isNaN(video.duration)) {
           videoReady = true;
           video.classList.remove('opacity-0');
           video.classList.add('opacity-100');
-          // Prime iOS/Safari video decoding
-          video.pause();
+          if (videoPrimed) {
+            video.pause();
+            syncVideoToProgress();
+          }
         }
       }
 
-      video.addEventListener('loadedmetadata', enableVideoLayer);
-      video.addEventListener('canplay', enableVideoLayer);
+      const gestureEvents = ['touchstart', 'touchend', 'pointerdown', 'click'];
+
+      function removeUnlockListeners() {
+        gestureEvents.forEach(evt => window.removeEventListener(evt, primeVideo));
+      }
+
+      function primeVideo() {
+        if (videoPrimed || primingInFlight) return;
+        if (video.readyState === 0 && !loadRequested) {
+          loadRequested = true;
+          video.load();
+        }
+        primingInFlight = true;
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.then(() => {
+            primingInFlight = false;
+            videoPrimed = true;
+            video.pause();
+            removeUnlockListeners();
+            enableVideoLayer();
+          }).catch(() => {
+            primingInFlight = false;
+            // iOS Low Power Mode or strict autoplay: wait for next user touch/tap
+          });
+        } else {
+          primingInFlight = false;
+          videoPrimed = true;
+          video.pause();
+          removeUnlockListeners();
+          enableVideoLayer();
+        }
+      }
+
+      ['loadedmetadata', 'loadeddata', 'canplay', 'playing'].forEach(evt => {
+        video.addEventListener(evt, enableVideoLayer);
+      });
+      video.addEventListener('seeked', () => {
+        if (pendingSeekTime !== null && !video.seeking) {
+          const nextTime = pendingSeekTime;
+          pendingSeekTime = null;
+          if (Math.abs(video.currentTime - nextTime) > 0.01) {
+            try {
+              video.currentTime = nextTime;
+            } catch (e) {}
+          }
+        }
+      });
+
+      gestureEvents.forEach(evt => window.addEventListener(evt, primeVideo, { passive: true }));
       if (video.readyState >= 1) enableVideoLayer();
+      primeVideo();
 
       // Master ScrollTrigger Timeline (500vh container, smooth scrub: 0.8)
-      const videoState = { progress: 0 };
       const scrollCuePill = document.getElementById('scroll-cue-pill');
       const progressBar = document.getElementById('scroll-progress-bar');
       const percentLabel = document.getElementById('scroll-percent-label');
@@ -836,19 +915,7 @@
             renderProceduralScene(p);
           }
         },
-        onUpdate: () => {
-          // Bind interpolated progress directly to video.currentTime without stuttering
-          if (videoReady && video.duration) {
-            const targetTime = Math.min(video.duration - 0.01, Math.max(0, videoState.progress * video.duration));
-            if (Math.abs(video.currentTime - targetTime) > 0.01) {
-              try {
-                video.currentTime = targetTime;
-              } catch (e) {
-                // Ignore seek exceptions while buffering
-              }
-            }
-          }
-        }
+        onUpdate: syncVideoToProgress
       });
 
       /* -------------------------------------------------------------------
