@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OLÉ Sports | Player Portal — Coming Soon</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ole: {
+              navy: '#0B132B',
+              navyLight: '#1C2541',
+              crimson: '#D90429',
+              crimsonDark: '#A80320',
+              emerald: '#10B981',
+              white: '#FFFFFF',
+            }
+          },
+          fontFamily: {
+            display: ['Oswald', 'Montserrat', 'Cairo', 'sans-serif'],
+            sans: ['Montserrat', 'Cairo', 'sans-serif'],
+            arabic: ['Cairo', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html, body {
+      background-color: #0B132B;
+      color: #FFFFFF;
+      margin: 0;
+      padding: 0;
+    }
+    .glass-panel {
+      background: rgba(11, 19, 43, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.7);
+    }
+    .pitch-grid-overlay {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    html[lang="ar"] .font-display-adaptive,
+    html[lang="ar"] body {
+      font-family: 'Cairo', sans-serif !important;
+      letter-spacing: 0 !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-ole-crimson selection:text-white relative overflow-x-hidden">
+  <div class="fixed inset-0 pitch-grid-overlay pointer-events-none"></div>
+  <div class="fixed -top-40 -right-40 w-96 h-96 bg-ole-crimson/20 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="fixed -bottom-40 -left-40 w-96 h-96 bg-ole-emerald/15 rounded-full blur-3xl pointer-events-none"></div>
+
+  <header class="relative z-20 px-4 sm:px-8 lg:px-12 py-5">
+    <nav class="max-w-6xl mx-auto flex items-center justify-between">
+      <a href="index.html" class="group flex items-center gap-3 focus:outline-none">
+        <div class="flex items-center justify-center bg-ole-crimson text-white font-display font-bold text-xl sm:text-2xl tracking-wider px-3.5 py-1.5 rounded-xl shadow-lg shadow-ole-crimson/35 border-2 border-white/90 group-hover:scale-105 transition-transform">
+          <span>OLÉ</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ole-emerald ms-1.5 animate-pulse"></span>
+        </div>
+        <div class="hidden sm:flex flex-col">
+          <span class="text-xs font-extrabold tracking-[0.22em] text-white uppercase">SPORTS</span>
+          <span class="text-[10px] font-semibold tracking-widest text-ole-emerald uppercase" data-i18n="nav_sub">PLAYER PORTAL</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <a
+          href="owners.html"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold tracking-wide text-white/90 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 transition-all"
+          data-i18n="nav_owners"
+        >
+          I am the Owner
+        </a>
+        <button
+          id="lang-toggle-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-full text-xs font-extrabold tracking-wider bg-ole-navy/80 hover:bg-ole-crimson text-white border border-white/20 transition-all cursor-pointer"
+        >
+          <span id="lang-toggle-label">عربي</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-12">
+    <div class="glass-panel rounded-3xl max-w-xl w-full p-8 sm:p-12 text-center relative overflow-hidden">
+      <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-ole-navy via-ole-crimson to-ole-emerald"></div>
+
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-widest bg-ole-crimson/20 text-white border border-ole-crimson/40 mb-5" data-i18n="badge">
+        PLAYER EXPERIENCE
+      </span>
+
+      <h1 class="font-display font-display-adaptive font-bold text-4xl sm:text-5xl uppercase tracking-tight text-white" data-i18n="title">
+        Player Pages Coming Soon
+      </h1>
+
+      <p class="mt-4 text-sm sm:text-base text-white/75 leading-relaxed" data-i18n="desc">
+        This player space is currently a blank placeholder and will be populated soon with pitch booking, squad lineups, and match challenges.
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a
+          href="index.html"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-sm font-bold text-white transition-all"
+          data-i18n="btn_home"
+        >
+          ← Back to Home
+        </a>
+        <a
+          href="owners.html"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-ole-emerald hover:brightness-110 text-sm font-extrabold text-ole-navy transition-all"
+          data-i18n="btn_owner"
+        >
+          View Owner Guide
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const translations = {
+      en: {
+        nav_sub: 'PLAYER PORTAL',
+        nav_owners: 'I am the Owner',
+        badge: 'PLAYER EXPERIENCE',
+        title: 'Player Pages Coming Soon',
+        desc: 'This player space is currently a blank placeholder and will be populated soon with pitch booking, squad lineups, and match challenges.',
+        btn_home: '← Back to Home',
+        btn_owner: 'View Owner Guide'
+      },
+      ar: {
+        nav_sub: 'بوابة اللاعبين',
+        nav_owners: 'أنا مالك ملعب',
+        badge: 'تجربة اللاعبين',
+        title: 'صفحات اللاعبين قريباً',
+        desc: 'هذه المساحة مخصصة للاعبين وهي قيد التجهيز حالياً، وستتوفر قريباً مع حجز الملاعب وبناء التشكيلة وتحدي الفرق.',
+        btn_home: '→ العودة للرئيسية',
+        btn_owner: 'عرض دليل المالك'
+      }
+    };
+
+    let currentLang = 'en';
+    const btn = document.getElementById('lang-toggle-btn');
+    const label = document.getElementById('lang-toggle-label');
+
+    btn.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      document.documentElement.setAttribute('lang', currentLang);
+      document.documentElement.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+      label.textContent = currentLang === 'en' ? 'عربي' : 'EN';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[currentLang][key]) el.textContent = translations[currentLang][key];
+      });
+    });
+  </script>
+</body>
+</html>
