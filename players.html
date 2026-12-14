@@ -16,11 +16,11 @@
         extend: {
           colors: {
             ole: {
-              navy: '#0B132B',
-              navyLight: '#1C2541',
-              crimson: '#D90429',
-              crimsonDark: '#A80320',
-              emerald: '#10B981',
+              navy: '#14345D',
+              navyDeep: '#0D2340',
+              blue: '#015A9E',
+              cyan: '#60C2E7',
+              ice: '#A2E0EF',
               white: '#FFFFFF',
             }
           },
@@ -36,17 +36,17 @@
 
   <style>
     html, body {
-      background-color: #0B132B;
+      background-color: #14345D;
       color: #FFFFFF;
       margin: 0;
       padding: 0;
     }
     .glass-panel {
-      background: rgba(11, 19, 43, 0.65);
+      background: rgba(20, 52, 93, 0.72);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(96, 194, 231, 0.25);
+      box-shadow: 0 24px 60px -12px rgba(5, 18, 38, 0.75);
     }
     .pitch-grid-overlay {
       background-image:
@@ -61,28 +61,27 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-ole-crimson selection:text-white relative overflow-x-hidden">
+<body class="min-h-screen flex flex-col antialiased selection:bg-ole-cyan selection:text-ole-navy relative overflow-x-hidden">
   <div class="fixed inset-0 pitch-grid-overlay pointer-events-none"></div>
-  <div class="fixed -top-40 -right-40 w-96 h-96 bg-ole-crimson/20 rounded-full blur-3xl pointer-events-none"></div>
-  <div class="fixed -bottom-40 -left-40 w-96 h-96 bg-ole-emerald/15 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="fixed -top-40 -right-40 w-96 h-96 bg-ole-blue/35 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="fixed -bottom-40 -left-40 w-96 h-96 bg-ole-cyan/20 rounded-full blur-3xl pointer-events-none"></div>
 
   <header class="relative z-20 px-4 sm:px-8 lg:px-12 py-5">
     <nav class="max-w-6xl mx-auto flex items-center justify-between">
       <a href="index.html" class="group flex items-center gap-3 focus:outline-none">
-        <div class="flex items-center justify-center bg-ole-crimson text-white font-display font-bold text-xl sm:text-2xl tracking-wider px-3.5 py-1.5 rounded-xl shadow-lg shadow-ole-crimson/35 border-2 border-white/90 group-hover:scale-105 transition-transform">
-          <span>OLÉ</span>
-          <span class="w-1.5 h-1.5 rounded-full bg-ole-emerald ms-1.5 animate-pulse"></span>
+        <div class="flex items-center justify-center bg-gradient-to-br from-ole-blue to-ole-navy px-3 py-1.5 rounded-xl shadow-lg shadow-ole-blue/40 border border-ole-cyan/45 group-hover:scale-105 transition-transform">
+          <img src="assets/brand/ole-logo-white.png" alt="OLÉ Logo" class="h-7 sm:h-8 w-auto object-contain" />
         </div>
         <div class="hidden sm:flex flex-col">
           <span class="text-xs font-extrabold tracking-[0.22em] text-white uppercase">SPORTS</span>
-          <span class="text-[10px] font-semibold tracking-widest text-ole-emerald uppercase" data-i18n="nav_sub">PLAYER PORTAL</span>
+          <span class="text-[10px] font-semibold tracking-widest text-ole-cyan uppercase" data-i18n="nav_sub">PLAYER PORTAL</span>
         </div>
       </a>
 
       <div class="flex items-center gap-3">
         <a
           href="owners.html"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold tracking-wide text-white/90 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 transition-all"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold tracking-wide text-white/90 hover:text-white bg-ole-blue/35 hover:bg-ole-blue/60 border border-ole-cyan/35 transition-all"
           data-i18n="nav_owners"
         >
           I am the Owner
@@ -90,7 +89,7 @@
         <button
           id="lang-toggle-btn"
           type="button"
-          class="px-3.5 py-2 rounded-full text-xs font-extrabold tracking-wider bg-ole-navy/80 hover:bg-ole-crimson text-white border border-white/20 transition-all cursor-pointer"
+          class="px-3.5 py-2 rounded-full text-xs font-extrabold tracking-wider bg-ole-navy/85 hover:bg-ole-blue text-white border border-ole-cyan/35 transition-all cursor-pointer"
         >
           <span id="lang-toggle-label">عربي</span>
         </button>
@@ -100,9 +99,9 @@
 
   <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-12">
     <div class="glass-panel rounded-3xl max-w-xl w-full p-8 sm:p-12 text-center relative overflow-hidden">
-      <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-ole-navy via-ole-crimson to-ole-emerald"></div>
+      <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-ole-navy via-ole-blue to-ole-cyan"></div>
 
-      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-widest bg-ole-crimson/20 text-white border border-ole-crimson/40 mb-5" data-i18n="badge">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-widest bg-ole-cyan/20 text-ole-ice border border-ole-cyan/40 mb-5" data-i18n="badge">
         PLAYER EXPERIENCE
       </span>
 
@@ -117,14 +116,14 @@
       <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
         <a
           href="index.html"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-sm font-bold text-white transition-all"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-ole-ice/25 text-sm font-bold text-white transition-all"
           data-i18n="btn_home"
         >
           ← Back to Home
         </a>
         <a
           href="owners.html"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-ole-emerald hover:brightness-110 text-sm font-extrabold text-ole-navy transition-all"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-ole-cyan hover:bg-ole-ice text-sm font-extrabold text-ole-navy transition-all"
           data-i18n="btn_owner"
         >
           View Owner Guide
