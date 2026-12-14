@@ -1,789 +1,1194 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>OLÉ Owner App (ole.ae) | Stadium &amp; Padel Club Management Software UAE</title>
-  <meta name="description" content="Manage your UAE football pitches &amp; padel courts with the OLÉ Owner App. Control multi-branch bookings, share empty slots, run promo codes, manage payouts, staff salaries &amp; analytics." />
-  <meta name="keywords" content="OLÉ Owner App, ole.ae, stadium management software UAE, football pitch booking system Dubai, padel club management software UAE, sports facility booking app, empty slot sharing, UAE turf management, إدارة الملاعب الإمارات, تطبيق أصحاب الملاعب, حجز ملاعب كرة القدم وبادل" />
-  <meta name="author" content="OLE FOR SPORTS PLAYGROUNDS RENTAL AND MANAGEMENT L.L.C" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="theme-color" content="#0B132B" />
-  <meta name="geo.region" content="AE" />
-  <meta name="geo.placename" content="United Arab Emirates" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>
+      OLÉ Owner App (ole.ae) | Stadium &amp; Padel Club Management Software UAE
+    </title>
+    <meta
+      name="description"
+      content="Manage your UAE football pitches &amp; padel courts with the OLÉ Owner App. Control multi-branch bookings, share empty slots, run promo codes, manage payouts, staff salaries &amp; analytics."
+    />
+    <meta
+      name="keywords"
+      content="OLÉ Owner App, ole.ae, stadium management software UAE, football pitch booking system Dubai, padel club management software UAE, sports facility booking app, empty slot sharing, UAE turf management, إدارة الملاعب الإمارات, تطبيق أصحاب الملاعب, حجز ملاعب كرة القدم وبادل"
+    />
+    <meta
+      name="author"
+      content="OLE FOR SPORTS PLAYGROUNDS RENTAL AND MANAGEMENT L.L.C"
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#0B132B" />
+    <meta name="geo.region" content="AE" />
+    <meta name="geo.placename" content="United Arab Emirates" />
 
-  <link rel="canonical" href="https://ole.ae/owners.html" />
-  <link rel="alternate" hreflang="en-ae" href="https://ole.ae/owners.html" />
-  <link rel="alternate" hreflang="ar-ae" href="https://ole.ae/owners.html" />
-  <link rel="alternate" hreflang="x-default" href="https://ole.ae/owners.html" />
-  <link rel="icon" type="image/png" href="assets/brand/ole-logo-white.png" />
+    <link rel="canonical" href="https://ole.ae/owners.html" />
+    <link rel="alternate" hreflang="en-ae" href="https://ole.ae/owners.html" />
+    <link rel="alternate" hreflang="ar-ae" href="https://ole.ae/owners.html" />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://ole.ae/owners.html"
+    />
+    <link rel="icon" type="image/png" href="assets/brand/ole-logo-white.png" />
 
-  <!-- Open Graph / Social Sharing -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="OLÉ Sports UAE" />
-  <meta property="og:locale" content="en_AE" />
-  <meta property="og:locale:alternate" content="ar_AE" />
-  <meta property="og:url" content="https://ole.ae/owners.html" />
-  <meta property="og:title" content="OLÉ Owner App | Run Your Football &amp; Padel Stadiums From One App" />
-  <meta property="og:description" content="Explore all 8 screens and 13 management tools in the OLÉ Owner App: live booking calendar, empty-slot promo sharing, finance, bank payouts, payroll &amp; analytics." />
-  <meta property="og:image" content="https://ole.ae/assets/brand/hero-poster.jpg" />
-  <meta property="og:image:alt" content="OLÉ Stadium Management Owner App UAE" />
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OLÉ Sports UAE" />
+    <meta property="og:locale" content="en_AE" />
+    <meta property="og:locale:alternate" content="ar_AE" />
+    <meta property="og:url" content="https://ole.ae/owners.html" />
+    <meta
+      property="og:title"
+      content="OLÉ Owner App | Run Your Football &amp; Padel Stadiums From One App"
+    />
+    <meta
+      property="og:description"
+      content="Explore all 8 screens and 13 management tools in the OLÉ Owner App: live booking calendar, empty-slot promo sharing, finance, bank payouts, payroll &amp; analytics."
+    />
+    <meta
+      property="og:image"
+      content="https://ole.ae/assets/brand/hero-poster.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="OLÉ Stadium Management Owner App UAE"
+    />
 
-  <!-- Twitter / X Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="OLÉ Owner App | Stadium &amp; Padel Management UAE" />
-  <meta name="twitter:description" content="Multi-branch pitch bookings, empty slot sharing, promotions, finance &amp; analytics for UAE stadium owners." />
-  <meta name="twitter:image" content="https://ole.ae/assets/brand/hero-poster.jpg" />
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="OLÉ Owner App | Stadium &amp; Padel Management UAE"
+    />
+    <meta
+      name="twitter:description"
+      content="Multi-branch pitch bookings, empty slot sharing, promotions, finance &amp; analytics for UAE stadium owners."
+    />
+    <meta
+      name="twitter:image"
+      content="https://ole.ae/assets/brand/hero-poster.jpg"
+    />
 
-  <!-- Structured Data (JSON-LD) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
       {
-        "@type": "SoftwareApplication",
-        "name": "OLÉ Stadium Management & Owner App",
-        "operatingSystem": "iOS, Android",
-        "applicationCategory": "BusinessApplication",
-        "url": "https://ole.ae/owners.html",
-        "inLanguage": ["en", "ar"],
-        "publisher": {
-          "@type": "Organization",
-          "name": "OLE FOR SPORTS PLAYGROUNDS RENTAL AND MANAGEMENT L.L.C",
-          "url": "https://ole.ae/"
-        },
-        "featureList": [
-          "Multi-branch stadium switching",
-          "Live football and padel booking calendar",
-          "One-tap empty slot social promo sharing",
-          "Promo codes, gift vouchers, field offers, and loyalty cards",
-          "Finance, bank payouts, staff payroll, and partner share splits",
-          "Real-time income, expense, and booking analytics"
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ole.ae/" },
-          { "@type": "ListItem", "position": 2, "name": "For Stadium Owners", "item": "https://ole.ae/owners.html" }
-        ]
-      }
-    ]
-  }
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ole: {
-              navy: '#0B132B',
-              navyLight: '#1C2541',
-              crimson: '#D90429',
-              crimsonDark: '#A80320',
-              emerald: '#10B981',
-              forest: '#0E5A36',
-              white: '#FFFFFF',
-            }
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "OLÉ Stadium Management & Owner App",
+            "operatingSystem": "iOS, Android",
+            "applicationCategory": "BusinessApplication",
+            "url": "https://ole.ae/owners.html",
+            "inLanguage": ["en", "ar"],
+            "publisher": {
+              "@type": "Organization",
+              "name": "OLE FOR SPORTS PLAYGROUNDS RENTAL AND MANAGEMENT L.L.C",
+              "url": "https://ole.ae/"
+            },
+            "featureList": [
+              "Multi-branch stadium switching",
+              "Live football and padel booking calendar",
+              "One-tap empty slot social promo sharing",
+              "Promo codes, gift vouchers, field offers, and loyalty cards",
+              "Finance, bank payouts, staff payroll, and partner share splits",
+              "Real-time income, expense, and booking analytics"
+            ]
           },
-          fontFamily: {
-            display: ['Oswald', 'Montserrat', 'Cairo', 'sans-serif'],
-            sans: ['Montserrat', 'Cairo', 'sans-serif'],
-            arabic: ['Cairo', 'sans-serif'],
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://ole.ae/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "For Stadium Owners",
+                "item": "https://ole.ae/owners.html"
+              }
+            ]
           }
-        }
+        ]
       }
-    }
-  </script>
+    </script>
 
-  <style>
-    html, body {
-      background-color: #0B132B;
-      color: #FFFFFF;
-      margin: 0;
-      padding: 0;
-      overflow-x: hidden;
-    }
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #0B132B; }
-    ::-webkit-scrollbar-thumb { background: #10B981; border-radius: 999px; }
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
 
-    .glass-panel {
-      background: rgba(11, 19, 43, 0.68);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.65);
-    }
-    .glass-emerald {
-      background: linear-gradient(145deg, rgba(6, 46, 32, 0.86) 0%, rgba(11, 19, 43, 0.92) 100%);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(16, 185, 129, 0.28);
-      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.72);
-    }
-    .pitch-grid-overlay {
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 64px 64px;
-    }
-    .phone-frame {
-      background: linear-gradient(160deg, #1E293B 0%, #090D16 100%);
-      border: 2px solid rgba(255, 255, 255, 0.22);
-      border-radius: 2.5rem;
-      padding: 10px;
-      box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(16, 185, 129, 0.15);
-    }
-    .phone-screen {
-      border-radius: 1.95rem;
-      overflow: hidden;
-      background: #0F172A;
-    }
-    html[lang="ar"] .font-display-adaptive,
-    html[lang="ar"] body {
-      font-family: 'Cairo', sans-serif !important;
-      letter-spacing: 0 !important;
-    }
-  </style>
-</head>
-<body class="antialiased selection:bg-ole-emerald selection:text-ole-navy relative">
-  <!-- Background Visual Accents -->
-  <div class="fixed inset-0 pitch-grid-overlay pointer-events-none z-0"></div>
-  <div class="fixed -top-48 -left-48 w-[34rem] h-[34rem] bg-ole-emerald/15 rounded-full blur-3xl pointer-events-none z-0"></div>
-  <div class="fixed top-1/3 -right-48 w-[30rem] h-[30rem] bg-ole-crimson/15 rounded-full blur-3xl pointer-events-none z-0"></div>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ole: {
+                navy: "#0B132B",
+                navyLight: "#1C2541",
+                crimson: "#D90429",
+                crimsonDark: "#A80320",
+                emerald: "#10B981",
+                forest: "#0E5A36",
+                white: "#FFFFFF",
+              },
+            },
+            fontFamily: {
+              display: ["Oswald", "Montserrat", "Cairo", "sans-serif"],
+              sans: ["Montserrat", "Cairo", "sans-serif"],
+              arabic: ["Cairo", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
 
-  <!-- =====================================================================
+    <style>
+      html,
+      body {
+        background-color: #0b132b;
+        color: #ffffff;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0b132b;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #10b981;
+        border-radius: 999px;
+      }
+
+      .glass-panel {
+        background: rgba(11, 19, 43, 0.68);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.65);
+      }
+      .glass-emerald {
+        background: linear-gradient(
+          145deg,
+          rgba(6, 46, 32, 0.86) 0%,
+          rgba(11, 19, 43, 0.92) 100%
+        );
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(16, 185, 129, 0.28);
+        box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.72);
+      }
+      .pitch-grid-overlay {
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px
+          );
+        background-size: 64px 64px;
+      }
+      .phone-frame {
+        background: linear-gradient(160deg, #1e293b 0%, #090d16 100%);
+        border: 2px solid rgba(255, 255, 255, 0.22);
+        border-radius: 2.5rem;
+        padding: 10px;
+        box-shadow:
+          0 30px 70px -15px rgba(0, 0, 0, 0.85),
+          0 0 0 1px rgba(16, 185, 129, 0.15);
+      }
+      .phone-screen {
+        border-radius: 1.95rem;
+        overflow: hidden;
+        background: #0f172a;
+      }
+      html[lang="ar"] .font-display-adaptive,
+      html[lang="ar"] body {
+        font-family: "Cairo", sans-serif !important;
+        letter-spacing: 0 !important;
+      }
+    </style>
+  </head>
+  <body
+    class="antialiased selection:bg-ole-emerald selection:text-ole-navy relative"
+  >
+    <!-- Background Visual Accents -->
+    <div class="fixed inset-0 pitch-grid-overlay pointer-events-none z-0"></div>
+    <div
+      class="fixed -top-48 -left-48 w-[34rem] h-[34rem] bg-ole-emerald/15 rounded-full blur-3xl pointer-events-none z-0"
+    ></div>
+    <div
+      class="fixed top-1/3 -right-48 w-[30rem] h-[30rem] bg-ole-crimson/15 rounded-full blur-3xl pointer-events-none z-0"
+    ></div>
+
+    <!-- =====================================================================
        TOP NAVBAR
   ====================================================================== -->
-  <header class="sticky top-0 z-50 px-4 sm:px-8 lg:px-12 py-4 bg-ole-navy/85 backdrop-blur-xl border-b border-white/10">
-    <nav class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-      <a href="index.html" class="group flex items-center gap-3 focus:outline-none">
-        <div class="flex items-center justify-center bg-[#14345D] px-3.5 py-1.5 rounded-xl shadow-lg shadow-black/40 border border-white/25 group-hover:scale-105 transition-transform">
-          <img src="assets/brand/ole-logo-white.png" alt="OLÉ Logo" class="h-7 sm:h-8 w-auto object-contain" />
-        </div>
-        <div class="hidden sm:flex flex-col">
-          <span class="text-xs font-extrabold tracking-[0.22em] text-white uppercase">SPORTS</span>
-          <span class="text-[10px] font-semibold tracking-widest text-ole-emerald uppercase" data-i18n="nav_sub">OWNER MANAGEMENT APP</span>
-        </div>
-      </a>
-
-      <div class="hidden lg:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-white/75">
-        <a href="#interactive-tour" class="hover:text-ole-emerald transition-colors" data-i18n="nav_tour">App Tour</a>
-        <a href="#all-screens" class="hover:text-ole-emerald transition-colors" data-i18n="nav_screens">All 8 Screens</a>
-        <a href="#modules-grid" class="hover:text-ole-emerald transition-colors" data-i18n="nav_modules">13 Owner Modules</a>
-      </div>
-
-      <div class="flex items-center gap-1.5 sm:gap-3">
+    <header
+      class="sticky top-0 z-50 px-4 sm:px-8 lg:px-12 py-4 bg-ole-navy/85 backdrop-blur-xl border-b border-white/10"
+    >
+      <nav class="max-w-7xl mx-auto flex items-center justify-between gap-3">
         <a
           href="index.html"
-          class="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold text-white/85 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 transition-all"
-          data-i18n="nav_home"
+          class="group flex items-center gap-3 focus:outline-none"
         >
-          ← Home
+          <div
+            class="flex items-center justify-center bg-[#14345D] px-3.5 py-1.5 rounded-xl shadow-lg shadow-black/40 border border-white/25 group-hover:scale-105 transition-transform"
+          >
+            <img
+              src="assets/brand/ole-logo-white.png"
+              alt="OLÉ Logo"
+              class="h-7 sm:h-8 w-auto object-contain"
+            />
+          </div>
+          <div class="hidden sm:flex flex-col">
+            <span
+              class="text-xs font-extrabold tracking-[0.22em] text-white uppercase"
+              >SPORTS</span
+            >
+            <span
+              class="text-[10px] font-semibold tracking-widest text-ole-emerald uppercase"
+              data-i18n="nav_sub"
+              >OWNER MANAGEMENT APP</span
+            >
+          </div>
         </a>
-        <a
-          href="players.html"
-          class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold text-white/85 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 transition-all"
-          data-i18n="nav_player"
+
+        <div
+          class="hidden lg:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-white/75"
         >
-          Player Page
-        </a>
-        <button
-          id="lang-toggle-btn"
-          type="button"
-          class="px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-extrabold tracking-wider bg-ole-navyLight hover:bg-ole-crimson text-white border border-white/20 transition-all cursor-pointer"
-        >
-          <span id="lang-toggle-label">عربي</span>
-        </button>
-        <a
-          href="https://ole-app.ae/owners"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-extrabold bg-ole-emerald hover:brightness-110 text-ole-navy transition-all shadow-lg shadow-ole-emerald/25 whitespace-nowrap"
-          data-i18n="nav_cta"
-        >
-          Partner With OLÉ
-        </a>
-      </div>
-    </nav>
-  </header>
-
-  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-16 space-y-14 sm:space-y-20">
-
-    <!-- ===================================================================
-         1. HERO SECTION — ABOUT OLÉ FOR STADIUM OWNERS
-    ==================================================================== -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel border-ole-emerald/40">
-          <span class="w-2 h-2 rounded-full bg-ole-emerald animate-ping"></span>
-          <span class="text-xs font-bold uppercase tracking-[0.18em] text-ole-emerald" data-i18n="hero_badge">
-            OLÉ STADIUM MANAGEMENT • UAE &amp; GCC
-          </span>
-        </div>
-
-        <h1 class="font-display font-display-adaptive font-bold text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.98] text-white" data-i18n="hero_title">
-          Run Your Stadiums From One Smart App
-        </h1>
-
-        <p class="text-base sm:text-lg text-white/80 leading-relaxed max-w-2xl" data-i18n="hero_desc">
-          Built by OLÉ Sports (OLE for Sports Playgrounds Rental and Management L.L.C), the OLÉ Owner App connects football turfs and padel clubs across Dubai, Abu Dhabi, Sharjah, and Ajman to thousands of active players — while automating bookings, slot sharing, promotions, payouts, staff payroll, and real-time analytics.
-        </p>
-
-        <!-- Key Ecosystem Highlights (from ole.ae & app screens) -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-          <div class="glass-panel rounded-2xl p-4">
-            <div class="text-2xl font-display font-bold text-ole-emerald">100+</div>
-            <div class="text-[11px] font-semibold text-white/75 mt-1" data-i18n="stat_arenas">UAE Arenas Connected</div>
-          </div>
-          <div class="glass-panel rounded-2xl p-4">
-            <div class="text-2xl font-display font-bold text-white">15,340+</div>
-            <div class="text-[11px] font-semibold text-white/75 mt-1" data-i18n="stat_players">Monthly Active Players</div>
-          </div>
-          <div class="glass-panel rounded-2xl p-4">
-            <div class="text-2xl font-display font-bold text-ole-crimson">13</div>
-            <div class="text-[11px] font-semibold text-white/75 mt-1" data-i18n="stat_modules">Owner Control Modules</div>
-          </div>
-          <div class="glass-panel rounded-2xl p-4">
-            <div class="text-2xl font-display font-bold text-ole-emerald">24/7</div>
-            <div class="text-[11px] font-semibold text-white/75 mt-1" data-i18n="stat_sync">App &amp; Call Booking Sync</div>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-4 pt-2">
           <a
             href="#interactive-tour"
-            class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-ole-emerald hover:brightness-110 text-ole-navy font-extrabold text-sm tracking-wide transition-all shadow-lg shadow-ole-emerald/30"
-            data-i18n="hero_btn_tour"
+            class="hover:text-ole-emerald transition-colors"
+            data-i18n="nav_tour"
+            >App Tour</a
           >
-            Interactive App Walkthrough ↓
+          <a
+            href="#all-screens"
+            class="hover:text-ole-emerald transition-colors"
+            data-i18n="nav_screens"
+            >All 8 Screens</a
+          >
+          <a
+            href="#modules-grid"
+            class="hover:text-ole-emerald transition-colors"
+            data-i18n="nav_modules"
+            >13 Owner Modules</a
+          >
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-3">
+          <a
+            href="index.html"
+            class="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold text-white/85 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 transition-all"
+            data-i18n="nav_home"
+          >
+            ← Home
           </a>
+          <a
+            href="players.html"
+            class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold text-white/85 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 transition-all"
+            data-i18n="nav_player"
+          >
+            Player Page
+          </a>
+          <button
+            id="lang-toggle-btn"
+            type="button"
+            class="px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-extrabold tracking-wider bg-ole-navyLight hover:bg-ole-crimson text-white border border-white/20 transition-all cursor-pointer"
+          >
+            <span id="lang-toggle-label">عربي</span>
+          </button>
           <a
             href="https://ole-app.ae/owners"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm transition-all"
-            data-i18n="hero_btn_portal"
+            class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-extrabold bg-ole-emerald hover:brightness-110 text-ole-navy transition-all shadow-lg shadow-ole-emerald/25 whitespace-nowrap"
+            data-i18n="nav_cta"
           >
-            Register Your Venue on ole-app.ae →
+            Partner With OLÉ
           </a>
         </div>
-      </div>
+      </nav>
+    </header>
 
-      <!-- Hero Featured Phone Preview -->
-      <div class="lg:col-span-5 flex justify-center">
-        <div class="relative w-full max-w-[265px] sm:max-w-[310px]">
-          <div class="absolute -inset-4 bg-gradient-to-tr from-ole-emerald/30 via-transparent to-ole-crimson/25 rounded-[3rem] blur-2xl pointer-events-none"></div>
-          <div class="phone-frame relative">
-            <div class="phone-screen">
-              <img
-                src="assets/owner-app/dashboard.jpg"
-                alt="OLÉ Owner App Home Dashboard"
-                class="w-full h-auto block"
-              />
-            </div>
-          </div>
-          <div class="mt-3 text-center text-xs font-semibold text-white/70" data-i18n="hero_caption">
-            Live Owner Home Dashboard — Multi-Branch (OLe Ajman &amp; OLE Sharjah)
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         2. INTERACTIVE OWNER APP SIMULATOR (CLICK ANY SCREEN TO EXPLORE)
+    <main
+      class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-16 space-y-14 sm:space-y-20"
+    >
+      <!-- ===================================================================
+         1. HERO SECTION — ABOUT OLÉ FOR STADIUM OWNERS
     ==================================================================== -->
-    <section id="interactive-tour" class="glass-emerald rounded-3xl p-6 sm:p-10">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-ole-emerald" data-i18n="tour_tag">
-            INTERACTIVE APP PREVIEW
-          </span>
-          <h2 class="mt-1 font-display font-display-adaptive font-bold text-3xl sm:text-4xl uppercase tracking-tight text-white" data-i18n="tour_title">
-            Tap Any Screen To See How Owners Use OLÉ
-          </h2>
-        </div>
-        <p class="text-xs sm:text-sm text-white/75 max-w-md" data-i18n="tour_hint">
-          Select a page on the left to inspect the exact owner interface and step-by-step capabilities.
-        </p>
-      </div>
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div
+            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel border-ole-emerald/40"
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-ole-emerald animate-ping"
+            ></span>
+            <span
+              class="text-xs font-bold uppercase tracking-[0.18em] text-ole-emerald"
+              data-i18n="hero_badge"
+            >
+              OLÉ STADIUM MANAGEMENT • UAE &amp; GCC
+            </span>
+          </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Selector Buttons -->
-        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5" id="screen-tabs">
-          <!-- Populated & wired by JS -->
-        </div>
+          <h1
+            class="font-display font-display-adaptive font-bold text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.98] text-white"
+            data-i18n="hero_title"
+          >
+            Run Your Stadiums From One Smart App
+          </h1>
 
-        <!-- Active Phone Frame + Detailed Breakdown -->
-        <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-          <div class="md:col-span-6 flex justify-center">
-            <div class="w-full max-w-[250px] sm:max-w-[280px] phone-frame">
-              <div class="phone-screen">
-                <img
-                  id="active-screen-img"
-                  src="assets/owner-app/dashboard.jpg"
-                  alt="OLÉ Owner App Screen Preview"
-                  class="w-full h-auto block transition-opacity duration-200"
-                />
+          <p
+            class="text-base sm:text-lg text-white/80 leading-relaxed max-w-2xl"
+            data-i18n="hero_desc"
+          >
+            Built by OLÉ Sports (OLE for Sports Playgrounds Rental and
+            Management L.L.C), the OLÉ Owner App connects football turfs and
+            padel clubs across Dubai, Abu Dhabi, Sharjah, and Ajman to thousands
+            of active players — while automating bookings, slot sharing,
+            promotions, payouts, staff payroll, and real-time analytics.
+          </p>
+
+          <!-- Key Ecosystem Highlights (from ole.ae & app screens) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            <div class="glass-panel rounded-2xl p-4">
+              <div class="text-2xl font-display font-bold text-ole-emerald">
+                100+
+              </div>
+              <div
+                class="text-[11px] font-semibold text-white/75 mt-1"
+                data-i18n="stat_arenas"
+              >
+                UAE Arenas Connected
+              </div>
+            </div>
+            <div class="glass-panel rounded-2xl p-4">
+              <div class="text-2xl font-display font-bold text-white">
+                15,340+
+              </div>
+              <div
+                class="text-[11px] font-semibold text-white/75 mt-1"
+                data-i18n="stat_players"
+              >
+                Monthly Active Players
+              </div>
+            </div>
+            <div class="glass-panel rounded-2xl p-4">
+              <div class="text-2xl font-display font-bold text-ole-crimson">
+                13
+              </div>
+              <div
+                class="text-[11px] font-semibold text-white/75 mt-1"
+                data-i18n="stat_modules"
+              >
+                Owner Control Modules
+              </div>
+            </div>
+            <div class="glass-panel rounded-2xl p-4">
+              <div class="text-2xl font-display font-bold text-ole-emerald">
+                24/7
+              </div>
+              <div
+                class="text-[11px] font-semibold text-white/75 mt-1"
+                data-i18n="stat_sync"
+              >
+                App &amp; Call Booking Sync
               </div>
             </div>
           </div>
 
-          <div class="md:col-span-6 space-y-4">
-            <span id="active-screen-badge" class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-widest bg-ole-emerald/20 text-ole-emerald border border-ole-emerald/35">
-              Screen 1 of 8
-            </span>
-            <h3 id="active-screen-title" class="font-display font-display-adaptive font-bold text-2xl sm:text-3xl uppercase text-white">
-              Owner Home Hub
-            </h3>
-            <p id="active-screen-summary" class="text-sm text-white/85 leading-relaxed"></p>
-            <ul id="active-screen-bullets" class="space-y-2.5 text-xs sm:text-sm text-white/85"></ul>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href="#interactive-tour"
+              class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-ole-emerald hover:brightness-110 text-ole-navy font-extrabold text-sm tracking-wide transition-all shadow-lg shadow-ole-emerald/30"
+              data-i18n="hero_btn_tour"
+            >
+              Interactive App Walkthrough ↓
+            </a>
+            <a
+              href="https://ole-app.ae/owners"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm transition-all"
+              data-i18n="hero_btn_portal"
+            >
+              Register Your Venue on ole-app.ae →
+            </a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ===================================================================
+        <!-- Hero Featured Phone Preview -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-[265px] sm:max-w-[310px]">
+            <div
+              class="absolute -inset-4 bg-gradient-to-tr from-ole-emerald/30 via-transparent to-ole-crimson/25 rounded-[3rem] blur-2xl pointer-events-none"
+            ></div>
+            <div class="phone-frame relative">
+              <div class="phone-screen">
+                <img
+                  src="assets/owner-app/dashboard.jpg"
+                  alt="OLÉ Owner App Home Dashboard"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+            <div
+              class="mt-3 text-center text-xs font-semibold text-white/70"
+              data-i18n="hero_caption"
+            >
+              Live Owner Home Dashboard — Multi-Branch (OLe Ajman &amp; OLE
+              Sharjah)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         2. INTERACTIVE OWNER APP SIMULATOR (CLICK ANY SCREEN TO EXPLORE)
+    ==================================================================== -->
+      <section
+        id="interactive-tour"
+        class="glass-emerald rounded-3xl p-6 sm:p-10"
+      >
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8"
+        >
+          <div>
+            <span
+              class="text-xs font-extrabold uppercase tracking-[0.2em] text-ole-emerald"
+              data-i18n="tour_tag"
+            >
+              INTERACTIVE APP PREVIEW
+            </span>
+            <h2
+              class="mt-1 font-display font-display-adaptive font-bold text-3xl sm:text-4xl uppercase tracking-tight text-white"
+              data-i18n="tour_title"
+            >
+              Tap Any Screen To See How Owners Use OLÉ
+            </h2>
+          </div>
+          <p
+            class="text-xs sm:text-sm text-white/75 max-w-md"
+            data-i18n="tour_hint"
+          >
+            Select a page on the left to inspect the exact owner interface and
+            step-by-step capabilities.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Selector Buttons -->
+          <div
+            class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5"
+            id="screen-tabs"
+          >
+            <!-- Populated & wired by JS -->
+          </div>
+
+          <!-- Active Phone Frame + Detailed Breakdown -->
+          <div
+            class="lg:col-span-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
+          >
+            <div class="md:col-span-6 flex justify-center">
+              <div class="w-full max-w-[250px] sm:max-w-[280px] phone-frame">
+                <div class="phone-screen">
+                  <img
+                    id="active-screen-img"
+                    src="assets/owner-app/dashboard.jpg"
+                    alt="OLÉ Owner App Screen Preview"
+                    class="w-full h-auto block transition-opacity duration-200"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-6 space-y-4">
+              <span
+                id="active-screen-badge"
+                class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-widest bg-ole-emerald/20 text-ole-emerald border border-ole-emerald/35"
+              >
+                Screen 1 of 8
+              </span>
+              <h3
+                id="active-screen-title"
+                class="font-display font-display-adaptive font-bold text-2xl sm:text-3xl uppercase text-white"
+              >
+                Owner Home Hub
+              </h3>
+              <p
+                id="active-screen-summary"
+                class="text-sm text-white/85 leading-relaxed"
+              ></p>
+              <ul
+                id="active-screen-bullets"
+                class="space-y-2.5 text-xs sm:text-sm text-white/85"
+              ></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
          3. COMPLETE 8-SCREEN VISUAL WALKTHROUGH (ALL PAGES EXPLAINED)
     ==================================================================== -->
-    <section id="all-screens" class="space-y-10">
-      <div class="text-center max-w-3xl mx-auto space-y-3">
-        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-ole-emerald" data-i18n="all_tag">
-          COMPLETE OWNER MANUAL
-        </span>
-        <h2 class="font-display font-display-adaptive font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white" data-i18n="all_title">
-          Every Owner Screen Explained
-        </h2>
-        <p class="text-sm sm:text-base text-white/75" data-i18n="all_desc">
-          Explore all 8 screens of the OLÉ Owner App side-by-side to see how you control branches, bookings, empty slots, marketing, and finances in seconds.
-        </p>
-      </div>
+      <section id="all-screens" class="space-y-10">
+        <div class="text-center max-w-3xl mx-auto space-y-3">
+          <span
+            class="text-xs font-extrabold uppercase tracking-[0.2em] text-ole-emerald"
+            data-i18n="all_tag"
+          >
+            COMPLETE OWNER MANUAL
+          </span>
+          <h2
+            class="font-display font-display-adaptive font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white"
+            data-i18n="all_title"
+          >
+            Every Owner Screen Explained
+          </h2>
+          <p class="text-sm sm:text-base text-white/75" data-i18n="all_desc">
+            Explore all 8 screens of the OLÉ Owner App side-by-side to see how
+            you control branches, bookings, empty slots, marketing, and finances
+            in seconds.
+          </p>
+        </div>
 
-      <div id="screens-walkthrough-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <!-- Populated dynamically in EN or AR -->
-      </div>
-    </section>
+        <div
+          id="screens-walkthrough-grid"
+          class="grid grid-cols-1 md:grid-cols-2 gap-8"
+        >
+          <!-- Populated dynamically in EN or AR -->
+        </div>
+      </section>
 
-    <!-- ===================================================================
+      <!-- ===================================================================
          4. ALL 13 HOME DASHBOARD MODULES EXPLAINED
     ==================================================================== -->
-    <section id="modules-grid" class="glass-panel rounded-3xl p-6 sm:p-10 space-y-8">
-      <div class="max-w-3xl">
-        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-ole-crimson" data-i18n="mod_tag">
-          13 BUILT-IN TOOLS
-        </span>
-        <h2 class="mt-1 font-display font-display-adaptive font-bold text-3xl sm:text-4xl uppercase tracking-tight text-white" data-i18n="mod_title">
-          Everything Inside the Owner Home Grid
-        </h2>
-        <p class="mt-2 text-sm text-white/75" data-i18n="mod_desc">
-          From the main Home screen, stadium owners get one-tap access to 13 dedicated management modules plus 5 bottom navigation tabs (Home, Booking, Quick Action, Chat, Summary).
-        </p>
-      </div>
+      <section
+        id="modules-grid"
+        class="glass-panel rounded-3xl p-6 sm:p-10 space-y-8"
+      >
+        <div class="max-w-3xl">
+          <span
+            class="text-xs font-extrabold uppercase tracking-[0.2em] text-ole-crimson"
+            data-i18n="mod_tag"
+          >
+            13 BUILT-IN TOOLS
+          </span>
+          <h2
+            class="mt-1 font-display font-display-adaptive font-bold text-3xl sm:text-4xl uppercase tracking-tight text-white"
+            data-i18n="mod_title"
+          >
+            Everything Inside the Owner Home Grid
+          </h2>
+          <p class="mt-2 text-sm text-white/75" data-i18n="mod_desc">
+            From the main Home screen, stadium owners get one-tap access to 13
+            dedicated management modules plus 5 bottom navigation tabs (Home,
+            Booking, Quick Action, Chat, Summary).
+          </p>
+        </div>
 
-      <div id="modules-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- Populated dynamically in EN or AR -->
-      </div>
-    </section>
+        <div
+          id="modules-cards"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+        >
+          <!-- Populated dynamically in EN or AR -->
+        </div>
+      </section>
 
-    <!-- ===================================================================
+      <!-- ===================================================================
          5. OWNER ONBOARDING & CTA FOOTER
     ==================================================================== -->
-    <section class="glass-emerald rounded-3xl p-8 sm:p-12 text-center space-y-5 relative overflow-hidden">
-      <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-ole-emerald via-white to-ole-crimson"></div>
-      <h2 class="font-display font-display-adaptive font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white" data-i18n="cta_title">
-        Ready to Digitize Your Stadium?
-      </h2>
-      <p class="text-sm sm:text-base text-white/80 max-w-2xl mx-auto leading-relaxed" data-i18n="cta_desc">
-        List your football pitches and padel courts on OLÉ Sports to eliminate double-bookings, fill empty hours with instant social promo cards, and track every AED earned across all branches.
-      </p>
-      <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
-        <a
-          href="https://ole-app.ae/owners"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="px-7 py-3.5 rounded-2xl bg-ole-emerald hover:brightness-110 text-ole-navy font-extrabold text-sm tracking-wide transition-all shadow-lg shadow-ole-emerald/30"
-          data-i18n="cta_primary"
+      <section
+        class="glass-emerald rounded-3xl p-8 sm:p-12 text-center space-y-5 relative overflow-hidden"
+      >
+        <div
+          class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-ole-emerald via-white to-ole-crimson"
+        ></div>
+        <h2
+          class="font-display font-display-adaptive font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white"
+          data-i18n="cta_title"
         >
-          Join as Stadium Owner (ole-app.ae)
-        </a>
-        <a
-          href="https://ole.ae"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm transition-all"
-          data-i18n="cta_site"
+          Ready to Digitize Your Stadium?
+        </h2>
+        <p
+          class="text-sm sm:text-base text-white/80 max-w-2xl mx-auto leading-relaxed"
+          data-i18n="cta_desc"
         >
-          Visit ole.ae
-        </a>
-        <a
-          href="index.html"
-          class="px-6 py-3.5 rounded-2xl bg-ole-crimson hover:bg-ole-crimsonDark text-white font-bold text-sm transition-all"
-          data-i18n="cta_back"
-        >
-          ← Back to Stadium Intro
-        </a>
-      </div>
-    </section>
-  </main>
+          List your football pitches and padel courts on OLÉ Sports to eliminate
+          double-bookings, fill empty hours with instant social promo cards, and
+          track every AED earned across all branches.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <a
+            href="https://ole-app.ae/owners"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-7 py-3.5 rounded-2xl bg-ole-emerald hover:brightness-110 text-ole-navy font-extrabold text-sm tracking-wide transition-all shadow-lg shadow-ole-emerald/30"
+            data-i18n="cta_primary"
+          >
+            Join as Stadium Owner (ole-app.ae)
+          </a>
+          <a
+            href="https://ole.ae"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm transition-all"
+            data-i18n="cta_site"
+          >
+            Visit ole.ae
+          </a>
+          <a
+            href="index.html"
+            class="px-6 py-3.5 rounded-2xl bg-ole-crimson hover:bg-ole-crimsonDark text-white font-bold text-sm transition-all"
+            data-i18n="cta_back"
+          >
+            ← Back to Stadium Intro
+          </a>
+        </div>
+      </section>
+    </main>
 
-  <footer class="relative z-10 border-t border-white/10 py-6 px-4 text-center text-xs text-white/60">
-    OLE FOR SPORTS PLAYGROUNDS RENTAL AND MANAGEMENT L.L.C • UAE • ole.ae
-  </footer>
+    <footer
+      class="relative z-10 border-t border-white/10 py-6 px-4 text-center text-xs text-white/60"
+    >
+      OLE FOR SPORTS PLAYGROUNDS RENTAL AND MANAGEMENT L.L.C • UAE • ole.ae
+    </footer>
 
-  <!-- =====================================================================
+    <!-- =====================================================================
        INTERACTIVE BILINGUAL DATA & WALKTHROUGH ENGINE
   ====================================================================== -->
-  <script>
-    const uiText = {
-      en: {
-        nav_sub: 'OWNER MANAGEMENT APP',
-        nav_tour: 'App Tour',
-        nav_screens: 'All 8 Screens',
-        nav_modules: '13 Owner Modules',
-        nav_home: '← Home',
-        nav_player: 'Player Page',
-        nav_cta: 'Partner With OLÉ',
-        hero_badge: 'OLÉ STADIUM MANAGEMENT • UAE & GCC',
-        hero_title: 'Run Your Stadiums From One Smart App',
-        hero_desc: 'Built by OLÉ Sports (OLE for Sports Playgrounds Rental and Management L.L.C), the OLÉ Owner App connects football turfs and padel clubs across Dubai, Abu Dhabi, Sharjah, and Ajman to thousands of active players — while automating bookings, slot sharing, promotions, payouts, staff payroll, and real-time analytics.',
-        stat_arenas: 'UAE Arenas Connected',
-        stat_players: 'Monthly Active Players',
-        stat_modules: 'Owner Control Modules',
-        stat_sync: 'App & Call Booking Sync',
-        hero_btn_tour: 'Interactive App Walkthrough ↓',
-        hero_btn_portal: 'Register Your Venue on ole-app.ae →',
-        hero_caption: 'Live Owner Home Dashboard — Multi-Branch (OLe Ajman & OLE Sharjah)',
-        tour_tag: 'INTERACTIVE APP PREVIEW',
-        tour_title: 'Tap Any Screen To See How Owners Use OLÉ',
-        tour_hint: 'Select a page on the left to inspect the exact owner interface and step-by-step capabilities.',
-        all_tag: 'COMPLETE OWNER MANUAL',
-        all_title: 'Every Owner Screen Explained',
-        all_desc: 'Explore all 8 screens of the OLÉ Owner App side-by-side to see how you control branches, bookings, empty slots, marketing, and finances in seconds.',
-        mod_tag: '13 BUILT-IN TOOLS',
-        mod_title: 'Everything Inside the Owner Home Grid',
-        mod_desc: 'From the main Home screen, stadium owners get one-tap access to 13 dedicated management modules plus 5 bottom navigation tabs (Home, Booking, Quick Action, Chat, Summary).',
-        cta_title: 'Ready to Digitize Your Stadium?',
-        cta_desc: 'List your football pitches and padel courts on OLÉ Sports to eliminate double-bookings, fill empty hours with instant social promo cards, and track every AED earned across all branches.',
-        cta_primary: 'Join as Stadium Owner (ole-app.ae)',
-        cta_site: 'Visit ole.ae',
-        cta_back: '← Back to Stadium Intro',
-        screen_prefix: 'Screen'
-      },
-      ar: {
-        nav_sub: 'تطبيق إدارة الملاعب للمالك',
-        nav_tour: 'جولة التطبيق',
-        nav_screens: 'كل الشاشات (8)',
-        nav_modules: 'الـ 13 أداة للمالك',
-        nav_home: '→ الرئيسية',
-        nav_player: 'صفحة اللاعب',
-        nav_cta: 'انضم كمالك ملعب',
-        hero_badge: 'إدارة ملاعب OLÉ • الإمارات والخليج',
-        hero_title: 'أدِر ملاعبك بالكامل من تطبيق واحد ذكي',
-        hero_desc: 'صُمم تطبيق ملاك OLÉ (من شركة OLÉ لتأجير وإدارة الملاعب الرياضية ذ.م.م) ليربط ملاعب كرة القدم ونوادي البادل في دبي وأبوظبي والشارقة وعجمان بآلاف اللاعبين، مع أتمتة الحجوزات ومشاركة الأوقات الفارغة والعروض والمدفوعات ورواتب الموظفين والتحليلات الفورية.',
-        stat_arenas: 'ملعب متصل بالإمارات',
-        stat_players: 'لاعب نشط شهرياً',
-        stat_modules: 'أداة تحكم للمالك',
-        stat_sync: 'مزامنة حجوزات التطبيق والهاتف',
-        hero_btn_tour: 'استكشف شاشات التطبيق التفاعلية ↓',
-        hero_btn_portal: 'سجّل ملعبك عبر ole-app.ae ←',
-        hero_caption: 'لوحة تحكم المالك — التبديل الفوري بين الفروع (OLe Ajman و OLE Sharjah)',
-        tour_tag: 'معاينة تفاعلية للتطبيق',
-        tour_title: 'اضغط على أي شاشة لمعرفة طريقة استخدام المالك للتطبيق',
-        tour_hint: 'اختر أي صفحة لعرض واجهة التطبيق الفعلية وشرح جميع وظائفها خطوة بخطوة.',
-        all_tag: 'الدليل الكامل للمالك',
-        all_title: 'شرح جميع شاشات تطبيق المالك',
-        all_desc: 'تعرّف على الشاشات الثماني لتطبيق OLÉ للملاك وكيف تتحكم في الفروع والحجوزات والأوقات الشاغرة والتسويق والمالية في ثوانٍ.',
-        mod_tag: '13 أداة مدمجة',
-        mod_title: 'كل ما تحتويه شبكة الصفحة الرئيسية للمالك',
-        mod_desc: 'من الشاشة الرئيسية يحصل مالك الملعب على وصول فوري لـ 13 وحدة إدارة متخصصة مع شريط تنقل سفلي (الرئيسية، الحجز، الإضافة السريعة، الدردشة، الملخص).',
-        cta_title: 'جاهز لتحويل ملعبك إلى نظام رقمي متكامل؟',
-        cta_desc: 'أضف ملاعب كرة القدم والبادل الخاصة بك على OLÉ Sports لمنع تعارض الحجوزات، وملء الساعات الفارغة ببطاقات مشاركة جاهزة، ومتابعة أرباح كل فرع بالدرهم.',
-        cta_primary: 'سجّل كمالك ملعب (ole-app.ae)',
-        cta_site: 'زيارة ole.ae',
-        cta_back: '→ العودة للمقدمة',
-        screen_prefix: 'شاشة'
+    <script>
+      const uiText = {
+        en: {
+          nav_sub: "OWNER MANAGEMENT APP",
+          nav_tour: "App Tour",
+          nav_screens: "All 8 Screens",
+          nav_modules: "13 Owner Modules",
+          nav_home: "← Home",
+          nav_player: "Player Page",
+          nav_cta: "Partner With OLÉ",
+          hero_badge: "OLÉ STADIUM MANAGEMENT • UAE & GCC",
+          hero_title: "Run Your Stadiums From One Smart App",
+          hero_desc:
+            "Built by OLÉ Sports (OLE for Sports Playgrounds Rental and Management L.L.C), the OLÉ Owner App connects football turfs and padel clubs across Dubai, Abu Dhabi, Sharjah, and Ajman to thousands of active players — while automating bookings, slot sharing, promotions, payouts, staff payroll, and real-time analytics.",
+          stat_arenas: "UAE Arenas Connected",
+          stat_players: "Monthly Active Players",
+          stat_modules: "Owner Control Modules",
+          stat_sync: "App & Call Booking Sync",
+          hero_btn_tour: "Interactive App Walkthrough ↓",
+          hero_btn_portal: "Register Your Venue on ole-app.ae →",
+          hero_caption:
+            "Live Owner Home Dashboard — Multi-Branch (OLe Ajman & OLE Sharjah)",
+          tour_tag: "INTERACTIVE APP PREVIEW",
+          tour_title: "Tap Any Screen To See How Owners Use OLÉ",
+          tour_hint:
+            "Select a page on the left to inspect the exact owner interface and step-by-step capabilities.",
+          all_tag: "COMPLETE OWNER MANUAL",
+          all_title: "Every Owner Screen Explained",
+          all_desc:
+            "Explore all 8 screens of the OLÉ Owner App side-by-side to see how you control branches, bookings, empty slots, marketing, and finances in seconds.",
+          mod_tag: "13 BUILT-IN TOOLS",
+          mod_title: "Everything Inside the Owner Home Grid",
+          mod_desc:
+            "From the main Home screen, stadium owners get one-tap access to 13 dedicated management modules plus 5 bottom navigation tabs (Home, Booking, Quick Action, Chat, Summary).",
+          cta_title: "Ready to Digitize Your Stadium?",
+          cta_desc:
+            "List your football pitches and padel courts on OLÉ Sports to eliminate double-bookings, fill empty hours with instant social promo cards, and track every AED earned across all branches.",
+          cta_primary: "Join as Stadium Owner (ole-app.ae)",
+          cta_site: "Visit ole.ae",
+          cta_back: "← Back to Stadium Intro",
+          screen_prefix: "Screen",
+        },
+        ar: {
+          nav_sub: "تطبيق إدارة الملاعب للمالك",
+          nav_tour: "جولة التطبيق",
+          nav_screens: "كل الشاشات (8)",
+          nav_modules: "الـ 13 أداة للمالك",
+          nav_home: "→ الرئيسية",
+          nav_player: "صفحة اللاعب",
+          nav_cta: "انضم كمالك ملعب",
+          hero_badge: "إدارة ملاعب OLÉ • الإمارات والخليج",
+          hero_title: "أدِر ملاعبك بالكامل من تطبيق واحد ذكي",
+          hero_desc:
+            "صُمم تطبيق ملاك OLÉ (من شركة OLÉ لتأجير وإدارة الملاعب الرياضية ذ.م.م) ليربط ملاعب كرة القدم ونوادي البادل في دبي وأبوظبي والشارقة وعجمان بآلاف اللاعبين، مع أتمتة الحجوزات ومشاركة الأوقات الفارغة والعروض والمدفوعات ورواتب الموظفين والتحليلات الفورية.",
+          stat_arenas: "ملعب متصل بالإمارات",
+          stat_players: "لاعب نشط شهرياً",
+          stat_modules: "أداة تحكم للمالك",
+          stat_sync: "مزامنة حجوزات التطبيق والهاتف",
+          hero_btn_tour: "استكشف شاشات التطبيق التفاعلية ↓",
+          hero_btn_portal: "سجّل ملعبك عبر ole-app.ae ←",
+          hero_caption:
+            "لوحة تحكم المالك — التبديل الفوري بين الفروع (OLe Ajman و OLE Sharjah)",
+          tour_tag: "معاينة تفاعلية للتطبيق",
+          tour_title: "اضغط على أي شاشة لمعرفة طريقة استخدام المالك للتطبيق",
+          tour_hint:
+            "اختر أي صفحة لعرض واجهة التطبيق الفعلية وشرح جميع وظائفها خطوة بخطوة.",
+          all_tag: "الدليل الكامل للمالك",
+          all_title: "شرح جميع شاشات تطبيق المالك",
+          all_desc:
+            "تعرّف على الشاشات الثماني لتطبيق OLÉ للملاك وكيف تتحكم في الفروع والحجوزات والأوقات الشاغرة والتسويق والمالية في ثوانٍ.",
+          mod_tag: "13 أداة مدمجة",
+          mod_title: "كل ما تحتويه شبكة الصفحة الرئيسية للمالك",
+          mod_desc:
+            "من الشاشة الرئيسية يحصل مالك الملعب على وصول فوري لـ 13 وحدة إدارة متخصصة مع شريط تنقل سفلي (الرئيسية، الحجز، الإضافة السريعة، الدردشة، الملخص).",
+          cta_title: "جاهز لتحويل ملعبك إلى نظام رقمي متكامل؟",
+          cta_desc:
+            "أضف ملاعب كرة القدم والبادل الخاصة بك على OLÉ Sports لمنع تعارض الحجوزات، وملء الساعات الفارغة ببطاقات مشاركة جاهزة، ومتابعة أرباح كل فرع بالدرهم.",
+          cta_primary: "سجّل كمالك ملعب (ole-app.ae)",
+          cta_site: "زيارة ole.ae",
+          cta_back: "→ العودة للمقدمة",
+          screen_prefix: "شاشة",
+        },
+      };
+
+      const screensData = [
+        {
+          id: "dashboard",
+          img: "assets/owner-app/dashboard.jpg",
+          en: {
+            tab: "1. Owner Home Hub",
+            title: "Owner Home Dashboard & 13-Module Hub",
+            summary:
+              "Your command center across multiple stadium branches. Switch instantly between venues (e.g., OLe Ajman and OLE Sharjah), monitor today’s live pitch stats, and launch any of 13 management tools.",
+            points: [
+              "Multi-Branch Switcher: Toggle between OLe Ajman, OLE Sharjah, or other branches in one tap.",
+              "Live Venue KPI Banner: Displays rating, player favorites (86), active offer badge, today’s AED earnings, total bookings, booked hours, confirmed (3/4), completed, and new bookings.",
+              'Quick "Book Field" Card: Jump straight to reserving a slot for walk-in or phone customers.',
+              "13-Module Control Grid + 5 Bottom Tabs: Home, Booking, Center Quick-Create, Player Chat, and Summary.",
+            ],
+          },
+          ar: {
+            tab: "1. الرئيسية ولوحة التحكم",
+            title: "الشاشة الرئيسية للمالك وشبكة الـ 13 أداة",
+            summary:
+              "مركز القيادة لإدارة جميع فروعك. بدّل بضغطة واحدة بين الملاعب (مثل OLe Ajman و OLE Sharjah)، وتابع إحصائيات اليوم، وافتح أي أداة إدارة.",
+            points: [
+              "التبديل بين الفروع: انتقل فوراً بين فرع عجمان والشارقة أو أي فرع آخر.",
+              "بطاقة الملعب المباشرة: تعرض التقييم، عدد المعجبين (86)، نسبة الخصم النشطة، أرباح اليوم بالدرهم، الحجوزات، الساعات، المؤكد والمكتمل والجديد.",
+              'زر "Book Field" السريع: لإضافة حجز مباشر لعملاء الاتصال أو الحضور الشخصي.',
+              "13 وحدة إدارة مع شريط تنقل سفلي: الرئيسية، الحجز، الإضافة السريعة، الدردشة، الملخص.",
+            ],
+          },
+        },
+        {
+          id: "booking",
+          img: "assets/owner-app/booking-calendar.jpg",
+          en: {
+            tab: "2. Booking Calendar",
+            title: "Live Booking Calendar & Multi-Pitch Grid",
+            summary:
+              "Eliminate double-bookings forever. View every pitch and padel court across all dates, durations, and sports in a single clean schedule.",
+            points: [
+              "Date & Duration Filters: Scroll across the week (Sun–Sat) and switch between 1 Hour, 1.5 Hours, and 2 Hours timeslots.",
+              "Sport Toggle: Switch seamlessly between Football pitches and Padel courts.",
+              "Per-Pitch Availability: See Big Ground (9 vs 9), small ground 1 (7 vs 7), and small ground 2 (7 vs 7) clearly separated.",
+              'Instant Status: Red cards mark "Booked" slots with a "Details" button; white cards show open times ready to reserve.',
+            ],
+          },
+          ar: {
+            tab: "2. جدول الحجوزات",
+            title: "تقويم الحجوزات المباشر وإدارة الملاعب",
+            summary:
+              "تخلص من تعارض الحجوزات نهائياً. استعرض كل ملعب كرة قدم أو بادل حسب اليوم والمدة الزمنية في جدول واضح.",
+            points: [
+              "تحديد اليوم والمدة: تنقل بين أيام الأسبوع واختر مدة اللعب (ساعة، ساعة ونصف، أو ساعتين).",
+              "التبديل بين كرة القدم والبادل: عرض منفصل ومنظم لملاعب كرة القدم وملاعب البادل.",
+              "تقسيم حسب حجم الملعب: الملعب الكبير (9 ضد 9) والملاعب الصغيرة (7 ضد 7) كلٌ في قسمه.",
+              "حالة واضحة لكل ساعة: البطاقات الحمراء للحجوزات المؤكدة مع زر التفاصيل، والبيضاء للأوقات المتاحة.",
+            ],
+          },
+        },
+        {
+          id: "share",
+          img: "assets/owner-app/share-empty-slots.jpg",
+          en: {
+            tab: "3. Share Empty Slots",
+            title: "Share Empty Slots (Auto Promo Flyer)",
+            summary:
+              "Never leave an evening hour unbooked. The app automatically builds a branded availability poster you can share straight to WhatsApp, Instagram, or Snapchat.",
+            points: [
+              'Auto-Generated Graphic: Displays venue name (OLe Ajman), starting price ("FROM 225 AED"), date, and OLÉ website branding (ole.ae).',
+              "Grouped Open Times: Lists exact empty 60-minute slots under Big Ground (9 vs 9), small ground 1, and small ground 2.",
+              "One-Tap Social Share: Tap the top-right share icon to broadcast open slots to player groups and fill last-minute gaps.",
+            ],
+          },
+          ar: {
+            tab: "3. مشاركة الأوقات الفارغة",
+            title: "مشاركة الساعات الشاغرة بتصميم جاهز",
+            summary:
+              "لا تترك أي ساعة مساءً بدون حجز. ينشئ التطبيق تلقائياً صورة احترافية بالأوقات المتاحة لمشاركتها فوراً على واتساب أو إنستغرام أو سناب شات.",
+            points: [
+              "تصميم تسويقي تلقائي: يعرض اسم الملعب، السعر الابتدائي (مثلاً FROM 225 AED)، التاريخ، وشعار موقع OLÉ (ole.ae).",
+              "عرض الأوقات المفتوحة لكل ملعب: يرتب ساعات الـ 60 دقيقة المتاحة في الملعب الكبير والملاعب الصغيرة.",
+              "مشاركة بضغطة واحدة: أرسل الصورة مباشرة لمجموعات اللاعبين لملء الأوقات الشاغرة بسرعة.",
+            ],
+          },
+        },
+        {
+          id: "promotions",
+          img: "assets/owner-app/promotions.jpg",
+          en: {
+            tab: "4. Promotions Hub",
+            title: "Promotions, Gifts & Loyalty Cards",
+            summary:
+              "Attract new teams and reward regulars with built-in promotional tools — complete with live Active and Expired campaign counters.",
+            points: [
+              "Promo Codes: Launch custom discount codes for off-peak hours or special events.",
+              "Gift Vouchers: Issue gift credits or complimentary match rewards to VIP players.",
+              "Field Offers: Apply targeted discounts on specific pitches or time windows.",
+              "Loyalty Card: Keep squads coming back every week with automated loyalty perks.",
+            ],
+          },
+          ar: {
+            tab: "4. العروض والولاء",
+            title: "إدارة العروض والخصومات وبطاقات الولاء",
+            summary:
+              "اجذب فرقاً جديدة وحافظ على اللاعبين الدائمين بأدوات تسويق مدمجة مع متابعة عدد الحملات النشطة والمنتهية.",
+            points: [
+              "أكواد الخصم (Promo Codes): أنشئ كوبونات خصم لساعات معينة أو فعاليات خاصة.",
+              "الهدايا (Gift): قدّم قسائم أو أرصدة هدايا للاعبين المميزين.",
+              "عروض الملاعب (Field Offers): فعّل خصومات مباشرة على ملاعب أو أوقات محددة.",
+              "بطاقة الولاء (Loyalty Card): كافئ الفرق المتكررة لضمان ولائها المستمر.",
+            ],
+          },
+        },
+        {
+          id: "finance",
+          img: "assets/owner-app/finance.jpg",
+          en: {
+            tab: "5. Finance & Payouts",
+            title: "Finance, Bank Breakdown, Payroll & Partner Splits",
+            summary:
+              "Track available earnings, AED deposits, bank settlements, staff salaries & partner payouts.",
+            points: [
+              "3 Financial Views: Switch cleanly between Earnings, Deposit, and Banks.",
+              "Real-Time Balances: See Available Earnings, Income, Expense, and Upcoming payouts with growth indicators.",
+              "Earning by Bank: Track settlements routed across UAE banks (e.g., ADCB and FAB).",
+              "Pay Salary & Pay To Partner: Built-in buttons to pay stadium employees and settle partner revenue shares.",
+            ],
+          },
+          ar: {
+            tab: "5. المالية والبنوك",
+            title: "الإدارة المالية، البنوك، الرواتب وحصص الشركاء",
+            summary:
+              "شفافية مالية كاملة بالدرهم الإماراتي. تابع الأرباح المتاحة، الدخل، المصاريف، المستحقات القادمة، توزيع البنوك، رواتب الموظفين وحصص الشركاء.",
+            points: [
+              "ثلاثة تبويبات مالية: التنقل بين الأرباح (Earnings)، الإيداعات (Deposit)، والبنوك (Banks).",
+              "أرصدة فورية: عرض الأرباح المتاحة، الدخل، المصروفات، والمبالغ القادمة مع نسب التغير.",
+              "الأرباح حسب البنك: متابعة التحويلات البنكية في الإمارات مثل ADCB و FAB.",
+              "دفع الرواتب والشركاء: أزرار مخصصة لدفع رواتب الموظفين وتوزيع الأرباح على الشركاء.",
+            ],
+          },
+        },
+        {
+          id: "income-expenses",
+          img: "assets/owner-app/income-expenses.jpg",
+          en: {
+            tab: "6. Income & Expenses",
+            title: "Summary: Income / Expenses & Daily Operations",
+            summary:
+              "Monitor net profitability for any date range with a visual donut chart, log cash entries on the spot, and track stadium supplies like water and bibs.",
+            points: [
+              'Income vs. Expense Donut Chart: Instantly compare revenue against expenses (e.g., 01 to 14 December) with a "View >" ledger.',
+              "+ Add Income / - Add Expense: Record walk-in cash sales, maintenance costs, or extra fees in one tap.",
+              "Operations Snapshot: Track Water Bottle Remaining, Active Users (15,340), and Bibs Earning directly below.",
+            ],
+          },
+          ar: {
+            tab: "6. الدخل والمصاريف",
+            title: "ملخص الدخل والمصاريف والمستلزمات اليومية",
+            summary:
+              "راقب صافي الربح لأي فترة زمنية عبر مخطط دائري واضح، وسجّل الإيرادات والمصروفات النقدية، وتابع مخزون المياه وأرباح القمصان.",
+            points: [
+              "مخطط الدخل مقابل المصروفات: مقارنة مرئية فورية بالدرهم لأي فترة محددة مع زر عرض التفاصيل.",
+              "إضافة دخل أو مصروف بضغطة واحدة: تسجيل سريع للمبيعات النقدية أو مصاريف الصيانة.",
+              "مؤشرات التشغيل اليومية: متابعة عبوات المياه المتبقية، المستخدمين النشطين، وأرباح السترات (Bibs).",
+            ],
+          },
+        },
+        {
+          id: "compare",
+          img: "assets/owner-app/compare-earnings.jpg",
+          en: {
+            tab: "7. Compare Earnings",
+            title: "Compare Earnings & App vs. Call Bookings",
+            summary:
+              "Spot revenue growth trends and measure how effectively online app bookings are replacing manual phone calls.",
+            points: [
+              "Month-over-Month Earnings Curve: Visually compare current month AED revenue against the previous month (e.g., Dec vs. Nov).",
+              "Booked by App / Call Chart: Track the volume of automated bookings through the OLÉ app vs. manual call-in bookings.",
+            ],
+          },
+          ar: {
+            tab: "7. مقارنة الأرباح",
+            title: "مقارنة الأرباح وحجوزات التطبيق مقابل الهاتف",
+            summary:
+              "اكتشف اتجاهات نمو الدخل وقِس مدى نجاح الحجوزات الرقمية عبر التطبيق مقارنة بالحجز عبر المكالمات الهاتفية.",
+            points: [
+              "منحنى مقارنة الأرباح الشهري: قارن إيرادات الشهر الحالي بالشهر السابق بالدرهم الإماراتي.",
+              "مخطط الحجز عبر التطبيق / المكالمات: تابع عدد الحجوزات التلقائية عبر تطبيق OLÉ مقابل الحجوزات الهاتفية.",
+            ],
+          },
+        },
+        {
+          id: "statistics",
+          img: "assets/owner-app/statistics.jpg",
+          en: {
+            tab: "8. Branch Statistics",
+            title: "Deep Branch Statistics & Compare Data",
+            summary:
+              "Analyze every operational metric per branch — from total games and team lineups to new player acquisition and multi-day performance trends.",
+            points: [
+              "7 Branch KPI Tiles: Facilities, Total Inventory, Total Earnings, Total Expense, Total Games, Total Lineups, and New Users.",
+              "Compare Data Graph: Multi-series trend chart to compare booking activity and performance across specific dates.",
+              "Filter & Branch Controls: Switch branches (OLe Ajman / OLE Sharjah) and refine date filters from the top bar.",
+            ],
+          },
+          ar: {
+            tab: "8. الإحصائيات المتقدمة",
+            title: "إحصائيات الفرع التفصيلية ومقارنة البيانات",
+            summary:
+              "حلّل كل مؤشر تشغيلي لكل فرع — من عدد المباريات والتشكيلات إلى اللاعبين الجدد ومقارنة الأداء عبر الأيام.",
+            points: [
+              "7 بطاقات أداء شاملة: المرافق، إجمالي المخزون، إجمالي الأرباح، إجمالي المصروفات، المباريات، التشكيلات، والمستخدمون الجدد.",
+              "مخطط مقارنة البيانات: منحنى متعدد المسارات لمقارنة النشاط والأداء عبر التواريخ.",
+              "فلترة حسب الفرع والفترة: تبديل سريع بين الفروع مع أيقونة الفلترة المتقدمة في الأعلى.",
+            ],
+          },
+        },
+      ];
+
+      const modulesData = [
+        {
+          icon: "💳",
+          en: [
+            "Finance",
+            "Track available earnings, AED deposits, bank settlements (ADCB/FAB), staff salaries & partner payouts.",
+          ],
+          ar: [
+            "المالية (Finance)",
+            "متابعة الأرباح المتاحة، الإيداعات، حسابات البنوك، دفع الرواتب وحصص الشركاء.",
+          ],
+        },
+        {
+          icon: "📦",
+          en: [
+            "Inventory",
+            "Monitor stadium stock and add-on sales such as water bottles, football bibs, and rental gear.",
+          ],
+          ar: [
+            "المخزون (Inventory)",
+            "مراقبة مخزون الملعب والمستلزمات الإضافية مثل عبوات المياه والقمصان الرياضية.",
+          ],
+        },
+        {
+          icon: "📊",
+          en: [
+            "Statistics",
+            "View Total Games, Total Lineups, New Users, Total Earnings, and multi-date comparison charts.",
+          ],
+          ar: [
+            "الإحصائيات (Statistics)",
+            "عرض إجمالي المباريات والتشكيلات واللاعبين الجدد والأرباح ومخططات المقارنة.",
+          ],
+        },
+        {
+          icon: "🔄",
+          en: [
+            "Continuous",
+            "Manage recurring weekly bookings for regular squads, academies, and corporate leagues.",
+          ],
+          ar: [
+            "الحجز المستمر (Continuous)",
+            "إدارة الحجوزات الأسبوعية المتكررة للفرق الدائمة والأكاديميات والبطولات.",
+          ],
+        },
+        {
+          icon: "🏷️",
+          en: [
+            "Promotion",
+            "Create Promo Codes, Gift vouchers, Field Offers, and Loyalty Cards with active/expired tracking.",
+          ],
+          ar: [
+            "العروض (Promotion)",
+            "إنشاء أكواد خصم، هدايا، عروض ملاعب، وبطاقات ولاء مع متابعة الحالة.",
+          ],
+        },
+        {
+          icon: "📤",
+          en: [
+            "Share",
+            "Generate ready-to-post empty slot posters with prices & times for WhatsApp and social media.",
+          ],
+          ar: [
+            "المشاركة (Share)",
+            "توليد بطاقات مصممة للأوقات الفارغة والأسعار لنشرها فوراً على واتساب والتواصل الاجتماعي.",
+          ],
+        },
+        {
+          icon: "💬",
+          en: [
+            "SMS",
+            "Send SMS alerts, booking reminders, and empty-slot offers directly to your player database.",
+          ],
+          ar: [
+            "الرسائل النصية (SMS)",
+            "إرسال رسائل تذكير وعروض الساعات الشاغرة مباشرة لقاعدة بيانات اللاعبين.",
+          ],
+        },
+        {
+          icon: "📄",
+          en: [
+            "Documents",
+            "Store and access stadium trade licenses, contracts, invoices, and official venue records.",
+          ],
+          ar: [
+            "المستندات (Documents)",
+            "حفظ والوصول إلى التراخيص التجارية والعقود والفواتير والوثائق الرسمية للملعب.",
+          ],
+        },
+        {
+          icon: "🪪",
+          en: [
+            "Employee",
+            "Manage stadium staff profiles, branch permissions, shifts, and monthly salary payouts.",
+          ],
+          ar: [
+            "الموظفون (Employee)",
+            "إدارة بيانات موظفي الملعب وصلاحيات الفروع وسجلات دفع الرواتب.",
+          ],
+        },
+        {
+          icon: "🤝",
+          en: [
+            "Partner",
+            "Track co-owners or investors per venue and distribute profit shares straight from Finance.",
+          ],
+          ar: [
+            "الشركاء (Partner)",
+            "متابعة نسب الشركاء والمستثمرين لكل فرع وتوزيع الحصص مباشرة من المالية.",
+          ],
+        },
+        {
+          icon: "🔍",
+          en: [
+            "Players",
+            "Search registered athletes, view booking history, and engage frequent squads at your venue.",
+          ],
+          ar: [
+            "اللاعبون (Players)",
+            "البحث عن اللاعبين المسجلين، استعراض سجل حجوزاتهم، والتواصل مع الفرق النشطة.",
+          ],
+        },
+        {
+          icon: "📹",
+          en: [
+            "Streaming",
+            "Manage match live-streaming cameras or highlight feeds connected to your pitches.",
+          ],
+          ar: [
+            "البث المباشر (Streaming)",
+            "إدارة بث المباريات المباشر والكاميرات المرتبطة بملاعبك.",
+          ],
+        },
+        {
+          icon: "🏆",
+          en: [
+            "Tournament",
+            "Organize knockout cups and leagues, manage team registrations, schedules, and standings.",
+          ],
+          ar: [
+            "البطولات (Tournament)",
+            "تنظيم البطولات والدوريات، وإدارة تسجيل الفرق والجدول والنتائج.",
+          ],
+        },
+      ];
+
+      const LANG_STORAGE_KEY = "ole_lang";
+      function getSavedLanguage() {
+        try {
+          const saved = localStorage.getItem(LANG_STORAGE_KEY);
+          return saved === "ar" ? "ar" : "en";
+        } catch (e) {
+          return "en";
+        }
       }
-    };
 
-    const screensData = [
-      {
-        id: 'dashboard',
-        img: 'assets/owner-app/dashboard.jpg',
-        en: {
-          tab: '1. Owner Home Hub',
-          title: 'Owner Home Dashboard & 13-Module Hub',
-          summary: 'Your command center across multiple stadium branches. Switch instantly between venues (e.g., OLe Ajman and OLE Sharjah), monitor today’s live pitch stats, and launch any of 13 management tools.',
-          points: [
-            'Multi-Branch Switcher: Toggle between OLe Ajman, OLE Sharjah, or other branches in one tap.',
-            'Live Venue KPI Banner: Displays rating, player favorites (86), active offer badge, today’s AED earnings, total bookings, booked hours, confirmed (3/4), completed, and new bookings.',
-            'Quick "Book Field" Card: Jump straight to reserving a slot for walk-in or phone customers.',
-            '13-Module Control Grid + 5 Bottom Tabs: Home, Booking, Center Quick-Create, Player Chat, and Summary.'
-          ]
-        },
-        ar: {
-          tab: '1. الرئيسية ولوحة التحكم',
-          title: 'الشاشة الرئيسية للمالك وشبكة الـ 13 أداة',
-          summary: 'مركز القيادة لإدارة جميع فروعك. بدّل بضغطة واحدة بين الملاعب (مثل OLe Ajman و OLE Sharjah)، وتابع إحصائيات اليوم، وافتح أي أداة إدارة.',
-          points: [
-            'التبديل بين الفروع: انتقل فوراً بين فرع عجمان والشارقة أو أي فرع آخر.',
-            'بطاقة الملعب المباشرة: تعرض التقييم، عدد المعجبين (86)، نسبة الخصم النشطة، أرباح اليوم بالدرهم، الحجوزات، الساعات، المؤكد والمكتمل والجديد.',
-            'زر "Book Field" السريع: لإضافة حجز مباشر لعملاء الاتصال أو الحضور الشخصي.',
-            '13 وحدة إدارة مع شريط تنقل سفلي: الرئيسية، الحجز، الإضافة السريعة، الدردشة، الملخص.'
-          ]
-        }
-      },
-      {
-        id: 'booking',
-        img: 'assets/owner-app/booking-calendar.jpg',
-        en: {
-          tab: '2. Booking Calendar',
-          title: 'Live Booking Calendar & Multi-Pitch Grid',
-          summary: 'Eliminate double-bookings forever. View every pitch and padel court across all dates, durations, and sports in a single clean schedule.',
-          points: [
-            'Date & Duration Filters: Scroll across the week (Sun–Sat) and switch between 1 Hour, 1.5 Hours, and 2 Hours timeslots.',
-            'Sport Toggle: Switch seamlessly between Football pitches and Padel courts.',
-            'Per-Pitch Availability: See Big Ground (9 vs 9), small ground 1 (7 vs 7), and small ground 2 (7 vs 7) clearly separated.',
-            'Instant Status: Red cards mark "Booked" slots with a "Details" button; white cards show open times ready to reserve.'
-          ]
-        },
-        ar: {
-          tab: '2. جدول الحجوزات',
-          title: 'تقويم الحجوزات المباشر وإدارة الملاعب',
-          summary: 'تخلص من تعارض الحجوزات نهائياً. استعرض كل ملعب كرة قدم أو بادل حسب اليوم والمدة الزمنية في جدول واضح.',
-          points: [
-            'تحديد اليوم والمدة: تنقل بين أيام الأسبوع واختر مدة اللعب (ساعة، ساعة ونصف، أو ساعتين).',
-            'التبديل بين كرة القدم والبادل: عرض منفصل ومنظم لملاعب كرة القدم وملاعب البادل.',
-            'تقسيم حسب حجم الملعب: الملعب الكبير (9 ضد 9) والملاعب الصغيرة (7 ضد 7) كلٌ في قسمه.',
-            'حالة واضحة لكل ساعة: البطاقات الحمراء للحجوزات المؤكدة مع زر التفاصيل، والبيضاء للأوقات المتاحة.'
-          ]
-        }
-      },
-      {
-        id: 'share',
-        img: 'assets/owner-app/share-empty-slots.jpg',
-        en: {
-          tab: '3. Share Empty Slots',
-          title: 'Share Empty Slots (Auto Promo Flyer)',
-          summary: 'Never leave an evening hour unbooked. The app automatically builds a branded availability poster you can share straight to WhatsApp, Instagram, or Snapchat.',
-          points: [
-            'Auto-Generated Graphic: Displays venue name (OLe Ajman), starting price ("FROM 225 AED"), date, and OLÉ website branding (ole.ae).',
-            'Grouped Open Times: Lists exact empty 60-minute slots under Big Ground (9 vs 9), small ground 1, and small ground 2.',
-            'One-Tap Social Share: Tap the top-right share icon to broadcast open slots to player groups and fill last-minute gaps.'
-          ]
-        },
-        ar: {
-          tab: '3. مشاركة الأوقات الفارغة',
-          title: 'مشاركة الساعات الشاغرة بتصميم جاهز',
-          summary: 'لا تترك أي ساعة مساءً بدون حجز. ينشئ التطبيق تلقائياً صورة احترافية بالأوقات المتاحة لمشاركتها فوراً على واتساب أو إنستغرام أو سناب شات.',
-          points: [
-            'تصميم تسويقي تلقائي: يعرض اسم الملعب، السعر الابتدائي (مثلاً FROM 225 AED)، التاريخ، وشعار موقع OLÉ (ole.ae).',
-            'عرض الأوقات المفتوحة لكل ملعب: يرتب ساعات الـ 60 دقيقة المتاحة في الملعب الكبير والملاعب الصغيرة.',
-            'مشاركة بضغطة واحدة: أرسل الصورة مباشرة لمجموعات اللاعبين لملء الأوقات الشاغرة بسرعة.'
-          ]
-        }
-      },
-      {
-        id: 'promotions',
-        img: 'assets/owner-app/promotions.jpg',
-        en: {
-          tab: '4. Promotions Hub',
-          title: 'Promotions, Gifts & Loyalty Cards',
-          summary: 'Attract new teams and reward regulars with built-in promotional tools — complete with live Active and Expired campaign counters.',
-          points: [
-            'Promo Codes: Launch custom discount codes for off-peak hours or special events.',
-            'Gift Vouchers: Issue gift credits or complimentary match rewards to VIP players.',
-            'Field Offers: Apply targeted discounts on specific pitches or time windows.',
-            'Loyalty Card: Keep squads coming back every week with automated loyalty perks.'
-          ]
-        },
-        ar: {
-          tab: '4. العروض والولاء',
-          title: 'إدارة العروض والخصومات وبطاقات الولاء',
-          summary: 'اجذب فرقاً جديدة وحافظ على اللاعبين الدائمين بأدوات تسويق مدمجة مع متابعة عدد الحملات النشطة والمنتهية.',
-          points: [
-            'أكواد الخصم (Promo Codes): أنشئ كوبونات خصم لساعات معينة أو فعاليات خاصة.',
-            'الهدايا (Gift): قدّم قسائم أو أرصدة هدايا للاعبين المميزين.',
-            'عروض الملاعب (Field Offers): فعّل خصومات مباشرة على ملاعب أو أوقات محددة.',
-            'بطاقة الولاء (Loyalty Card): كافئ الفرق المتكررة لضمان ولائها المستمر.'
-          ]
-        }
-      },
-      {
-        id: 'finance',
-        img: 'assets/owner-app/finance.jpg',
-        en: {
-          tab: '5. Finance & Payouts',
-          title: 'Finance, Bank Breakdown, Payroll & Partner Splits',
-          summary: 'Full financial transparency in AED. Track available earnings, upcoming settlements, bank deposits, staff salaries, and co-owner partner shares.',
-          points: [
-            '3 Financial Views: Switch cleanly between Earnings, Deposit, and Banks.',
-            'Real-Time Balances: See Available Earnings, Income, Expense, and Upcoming payouts with growth indicators.',
-            'Earning by Bank: Track settlements routed across UAE banks (e.g., ADCB and FAB).',
-            'Pay Salary & Pay To Partner: Built-in buttons to pay stadium employees and settle partner revenue shares.'
-          ]
-        },
-        ar: {
-          tab: '5. المالية والبنوك',
-          title: 'الإدارة المالية، البنوك، الرواتب وحصص الشركاء',
-          summary: 'شفافية مالية كاملة بالدرهم الإماراتي. تابع الأرباح المتاحة، الدخل، المصاريف، المستحقات القادمة، توزيع البنوك، رواتب الموظفين وحصص الشركاء.',
-          points: [
-            'ثلاثة تبويبات مالية: التنقل بين الأرباح (Earnings)، الإيداعات (Deposit)، والبنوك (Banks).',
-            'أرصدة فورية: عرض الأرباح المتاحة، الدخل، المصروفات، والمبالغ القادمة مع نسب التغير.',
-            'الأرباح حسب البنك: متابعة التحويلات البنكية في الإمارات مثل ADCB و FAB.',
-            'دفع الرواتب والشركاء: أزرار مخصصة لدفع رواتب الموظفين وتوزيع الأرباح على الشركاء.'
-          ]
-        }
-      },
-      {
-        id: 'income-expenses',
-        img: 'assets/owner-app/income-expenses.jpg',
-        en: {
-          tab: '6. Income & Expenses',
-          title: 'Summary: Income / Expenses & Daily Operations',
-          summary: 'Monitor net profitability for any date range with a visual donut chart, log cash entries on the spot, and track stadium supplies like water and bibs.',
-          points: [
-            'Income vs. Expense Donut Chart: Instantly compare revenue against expenses (e.g., 01 to 14 December) with a "View >" ledger.',
-            '+ Add Income / - Add Expense: Record walk-in cash sales, maintenance costs, or extra fees in one tap.',
-            'Operations Snapshot: Track Water Bottle Remaining, Active Users (15,340), and Bibs Earning directly below.'
-          ]
-        },
-        ar: {
-          tab: '6. الدخل والمصاريف',
-          title: 'ملخص الدخل والمصاريف والمستلزمات اليومية',
-          summary: 'راقب صافي الربح لأي فترة زمنية عبر مخطط دائري واضح، وسجّل الإيرادات والمصروفات النقدية، وتابع مخزون المياه وأرباح القمصان.',
-          points: [
-            'مخطط الدخل مقابل المصروفات: مقارنة مرئية فورية بالدرهم لأي فترة محددة مع زر عرض التفاصيل.',
-            'إضافة دخل أو مصروف بضغطة واحدة: تسجيل سريع للمبيعات النقدية أو مصاريف الصيانة.',
-            'مؤشرات التشغيل اليومية: متابعة عبوات المياه المتبقية، المستخدمين النشطين، وأرباح السترات (Bibs).'
-          ]
-        }
-      },
-      {
-        id: 'compare',
-        img: 'assets/owner-app/compare-earnings.jpg',
-        en: {
-          tab: '7. Compare Earnings',
-          title: 'Compare Earnings & App vs. Call Bookings',
-          summary: 'Spot revenue growth trends and measure how effectively online app bookings are replacing manual phone calls.',
-          points: [
-            'Month-over-Month Earnings Curve: Visually compare current month AED revenue against the previous month (e.g., Dec vs. Nov).',
-            'Booked by App / Call Chart: Track the volume of automated bookings through the OLÉ app vs. manual call-in bookings.'
-          ]
-        },
-        ar: {
-          tab: '7. مقارنة الأرباح',
-          title: 'مقارنة الأرباح وحجوزات التطبيق مقابل الهاتف',
-          summary: 'اكتشف اتجاهات نمو الدخل وقِس مدى نجاح الحجوزات الرقمية عبر التطبيق مقارنة بالحجز عبر المكالمات الهاتفية.',
-          points: [
-            'منحنى مقارنة الأرباح الشهري: قارن إيرادات الشهر الحالي بالشهر السابق بالدرهم الإماراتي.',
-            'مخطط الحجز عبر التطبيق / المكالمات: تابع عدد الحجوزات التلقائية عبر تطبيق OLÉ مقابل الحجوزات الهاتفية.'
-          ]
-        }
-      },
-      {
-        id: 'statistics',
-        img: 'assets/owner-app/statistics.jpg',
-        en: {
-          tab: '8. Branch Statistics',
-          title: 'Deep Branch Statistics & Compare Data',
-          summary: 'Analyze every operational metric per branch — from total games and team lineups to new player acquisition and multi-day performance trends.',
-          points: [
-            '7 Branch KPI Tiles: Facilities, Total Inventory, Total Earnings, Total Expense, Total Games, Total Lineups, and New Users.',
-            'Compare Data Graph: Multi-series trend chart to compare booking activity and performance across specific dates.',
-            'Filter & Branch Controls: Switch branches (OLe Ajman / OLE Sharjah) and refine date filters from the top bar.'
-          ]
-        },
-        ar: {
-          tab: '8. الإحصائيات المتقدمة',
-          title: 'إحصائيات الفرع التفصيلية ومقارنة البيانات',
-          summary: 'حلّل كل مؤشر تشغيلي لكل فرع — من عدد المباريات والتشكيلات إلى اللاعبين الجدد ومقارنة الأداء عبر الأيام.',
-          points: [
-            '7 بطاقات أداء شاملة: المرافق، إجمالي المخزون، إجمالي الأرباح، إجمالي المصروفات، المباريات، التشكيلات، والمستخدمون الجدد.',
-            'مخطط مقارنة البيانات: منحنى متعدد المسارات لمقارنة النشاط والأداء عبر التواريخ.',
-            'فلترة حسب الفرع والفترة: تبديل سريع بين الفروع مع أيقونة الفلترة المتقدمة في الأعلى.'
-          ]
-        }
-      }
-    ];
+      let currentLang = getSavedLanguage();
+      let activeScreenIndex = 0;
 
-    const modulesData = [
-      { icon: '💳', en: ['Finance', 'Track available earnings, AED deposits, bank settlements (ADCB/FAB), staff salaries & partner payouts.'], ar: ['المالية (Finance)', 'متابعة الأرباح المتاحة، الإيداعات، حسابات البنوك، دفع الرواتب وحصص الشركاء.'] },
-      { icon: '📦', en: ['Inventory', 'Monitor stadium stock and add-on sales such as water bottles, football bibs, and rental gear.'], ar: ['المخزون (Inventory)', 'مراقبة مخزون الملعب والمستلزمات الإضافية مثل عبوات المياه والقمصان الرياضية.'] },
-      { icon: '📊', en: ['Statistics', 'View Total Games, Total Lineups, New Users, Total Earnings, and multi-date comparison charts.'], ar: ['الإحصائيات (Statistics)', 'عرض إجمالي المباريات والتشكيلات واللاعبين الجدد والأرباح ومخططات المقارنة.'] },
-      { icon: '🔄', en: ['Continuous', 'Manage recurring weekly bookings for regular squads, academies, and corporate leagues.'], ar: ['الحجز المستمر (Continuous)', 'إدارة الحجوزات الأسبوعية المتكررة للفرق الدائمة والأكاديميات والبطولات.'] },
-      { icon: '🏷️', en: ['Promotion', 'Create Promo Codes, Gift vouchers, Field Offers, and Loyalty Cards with active/expired tracking.'], ar: ['العروض (Promotion)', 'إنشاء أكواد خصم، هدايا، عروض ملاعب، وبطاقات ولاء مع متابعة الحالة.'] },
-      { icon: '📤', en: ['Share', 'Generate ready-to-post empty slot posters with prices & times for WhatsApp and social media.'], ar: ['المشاركة (Share)', 'توليد بطاقات مصممة للأوقات الفارغة والأسعار لنشرها فوراً على واتساب والتواصل الاجتماعي.'] },
-      { icon: '💬', en: ['SMS', 'Send SMS alerts, booking reminders, and empty-slot offers directly to your player database.'], ar: ['الرسائل النصية (SMS)', 'إرسال رسائل تذكير وعروض الساعات الشاغرة مباشرة لقاعدة بيانات اللاعبين.'] },
-      { icon: '📄', en: ['Documents', 'Store and access stadium trade licenses, contracts, invoices, and official venue records.'], ar: ['المستندات (Documents)', 'حفظ والوصول إلى التراخيص التجارية والعقود والفواتير والوثائق الرسمية للملعب.'] },
-      { icon: '🪪', en: ['Employee', 'Manage stadium staff profiles, branch permissions, shifts, and monthly salary payouts.'], ar: ['الموظفون (Employee)', 'إدارة بيانات موظفي الملعب وصلاحيات الفروع وسجلات دفع الرواتب.'] },
-      { icon: '🤝', en: ['Partner', 'Track co-owners or investors per venue and distribute profit shares straight from Finance.'], ar: ['الشركاء (Partner)', 'متابعة نسب الشركاء والمستثمرين لكل فرع وتوزيع الحصص مباشرة من المالية.'] },
-      { icon: '🔍', en: ['Players', 'Search registered athletes, view booking history, and engage frequent squads at your venue.'], ar: ['اللاعبون (Players)', 'البحث عن اللاعبين المسجلين، استعراض سجل حجوزاتهم، والتواصل مع الفرق النشطة.'] },
-      { icon: '📹', en: ['Streaming', 'Manage match live-streaming cameras or highlight feeds connected to your pitches.'], ar: ['البث المباشر (Streaming)', 'إدارة بث المباريات المباشر والكاميرات المرتبطة بملاعبك.'] },
-      { icon: '🏆', en: ['Tournament', 'Organize knockout cups and leagues, manage team registrations, schedules, and standings.'], ar: ['البطولات (Tournament)', 'تنظيم البطولات والدوريات، وإدارة تسجيل الفرق والجدول والنتائج.'] }
-    ];
+      const tabsContainer = document.getElementById("screen-tabs");
+      const activeImg = document.getElementById("active-screen-img");
+      const activeBadge = document.getElementById("active-screen-badge");
+      const activeTitle = document.getElementById("active-screen-title");
+      const activeSummary = document.getElementById("active-screen-summary");
+      const activeBullets = document.getElementById("active-screen-bullets");
+      const walkthroughGrid = document.getElementById(
+        "screens-walkthrough-grid",
+      );
+      const modulesCards = document.getElementById("modules-cards");
 
-    const LANG_STORAGE_KEY = 'ole_lang';
-    function getSavedLanguage() {
-      try {
-        const saved = localStorage.getItem(LANG_STORAGE_KEY);
-        return saved === 'ar' ? 'ar' : 'en';
-      } catch (e) {
-        return 'en';
-      }
-    }
-
-    let currentLang = getSavedLanguage();
-    let activeScreenIndex = 0;
-
-    const tabsContainer = document.getElementById('screen-tabs');
-    const activeImg = document.getElementById('active-screen-img');
-    const activeBadge = document.getElementById('active-screen-badge');
-    const activeTitle = document.getElementById('active-screen-title');
-    const activeSummary = document.getElementById('active-screen-summary');
-    const activeBullets = document.getElementById('active-screen-bullets');
-    const walkthroughGrid = document.getElementById('screens-walkthrough-grid');
-    const modulesCards = document.getElementById('modules-cards');
-
-    function renderInteractiveTour() {
-      tabsContainer.innerHTML = '';
-      screensData.forEach((screen, idx) => {
-        const isActive = idx === activeScreenIndex;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = isActive
-          ? 'w-full text-start px-4 py-3 rounded-xl bg-ole-emerald text-ole-navy font-extrabold text-xs sm:text-sm shadow-lg shadow-ole-emerald/25 transition-all cursor-pointer flex items-center justify-between gap-2'
-          : 'w-full text-start px-4 py-3 rounded-xl bg-white/5 hover:bg-white/15 text-white/85 font-semibold text-xs sm:text-sm border border-white/10 transition-all cursor-pointer flex items-center justify-between gap-2';
-        btn.innerHTML = `<span>${screen[currentLang].tab}</span><span class="opacity-70 text-xs">${isActive ? '●' : '→'}</span>`;
-        btn.addEventListener('click', () => {
-          activeScreenIndex = idx;
-          renderInteractiveTour();
+      function renderInteractiveTour() {
+        tabsContainer.innerHTML = "";
+        screensData.forEach((screen, idx) => {
+          const isActive = idx === activeScreenIndex;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = isActive
+            ? "w-full text-start px-4 py-3 rounded-xl bg-ole-emerald text-ole-navy font-extrabold text-xs sm:text-sm shadow-lg shadow-ole-emerald/25 transition-all cursor-pointer flex items-center justify-between gap-2"
+            : "w-full text-start px-4 py-3 rounded-xl bg-white/5 hover:bg-white/15 text-white/85 font-semibold text-xs sm:text-sm border border-white/10 transition-all cursor-pointer flex items-center justify-between gap-2";
+          btn.innerHTML = `<span>${screen[currentLang].tab}</span><span class="opacity-70 text-xs">${isActive ? "●" : "→"}</span>`;
+          btn.addEventListener("click", () => {
+            activeScreenIndex = idx;
+            renderInteractiveTour();
+          });
+          tabsContainer.appendChild(btn);
         });
-        tabsContainer.appendChild(btn);
-      });
 
-      const current = screensData[activeScreenIndex];
-      const copy = current[currentLang];
-      activeImg.src = current.img;
-      activeImg.alt = copy.title;
-      activeBadge.textContent = `${uiText[currentLang].screen_prefix} ${activeScreenIndex + 1} / ${screensData.length}`;
-      activeTitle.textContent = copy.title;
-      activeSummary.textContent = copy.summary;
-      activeBullets.innerHTML = copy.points
-        .map(pt => `<li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-ole-emerald shrink-0"></span><span>${pt}</span></li>`)
-        .join('');
-    }
+        const current = screensData[activeScreenIndex];
+        const copy = current[currentLang];
+        activeImg.src = current.img;
+        activeImg.alt = copy.title;
+        activeBadge.textContent = `${uiText[currentLang].screen_prefix} ${activeScreenIndex + 1} / ${screensData.length}`;
+        activeTitle.textContent = copy.title;
+        activeSummary.textContent = copy.summary;
+        activeBullets.innerHTML = copy.points
+          .map(
+            (pt) =>
+              `<li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-ole-emerald shrink-0"></span><span>${pt}</span></li>`,
+          )
+          .join("");
+      }
 
-    function renderWalkthroughGrid() {
-      walkthroughGrid.innerHTML = screensData.map((screen, idx) => {
-        const copy = screen[currentLang];
-        return `
+      function renderWalkthroughGrid() {
+        walkthroughGrid.innerHTML = screensData
+          .map((screen, idx) => {
+            const copy = screen[currentLang];
+            return `
           <article class="glass-panel rounded-3xl p-6 sm:p-7 flex flex-col sm:flex-row gap-6 items-center sm:items-start hover:border-ole-emerald/45 transition-colors">
             <div class="w-44 sm:w-48 shrink-0 phone-frame">
               <div class="phone-screen">
@@ -801,18 +1206,20 @@
                 ${copy.summary}
               </p>
               <ul class="space-y-2 pt-1 text-xs text-white/80">
-                ${copy.points.map(pt => `<li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-ole-emerald shrink-0"></span><span>${pt}</span></li>`).join('')}
+                ${copy.points.map((pt) => `<li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-ole-emerald shrink-0"></span><span>${pt}</span></li>`).join("")}
               </ul>
             </div>
           </article>
         `;
-      }).join('');
-    }
+          })
+          .join("");
+      }
 
-    function renderModulesGrid() {
-      modulesCards.innerHTML = modulesData.map(mod => {
-        const [title, desc] = mod[currentLang];
-        return `
+      function renderModulesGrid() {
+        modulesCards.innerHTML = modulesData
+          .map((mod) => {
+            const [title, desc] = mod[currentLang];
+            return `
           <div class="rounded-2xl p-5 bg-white/5 border border-white/10 hover:border-ole-emerald/40 transition-colors">
             <div class="flex items-center gap-3 mb-2">
               <span class="w-9 h-9 rounded-xl bg-ole-emerald/15 border border-ole-emerald/30 flex items-center justify-center text-lg">${mod.icon}</span>
@@ -821,33 +1228,41 @@
             <p class="text-xs sm:text-sm text-white/75 leading-relaxed">${desc}</p>
           </div>
         `;
-      }).join('');
-    }
+          })
+          .join("");
+      }
 
-    function applyLanguage(lang) {
-      currentLang = lang === 'ar' ? 'ar' : 'en';
-      try {
-        localStorage.setItem(LANG_STORAGE_KEY, currentLang);
-      } catch (e) {}
-      document.documentElement.setAttribute('lang', currentLang);
-      document.documentElement.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
-      document.getElementById('lang-toggle-label').textContent = currentLang === 'en' ? 'عربي' : 'EN';
+      function applyLanguage(lang) {
+        currentLang = lang === "ar" ? "ar" : "en";
+        try {
+          localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+        } catch (e) {}
+        document.documentElement.setAttribute("lang", currentLang);
+        document.documentElement.setAttribute(
+          "dir",
+          currentLang === "ar" ? "rtl" : "ltr",
+        );
+        document.getElementById("lang-toggle-label").textContent =
+          currentLang === "en" ? "عربي" : "EN";
 
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (uiText[currentLang][key]) el.textContent = uiText[currentLang][key];
-      });
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (uiText[currentLang][key])
+            el.textContent = uiText[currentLang][key];
+        });
 
-      renderInteractiveTour();
-      renderWalkthroughGrid();
-      renderModulesGrid();
-    }
+        renderInteractiveTour();
+        renderWalkthroughGrid();
+        renderModulesGrid();
+      }
 
-    document.getElementById('lang-toggle-btn').addEventListener('click', () => {
-      applyLanguage(currentLang === 'en' ? 'ar' : 'en');
-    });
+      document
+        .getElementById("lang-toggle-btn")
+        .addEventListener("click", () => {
+          applyLanguage(currentLang === "en" ? "ar" : "en");
+        });
 
-    applyLanguage(currentLang);
-  </script>
-</body>
+      applyLanguage(currentLang);
+    </script>
+  </body>
 </html>
