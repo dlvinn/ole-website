@@ -212,21 +212,40 @@
       .phone-frame {
         background: linear-gradient(160deg, #1e293b 0%, #090d16 100%);
         border: 2px solid rgba(255, 255, 255, 0.22);
-        border-radius: 2.5rem;
-        padding: 10px;
+        border-radius: 1.75rem;
+        padding: 6px;
         box-shadow:
           0 30px 70px -15px rgba(0, 0, 0, 0.85),
           0 0 0 1px rgba(16, 185, 129, 0.15);
       }
       .phone-screen {
-        border-radius: 1.95rem;
+        border-radius: 1.4rem;
         overflow: hidden;
         background: #0f172a;
+      }
+      @media (min-width: 640px) {
+        .phone-frame {
+          border-radius: 2.5rem;
+          padding: 10px;
+        }
+        .phone-screen {
+          border-radius: 1.95rem;
+        }
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
       }
       html[lang="ar"] .font-display-adaptive,
       html[lang="ar"] body {
         font-family: "Cairo", sans-serif !important;
         letter-spacing: 0 !important;
+      }
+      html[lang="ar"] .font-display-adaptive {
+        line-height: 1.2 !important;
       }
     </style>
   </head>
@@ -246,20 +265,20 @@
        TOP NAVBAR
   ====================================================================== -->
     <header
-      class="sticky top-0 z-50 px-4 sm:px-8 lg:px-12 py-4 bg-ole-navy/85 backdrop-blur-xl border-b border-white/10"
+      class="sticky top-0 z-50 px-3 sm:px-8 lg:px-12 py-3 sm:py-4 bg-ole-navy/85 backdrop-blur-xl border-b border-white/10"
     >
-      <nav class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <nav class="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
         <a
           href="index.html"
-          class="group flex items-center gap-3 focus:outline-none"
+          class="group flex items-center gap-3 focus:outline-none shrink-0"
         >
           <div
-            class="flex items-center justify-center bg-[#14345D] px-3.5 py-1.5 rounded-xl shadow-lg shadow-black/40 border border-white/25 group-hover:scale-105 transition-transform"
+            class="flex items-center justify-center bg-[#14345D] px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl shadow-lg shadow-black/40 border border-white/25 group-hover:scale-105 transition-transform"
           >
             <img
               src="assets/brand/ole-logo-white.png"
               alt="OLÉ Logo"
-              class="h-7 sm:h-8 w-auto object-contain"
+              class="h-6 sm:h-8 w-auto object-contain"
             />
           </div>
           <div class="hidden sm:flex flex-col">
@@ -298,17 +317,17 @@
           >
         </div>
 
-        <div class="flex items-center gap-1.5 sm:gap-3">
+        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <a
             href="index.html"
-            class="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold text-white/85 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 transition-all"
+            class="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold text-white/85 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 transition-all whitespace-nowrap"
             data-i18n="nav_home"
           >
             ← Home
           </a>
           <a
             href="players.html"
-            class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold text-white/85 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 transition-all"
+            class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold text-white/85 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 transition-all whitespace-nowrap"
             data-i18n="nav_player"
           >
             Player Page
@@ -316,7 +335,7 @@
           <button
             id="lang-toggle-btn"
             type="button"
-            class="px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-extrabold tracking-wider bg-ole-navyLight hover:bg-ole-crimson text-white border border-white/20 transition-all cursor-pointer"
+            class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-extrabold tracking-wider bg-ole-navyLight hover:bg-ole-crimson text-white border border-white/20 transition-all cursor-pointer whitespace-nowrap"
           >
             <span id="lang-toggle-label">عربي</span>
           </button>
@@ -324,7 +343,7 @@
             href="https://ole-app.ae/owners"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-extrabold bg-ole-emerald hover:brightness-110 text-ole-navy transition-all shadow-lg shadow-ole-emerald/25 whitespace-nowrap"
+            class="inline-flex items-center gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-extrabold bg-ole-emerald hover:brightness-110 text-ole-navy transition-all shadow-lg shadow-ole-emerald/25 whitespace-nowrap"
             data-i18n="nav_cta"
           >
             Partner With OLÉ
@@ -441,8 +460,8 @@
           </div>
         </div>
 
-        <!-- Hero Featured Phone Preview -->
-        <div class="lg:col-span-5 flex justify-center">
+        <!-- Hero Featured Phone Preview (Desktop only) -->
+        <div class="hidden lg:flex lg:col-span-5 justify-center">
           <div class="relative w-full max-w-[265px] sm:max-w-[310px]">
             <div
               class="absolute -inset-4 bg-gradient-to-tr from-ole-emerald/30 via-transparent to-ole-crimson/25 rounded-[3rem] blur-2xl pointer-events-none"
@@ -472,10 +491,10 @@
     ==================================================================== -->
       <section
         id="interactive-tour"
-        class="glass-emerald rounded-3xl p-6 sm:p-10"
+        class="scroll-mt-24 glass-emerald rounded-3xl p-4 sm:p-8 lg:p-10"
       >
         <div
-          class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8"
+          class="flex flex-col md:flex-row md:items-end justify-between gap-3 md:gap-4 mb-5 lg:mb-8"
         >
           <div>
             <span
@@ -485,7 +504,7 @@
               INTERACTIVE APP PREVIEW
             </span>
             <h2
-              class="mt-1 font-display font-display-adaptive font-bold text-3xl sm:text-4xl uppercase tracking-tight text-white"
+              class="mt-1 font-display font-display-adaptive font-bold text-2xl sm:text-4xl uppercase tracking-tight text-white"
               data-i18n="tour_title"
             >
               Tap Any Screen To See How Owners Use OLÉ
@@ -500,10 +519,10 @@
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Selector Buttons -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
+          <!-- Selector Buttons (Horizontal scrollable pills on mobile, vertical list on desktop) -->
           <div
-            class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5"
+            class="lg:col-span-5 flex items-center gap-2 overflow-x-auto pb-1.5 lg:pb-0 no-scrollbar lg:grid lg:grid-cols-1 lg:gap-2.5 lg:overflow-visible"
             id="screen-tabs"
           >
             <!-- Populated & wired by JS -->
@@ -511,10 +530,42 @@
 
           <!-- Active Phone Frame + Detailed Breakdown -->
           <div
-            class="lg:col-span-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
+            class="lg:col-span-7 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6 items-center"
           >
+            <!-- Mobile-only compact status & prev/next bar above phone -->
+            <div class="flex md:hidden items-center justify-between gap-3 px-1">
+              <span
+                id="active-screen-badge-mobile"
+                class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-widest bg-ole-emerald/20 text-ole-emerald border border-ole-emerald/35"
+              >
+                Screen 1 / 8
+              </span>
+              <div class="flex items-center gap-2">
+                <button
+                  id="tour-prev-btn"
+                  type="button"
+                  aria-label="Previous screen"
+                  class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-colors cursor-pointer"
+                >
+                  <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M15 19l-7-7 7-7" />
+                  </svg>
+                </button>
+                <button
+                  id="tour-next-btn"
+                  type="button"
+                  aria-label="Next screen"
+                  class="w-9 h-9 rounded-full bg-ole-emerald text-ole-navy hover:brightness-110 flex items-center justify-center transition-all cursor-pointer shadow-md shadow-ole-emerald/25"
+                >
+                  <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
             <div class="md:col-span-6 flex justify-center">
-              <div class="w-full max-w-[250px] sm:max-w-[280px] phone-frame">
+              <div class="w-full max-w-[220px] sm:max-w-[260px] lg:max-w-[280px] phone-frame">
                 <div class="phone-screen">
                   <img
                     id="active-screen-img"
@@ -526,10 +577,10 @@
               </div>
             </div>
 
-            <div class="md:col-span-6 space-y-4">
+            <div class="md:col-span-6 space-y-3 sm:space-y-4 pt-3 border-t border-white/10 md:pt-0 md:border-t-0">
               <span
                 id="active-screen-badge"
-                class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-widest bg-ole-emerald/20 text-ole-emerald border border-ole-emerald/35"
+                class="hidden md:inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-widest bg-ole-emerald/20 text-ole-emerald border border-ole-emerald/35"
               >
                 Screen 1 of 8
               </span>
@@ -555,7 +606,7 @@
       <!-- ===================================================================
          3. COMPLETE 8-SCREEN VISUAL WALKTHROUGH (ALL PAGES EXPLAINED)
     ==================================================================== -->
-      <section id="all-screens" class="space-y-10">
+      <section id="all-screens" class="scroll-mt-24 space-y-10">
         <div class="text-center max-w-3xl mx-auto space-y-3">
           <span
             class="text-xs font-extrabold uppercase tracking-[0.2em] text-ole-emerald"
@@ -589,7 +640,7 @@
     ==================================================================== -->
       <section
         id="modules-grid"
-        class="glass-panel rounded-3xl p-6 sm:p-10 space-y-8"
+        class="scroll-mt-24 glass-panel rounded-3xl p-6 sm:p-10 space-y-8"
       >
         <div class="max-w-3xl">
           <span
@@ -1144,6 +1195,11 @@
       const tabsContainer = document.getElementById("screen-tabs");
       const activeImg = document.getElementById("active-screen-img");
       const activeBadge = document.getElementById("active-screen-badge");
+      const activeBadgeMobile = document.getElementById(
+        "active-screen-badge-mobile",
+      );
+      const tourPrevBtn = document.getElementById("tour-prev-btn");
+      const tourNextBtn = document.getElementById("tour-next-btn");
       const activeTitle = document.getElementById("active-screen-title");
       const activeSummary = document.getElementById("active-screen-summary");
       const activeBullets = document.getElementById("active-screen-bullets");
@@ -1152,28 +1208,44 @@
       );
       const modulesCards = document.getElementById("modules-cards");
 
-      function renderInteractiveTour() {
+      function renderInteractiveTour(scrollActiveTab = false) {
         tabsContainer.innerHTML = "";
+        let activeBtn = null;
         screensData.forEach((screen, idx) => {
           const isActive = idx === activeScreenIndex;
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = isActive
-            ? "w-full text-start px-4 py-3 rounded-xl bg-ole-emerald text-ole-navy font-extrabold text-xs sm:text-sm shadow-lg shadow-ole-emerald/25 transition-all cursor-pointer flex items-center justify-between gap-2"
-            : "w-full text-start px-4 py-3 rounded-xl bg-white/5 hover:bg-white/15 text-white/85 font-semibold text-xs sm:text-sm border border-white/10 transition-all cursor-pointer flex items-center justify-between gap-2";
-          btn.innerHTML = `<span>${screen[currentLang].tab}</span><span class="opacity-70 text-xs">${isActive ? "●" : "→"}</span>`;
+            ? "shrink-0 whitespace-nowrap lg:whitespace-normal lg:w-full text-start px-3.5 py-2 lg:px-4 lg:py-3 rounded-full lg:rounded-xl bg-ole-emerald text-ole-navy font-extrabold text-xs sm:text-sm shadow-lg shadow-ole-emerald/25 transition-all cursor-pointer flex items-center justify-between gap-2"
+            : "shrink-0 whitespace-nowrap lg:whitespace-normal lg:w-full text-start px-3.5 py-2 lg:px-4 lg:py-3 rounded-full lg:rounded-xl bg-white/5 hover:bg-white/15 text-white/85 font-semibold text-xs sm:text-sm border border-white/10 transition-all cursor-pointer flex items-center justify-between gap-2";
+          btn.innerHTML = `<span>${screen[currentLang].tab}</span><span class="hidden lg:inline opacity-70 text-xs">${isActive ? "●" : "→"}</span>`;
           btn.addEventListener("click", () => {
             activeScreenIndex = idx;
-            renderInteractiveTour();
+            renderInteractiveTour(true);
           });
+          if (isActive) activeBtn = btn;
           tabsContainer.appendChild(btn);
         });
 
+        if (
+          scrollActiveTab &&
+          activeBtn &&
+          tabsContainer.scrollWidth > tabsContainer.clientWidth
+        ) {
+          activeBtn.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest",
+            inline: "center",
+          });
+        }
+
         const current = screensData[activeScreenIndex];
         const copy = current[currentLang];
+        const badgeText = `${uiText[currentLang].screen_prefix} ${activeScreenIndex + 1} / ${screensData.length}`;
         activeImg.src = current.img;
         activeImg.alt = copy.title;
-        activeBadge.textContent = `${uiText[currentLang].screen_prefix} ${activeScreenIndex + 1} / ${screensData.length}`;
+        activeBadge.textContent = badgeText;
+        if (activeBadgeMobile) activeBadgeMobile.textContent = badgeText;
         activeTitle.textContent = copy.title;
         activeSummary.textContent = copy.summary;
         activeBullets.innerHTML = copy.points
@@ -1182,6 +1254,20 @@
               `<li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-ole-emerald shrink-0"></span><span>${pt}</span></li>`,
           )
           .join("");
+      }
+
+      if (tourPrevBtn) {
+        tourPrevBtn.addEventListener("click", () => {
+          activeScreenIndex =
+            (activeScreenIndex - 1 + screensData.length) % screensData.length;
+          renderInteractiveTour(true);
+        });
+      }
+      if (tourNextBtn) {
+        tourNextBtn.addEventListener("click", () => {
+          activeScreenIndex = (activeScreenIndex + 1) % screensData.length;
+          renderInteractiveTour(true);
+        });
       }
 
       function renderWalkthroughGrid() {
