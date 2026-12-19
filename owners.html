@@ -457,6 +457,27 @@
             >
               Register Your Venue on ole-app.ae →
             </a>
+            <button
+              type="button"
+              data-open-contact
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-ole-emerald/15 hover:bg-ole-emerald/25 border border-ole-emerald/45 text-ole-emerald font-bold text-sm transition-all cursor-pointer"
+            >
+              <svg
+                class="w-4 h-4 shrink-0"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                />
+              </svg>
+              <span data-i18n="cta_contact">Contact Us</span>
+            </button>
           </div>
         </div>
 
@@ -703,15 +724,27 @@
           >
             Join as Stadium Owner (ole-app.ae)
           </a>
-          <a
-            href="https://ole.ae"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm transition-all"
-            data-i18n="cta_site"
+          <button
+            type="button"
+            data-open-contact
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-ole-emerald/45 text-white font-bold text-sm transition-all cursor-pointer"
           >
-            Visit ole.ae
-          </a>
+            <svg
+              class="w-4 h-4 shrink-0 text-ole-emerald"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              />
+            </svg>
+            <span data-i18n="cta_contact">Contact Us</span>
+          </button>
           <a
             href="index.html"
             class="px-6 py-3.5 rounded-2xl bg-ole-crimson hover:bg-ole-crimsonDark text-white font-bold text-sm transition-all"
@@ -728,6 +761,246 @@
     >
       OLE FOR SPORTS PLAYGROUNDS RENTAL AND MANAGEMENT L.L.C • UAE • ole.ae
     </footer>
+
+    <!-- =====================================================================
+       OWNER CONTACT US MODAL
+  ====================================================================== -->
+    <div
+      id="contact-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-ole-navy/80 backdrop-blur-md"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="contact-modal-title"
+    >
+      <div
+        id="contact-modal-panel"
+        class="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-ole-navyLight/95 border border-white/15 shadow-2xl shadow-black/50"
+      >
+        <div
+          class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-ole-emerald via-white to-ole-crimson"
+        ></div>
+
+        <div class="p-6 sm:p-8">
+          <div class="flex items-start justify-between gap-4 mb-5">
+            <div>
+              <span
+                class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-ole-emerald/15 text-ole-emerald border border-ole-emerald/35 mb-2"
+                data-i18n="contact_badge"
+              >
+                OLÉ OWNER SUPPORT
+              </span>
+              <h2
+                id="contact-modal-title"
+                class="font-display font-display-adaptive font-bold text-2xl sm:text-3xl text-white uppercase tracking-tight"
+                data-i18n="contact_title"
+              >
+                Contact Us
+              </h2>
+              <p
+                class="mt-1.5 text-xs sm:text-sm text-white/75 leading-relaxed"
+                data-i18n="contact_subtitle"
+              >
+                Leave your phone number or email address and our team will reach out to you shortly.
+              </p>
+            </div>
+            <button
+              type="button"
+              id="contact-modal-close"
+              aria-label="Close"
+              data-i18n-aria-label="contact_close_aria"
+              class="shrink-0 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white/85 hover:text-white transition-colors cursor-pointer"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <div
+            class="mb-5 px-3.5 py-2.5 rounded-xl bg-ole-emerald/10 border border-ole-emerald/25 text-xs text-ole-emerald/95 flex items-start gap-2"
+          >
+            <svg
+              class="w-4 h-4 shrink-0 mt-0.5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+            <span data-i18n="contact_rule">
+              Please provide at least your phone number or email address. Name and note are optional.
+            </span>
+          </div>
+
+          <form id="contact-form" class="space-y-4" novalidate>
+            <!-- Honeypot field for bots -->
+            <input
+              type="text"
+              name="website"
+              id="contact-website"
+              tabindex="-1"
+              autocomplete="off"
+              class="hidden"
+              aria-hidden="true"
+            />
+
+            <div>
+              <label
+                for="contact-name"
+                class="block text-xs font-bold text-white/90 mb-1.5"
+              >
+                <span data-i18n="contact_name_label">Name</span>
+                <span
+                  class="text-white/45 font-medium ms-1"
+                  data-i18n="contact_optional"
+                  >(optional)</span
+                >
+              </label>
+              <input
+                type="text"
+                id="contact-name"
+                name="name"
+                maxlength="120"
+                autocomplete="name"
+                placeholder="Your name or stadium name"
+                data-i18n-placeholder="contact_name_ph"
+                class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 focus:border-ole-emerald focus:bg-white/10 focus:outline-none focus:ring-2 focus:ring-ole-emerald/25 text-sm text-white placeholder:text-white/35 transition-all"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  for="contact-phone"
+                  class="block text-xs font-bold text-white/90 mb-1.5"
+                >
+                  <span data-i18n="contact_phone_label">Phone Number</span>
+                </label>
+                <input
+                  type="tel"
+                  id="contact-phone"
+                  name="phone"
+                  maxlength="40"
+                  autocomplete="tel"
+                  dir="ltr"
+                  placeholder="+971 50 123 4567"
+                  data-i18n-placeholder="contact_phone_ph"
+                  class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 focus:border-ole-emerald focus:bg-white/10 focus:outline-none focus:ring-2 focus:ring-ole-emerald/25 text-sm text-white placeholder:text-white/35 transition-all rtl:text-right"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="contact-email"
+                  class="block text-xs font-bold text-white/90 mb-1.5"
+                >
+                  <span data-i18n="contact_email_label">Email</span>
+                </label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  name="email"
+                  maxlength="160"
+                  autocomplete="email"
+                  dir="ltr"
+                  placeholder="owner@stadium.ae"
+                  data-i18n-placeholder="contact_email_ph"
+                  class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 focus:border-ole-emerald focus:bg-white/10 focus:outline-none focus:ring-2 focus:ring-ole-emerald/25 text-sm text-white placeholder:text-white/35 transition-all rtl:text-right"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                for="contact-note"
+                class="block text-xs font-bold text-white/90 mb-1.5"
+              >
+                <span data-i18n="contact_note_label">Note</span>
+                <span
+                  class="text-white/45 font-medium ms-1"
+                  data-i18n="contact_optional"
+                  >(optional)</span
+                >
+              </label>
+              <textarea
+                id="contact-note"
+                name="note"
+                rows="3"
+                maxlength="2000"
+                placeholder="Tell us about your pitches, location, or any questions..."
+                data-i18n-placeholder="contact_note_ph"
+                class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 focus:border-ole-emerald focus:bg-white/10 focus:outline-none focus:ring-2 focus:ring-ole-emerald/25 text-sm text-white placeholder:text-white/35 transition-all resize-y"
+              ></textarea>
+            </div>
+
+            <div
+              id="contact-feedback"
+              role="alert"
+              aria-live="polite"
+              class="hidden rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold leading-relaxed"
+            ></div>
+
+            <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+              <button
+                type="button"
+                id="contact-cancel-btn"
+                class="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-white/85 font-semibold text-sm transition-all cursor-pointer"
+                data-i18n="contact_cancel"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                id="contact-submit-btn"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-ole-emerald hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed text-ole-navy font-extrabold text-sm tracking-wide transition-all shadow-lg shadow-ole-emerald/25 cursor-pointer min-w-[140px]"
+              >
+                <svg
+                  id="contact-spinner"
+                  class="hidden w-4 h-4 animate-spin"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <circle
+                    class="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    stroke-width="4"
+                  ></circle>
+                  <path
+                    class="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                  ></path>
+                </svg>
+                <span id="contact-submit-label" data-i18n="contact_submit">
+                  Send Message
+                </span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
 
     <!-- =====================================================================
        INTERACTIVE BILINGUAL DATA & WALKTHROUGH ENGINE
@@ -770,9 +1043,38 @@
           cta_desc:
             "List your football pitches and padel courts on OLÉ Sports to eliminate double-bookings, fill empty hours with instant social promo cards, and track every AED earned across all branches.",
           cta_primary: "Join as Stadium Owner (ole-app.ae)",
-          cta_site: "Visit ole.ae",
+          cta_contact: "Contact Us",
           cta_back: "← Back to Stadium Intro",
           screen_prefix: "Screen",
+          contact_badge: "OLÉ OWNER SUPPORT",
+          contact_title: "Contact Us",
+          contact_subtitle:
+            "Leave your phone number or email address and our team will reach out to you shortly.",
+          contact_close_aria: "Close contact form",
+          contact_rule:
+            "Please provide at least your phone number or email address. Name and note are optional.",
+          contact_name_label: "Name",
+          contact_phone_label: "Phone Number",
+          contact_email_label: "Email",
+          contact_note_label: "Note",
+          contact_optional: "(optional)",
+          contact_name_ph: "Your name or stadium name",
+          contact_phone_ph: "+971 50 123 4567",
+          contact_email_ph: "owner@stadium.ae",
+          contact_note_ph:
+            "Tell us about your pitches, location, or any questions...",
+          contact_cancel: "Cancel",
+          contact_submit: "Send Message",
+          contact_sending: "Sending...",
+          contact_err_missing:
+            "Please provide at least your email address or phone number so we can contact you.",
+          contact_err_email: "Please enter a valid email address.",
+          contact_err_send:
+            "Could not send your message right now. Please try again in a moment.",
+          contact_err_config:
+            "Email service is not configured on the server yet. Please contact the site administrator.",
+          contact_success:
+            "Thank you! Your message has been sent and our team will get back to you soon.",
         },
         ar: {
           nav_sub: "تطبيق إدارة الملاعب للمالك",
@@ -810,9 +1112,37 @@
           cta_desc:
             "أضف ملاعب كرة القدم والبادل الخاصة بك على OLÉ Sports لمنع تعارض الحجوزات، وملء الساعات الفارغة ببطاقات مشاركة جاهزة، ومتابعة أرباح كل فرع بالدرهم.",
           cta_primary: "سجّل كمالك ملعب (ole-app.ae)",
-          cta_site: "زيارة ole.ae",
+          cta_contact: "تواصل معنا",
           cta_back: "→ العودة للمقدمة",
           screen_prefix: "شاشة",
+          contact_badge: "دعم ملاك OLÉ",
+          contact_title: "تواصل معنا",
+          contact_subtitle:
+            "اترك رقم هاتفك أو بريدك الإلكتروني وسيتواصل معك فريقنا قريباً.",
+          contact_close_aria: "إغلاق نموذج التواصل",
+          contact_rule:
+            "يرجى إدخال رقم الهاتف أو البريد الإلكتروني على الأقل. الاسم والملاحظة اختياريان.",
+          contact_name_label: "الاسم",
+          contact_phone_label: "رقم الهاتف",
+          contact_email_label: "البريد الإلكتروني",
+          contact_note_label: "ملاحظة",
+          contact_optional: "(اختياري)",
+          contact_name_ph: "اسمك أو اسم الملعب",
+          contact_phone_ph: "+971 50 123 4567",
+          contact_email_ph: "owner@stadium.ae",
+          contact_note_ph: "أخبرنا عن ملاعبك أو موقعك أو أي استفسار...",
+          contact_cancel: "إلغاء",
+          contact_submit: "إرسال الرسالة",
+          contact_sending: "جارٍ الإرسال...",
+          contact_err_missing:
+            "يرجى إدخال رقم الهاتف أو البريد الإلكتروني على الأقل حتى نتمكن من التواصل معك.",
+          contact_err_email: "يرجى إدخال بريد إلكتروني صحيح.",
+          contact_err_send:
+            "تعذّر إرسال رسالتك حالياً. يرجى المحاولة مرة أخرى بعد قليل.",
+          contact_err_config:
+            "خدمة البريد الإلكتروني غير مهيأة على الخادم بعد. يرجى التواصل مع مسؤول الموقع.",
+          contact_success:
+            "شكراً لك! تم إرسال رسالتك بنجاح وسيتواصل معك فريقنا قريباً.",
         },
       };
 
@@ -1337,10 +1667,206 @@
             el.textContent = uiText[currentLang][key];
         });
 
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-placeholder");
+          if (uiText[currentLang][key])
+            el.setAttribute("placeholder", uiText[currentLang][key]);
+        });
+
+        document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-aria-label");
+          if (uiText[currentLang][key])
+            el.setAttribute("aria-label", uiText[currentLang][key]);
+        });
+
+        if (typeof refreshContactFeedbackLang === "function") {
+          refreshContactFeedbackLang();
+        }
+
         renderInteractiveTour();
         renderWalkthroughGrid();
         renderModulesGrid();
       }
+
+      // =====================================================================
+      // CONTACT US MODAL & VERCEL SUBMISSION ENGINE
+      // =====================================================================
+      const contactModal = document.getElementById("contact-modal");
+      const contactForm = document.getElementById("contact-form");
+      const contactCloseBtn = document.getElementById("contact-modal-close");
+      const contactCancelBtn = document.getElementById("contact-cancel-btn");
+      const contactNameInput = document.getElementById("contact-name");
+      const contactPhoneInput = document.getElementById("contact-phone");
+      const contactEmailInput = document.getElementById("contact-email");
+      const contactNoteInput = document.getElementById("contact-note");
+      const contactWebsiteInput = document.getElementById("contact-website");
+      const contactFeedback = document.getElementById("contact-feedback");
+      const contactSubmitBtn = document.getElementById("contact-submit-btn");
+      const contactSubmitLabel = document.getElementById("contact-submit-label");
+      const contactSpinner = document.getElementById("contact-spinner");
+      const emailCheckRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      let lastFeedbackState = null; // { type: "error" | "success", key: string }
+      let isSubmittingContact = false;
+
+      function setContactFeedback(type, key) {
+        if (!type || !key) {
+          lastFeedbackState = null;
+          contactFeedback.classList.add("hidden");
+          contactFeedback.textContent = "";
+          return;
+        }
+        lastFeedbackState = { type, key };
+        contactFeedback.textContent = uiText[currentLang][key] || "";
+        contactFeedback.classList.remove(
+          "hidden",
+          "bg-ole-crimson/15",
+          "border",
+          "border-ole-crimson/40",
+          "text-red-200",
+          "bg-ole-emerald/15",
+          "border-ole-emerald/40",
+          "text-emerald-200",
+        );
+        if (type === "success") {
+          contactFeedback.classList.add(
+            "bg-ole-emerald/15",
+            "border",
+            "border-ole-emerald/40",
+            "text-emerald-200",
+          );
+        } else {
+          contactFeedback.classList.add(
+            "bg-ole-crimson/15",
+            "border",
+            "border-ole-crimson/40",
+            "text-red-200",
+          );
+        }
+      }
+
+      function refreshContactFeedbackLang() {
+        if (lastFeedbackState) {
+          contactFeedback.textContent =
+            uiText[currentLang][lastFeedbackState.key] || "";
+        }
+        if (isSubmittingContact) {
+          contactSubmitLabel.textContent = uiText[currentLang].contact_sending;
+        }
+      }
+
+      function setContactLoading(loading) {
+        isSubmittingContact = loading;
+        contactSubmitBtn.disabled = loading;
+        contactSpinner.classList.toggle("hidden", !loading);
+        contactSubmitLabel.textContent = loading
+          ? uiText[currentLang].contact_sending
+          : uiText[currentLang].contact_submit;
+      }
+
+      function openContactModal() {
+        setContactFeedback(null, null);
+        contactModal.classList.remove("hidden");
+        contactModal.classList.add("flex");
+        document.body.style.overflow = "hidden";
+        setTimeout(() => {
+          contactNameInput.focus();
+        }, 40);
+      }
+
+      function closeContactModal() {
+        contactModal.classList.add("hidden");
+        contactModal.classList.remove("flex");
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("[data-open-contact]").forEach((btn) => {
+        btn.addEventListener("click", openContactModal);
+      });
+      contactCloseBtn.addEventListener("click", closeContactModal);
+      contactCancelBtn.addEventListener("click", closeContactModal);
+      contactModal.addEventListener("click", (e) => {
+        if (e.target === contactModal) closeContactModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !contactModal.classList.contains("hidden")) {
+          closeContactModal();
+        }
+      });
+
+      [contactPhoneInput, contactEmailInput].forEach((input) => {
+        input.addEventListener("input", () => {
+          if (
+            lastFeedbackState &&
+            (lastFeedbackState.key === "contact_err_missing" ||
+              lastFeedbackState.key === "contact_err_email")
+          ) {
+            setContactFeedback(null, null);
+          }
+        });
+      });
+
+      contactForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (isSubmittingContact) return;
+
+        const name = contactNameInput.value.trim();
+        const phone = contactPhoneInput.value.trim();
+        const email = contactEmailInput.value.trim();
+        const note = contactNoteInput.value.trim();
+        const website = contactWebsiteInput.value.trim();
+
+        // Require at least one of phone or email; name & note are optional.
+        if (!phone && !email) {
+          setContactFeedback("error", "contact_err_missing");
+          contactPhoneInput.focus();
+          return;
+        }
+
+        if (email && !emailCheckRegex.test(email)) {
+          setContactFeedback("error", "contact_err_email");
+          contactEmailInput.focus();
+          return;
+        }
+
+        setContactFeedback(null, null);
+        setContactLoading(true);
+
+        try {
+          const response = await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name,
+              phone,
+              email,
+              note,
+              website,
+              lang: currentLang,
+            }),
+          });
+
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || !data.ok) {
+            if (data.code === "MISSING_CONTACT") {
+              setContactFeedback("error", "contact_err_missing");
+            } else if (data.code === "INVALID_EMAIL") {
+              setContactFeedback("error", "contact_err_email");
+            } else if (data.code === "EMAIL_NOT_CONFIGURED") {
+              setContactFeedback("error", "contact_err_config");
+            } else {
+              setContactFeedback("error", "contact_err_send");
+            }
+            return;
+          }
+
+          contactForm.reset();
+          setContactFeedback("success", "contact_success");
+        } catch (err) {
+          setContactFeedback("error", "contact_err_send");
+        } finally {
+          setContactLoading(false);
+        }
+      });
 
       document
         .getElementById("lang-toggle-btn")

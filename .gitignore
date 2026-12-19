@@ -1,2 +1,8 @@
 # Keep raw 1080p Flow source clips locally without bloating git/Vercel deploys
 *_1080p*.mp4
+
+# Local environment secrets and Vercel state
+.env
+.env.local
+.env.*.local
+.vercel
