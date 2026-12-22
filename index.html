@@ -119,9 +119,10 @@
       }
     </script>
 
-    <!-- Preload Hero Pitch & Idle Frame for Instant First Paint -->
-    <link rel="preload" as="image" href="assets/hero/pitch-bg.jpg" />
-    <link rel="preload" as="image" href="assets/hero/man-idle.jpg" />
+    <!-- Preload Hero Pitch, Idle Frame & Ball Cursor for Instant First Paint -->
+    <link rel="preload" as="image" href="assets/hero/pitch-bg.webp" type="image/webp" />
+    <link rel="preload" as="image" href="assets/hero/man-idle.webp" type="image/webp" />
+    <link rel="preload" as="image" href="assets/brand/ole-ball-cursor.webp" type="image/webp" />
 
     <!-- Google Fonts: Oswald, Montserrat & Cairo (Arabic) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -282,6 +283,84 @@
       }
       html[lang="ar"] body {
         font-family: "Cairo", sans-serif !important;
+      }
+
+      /* Custom OLÉ Football Mouse Cursor (Desktop Mouse Only) */
+      @media (hover: hover) and (pointer: fine) {
+        html.ball-cursor-active,
+        html.ball-cursor-active * {
+          cursor: none !important;
+        }
+      }
+
+      #ole-ball-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 42px;
+        height: 42px;
+        margin-left: -21px;
+        margin-top: -21px;
+        z-index: 9999;
+        pointer-events: none;
+        opacity: 0;
+        will-change: transform, opacity;
+        transition: opacity 0.18s ease;
+      }
+
+      #ole-ball-cursor.visible {
+        opacity: 1;
+      }
+
+      #ole-ball-cursor .ball-scale {
+        width: 100%;
+        height: 100%;
+        transition:
+          transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+          filter 0.18s ease;
+        filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+      }
+
+      #ole-ball-cursor.is-hover .ball-scale {
+        transform: scale(1.18);
+        filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.65))
+          drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+      }
+
+      #ole-ball-cursor.is-pressed .ball-scale {
+        transform: scale(0.82);
+      }
+
+      #ole-ball-cursor img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        user-select: none;
+        -webkit-user-drag: none;
+        will-change: transform;
+      }
+
+      @keyframes ballKickRipple {
+        0% {
+          transform: translate(-50%, -50%) scale(0.45);
+          opacity: 0.75;
+        }
+        100% {
+          transform: translate(-50%, -50%) scale(1.85);
+          opacity: 0;
+        }
+      }
+
+      .ball-kick-ripple {
+        position: fixed;
+        width: 44px;
+        height: 44px;
+        border-radius: 9999px;
+        border: 2px solid rgba(255, 255, 255, 0.85);
+        box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+        pointer-events: none;
+        z-index: 9998;
+        animation: ballKickRipple 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       }
     </style>
   </head>
@@ -1019,6 +1098,15 @@
     ></div>
 
     <!-- =====================================================================
+       7B. CUSTOM OLÉ FOOTBALL CURSOR (HOME PAGE DESKTOP MOUSE ONLY)
+  ====================================================================== -->
+    <div id="ole-ball-cursor" aria-hidden="true">
+      <div class="ball-scale">
+        <img src="assets/brand/ole-ball-cursor.webp" alt="" decoding="async" />
+      </div>
+    </div>
+
+    <!-- =====================================================================
        8. INTERACTIVE ENGINE: GSAP SCRUBBING, PROCEDURAL CANVAS, BILINGUAL & AUDIO
   ====================================================================== -->
     <script>
@@ -1165,18 +1253,20 @@
         });
 
         /* -------------------------------------------------------------------
-         B. INTERACTIVE MATCHDAY HERO ENGINE (HEAD-TRACKING SPRITE CANVAS)
-         Uses 12 mobile-safe JPEG strips (3760x693 each, 20 frames per strip)
-         plus instant first-paint pitch-bg.jpg + man-idle.jpg.
+         B. INTERACTIVE MATCHDAY HERO ENGINE (HIGH-RES HEAD-TRACKING CANVAS)
+         Uses 3200x1800 hybrid-restored stadium pitch + 20 mobile-safe crisp
+         1.5x WebP sprite strips (3384x1040 each, 12 frames per strip).
       ------------------------------------------------------------------- */
         const FW = 188,
           FH = 693,
+          SRC_FW = 282,
+          SRC_FH = 1040,
           SX = 706,
           SY = 207,
           N = 240,
           IDLE = 200,
-          FRAMES_PER_STRIP = 20,
-          STRIP_COUNT = 12;
+          FRAMES_PER_STRIP = 12,
+          STRIP_COUNT = 20;
 
         const heroCanvas = document.getElementById("matchday-hero-canvas");
         const heroCtx = heroCanvas.getContext("2d");
@@ -1280,6 +1370,8 @@
           heroCanvas.width = Math.round(W * d);
           heroCanvas.height = Math.round(H * d);
           heroCtx.setTransform(d, 0, 0, d, 0, 0);
+          heroCtx.imageSmoothingEnabled = true;
+          heroCtx.imageSmoothingQuality = "high";
           s = Math.max(W / 1600, H / 900);
           ox = (W - 1600 * s) / 2;
           oy = H - 900 * s;
@@ -1294,28 +1386,28 @@
           const localIdx = (f - 1) % FRAMES_PER_STRIP;
           const strip = stripImgs[stripIdx];
           if (stripsReady && strip && strip.complete && strip.naturalWidth > 0) {
-            // Inset 1px horizontally to avoid bilinear bleed from adjacent frames in the strip
+            // Inset 2px horizontally in 1.5x source space to prevent adjacent-frame bleed
             heroCtx.drawImage(
               strip,
-              localIdx * FW + 1,
+              localIdx * SRC_FW + 2,
               0,
-              FW - 2,
-              FH,
-              ox + (SX + 1) * s,
+              SRC_FW - 4,
+              SRC_FH,
+              ox + (SX + 4 / 3) * s,
               oy + SY * s,
-              (FW - 2) * s,
+              (FW - 8 / 3) * s,
               FH * s,
             );
           } else if (idleImg.complete && idleImg.naturalWidth > 0) {
             heroCtx.drawImage(
               idleImg,
-              1,
+              2,
               0,
-              FW - 2,
-              FH,
-              ox + (SX + 1) * s,
+              SRC_FW - 4,
+              SRC_FH,
+              ox + (SX + 4 / 3) * s,
               oy + SY * s,
-              (FW - 2) * s,
+              (FW - 8 / 3) * s,
               FH * s,
             );
           }
@@ -1452,10 +1544,10 @@
             img.src = src;
           });
 
-        // 1) Instant First Paint: background + idle pose (~333 KB total)
+        // 1) Instant First Paint: 3200x1800 pitch + crisp 1.5x idle pose
         Promise.all([
-          loadImg(bgImg, "assets/hero/pitch-bg.jpg"),
-          loadImg(idleImg, "assets/hero/man-idle.jpg"),
+          loadImg(bgImg, "assets/hero/pitch-bg.webp"),
+          loadImg(idleImg, "assets/hero/man-idle.webp"),
         ])
           .then(() => {
             baseReady = true;
@@ -1465,12 +1557,12 @@
             if (heroLoadingMsg) heroLoadingMsg.remove();
             startHeroLoop();
 
-            // 2) Load the 12 mobile-safe sprite strips in parallel
+            // 2) Load the 20 mobile-safe high-res WebP sprite strips in parallel
             return Promise.all(
               stripImgs.map((img, i) =>
                 loadImg(
                   img,
-                  `assets/hero/sheet-${String(i).padStart(2, "0")}.jpg`,
+                  `assets/hero/sheet-${String(i).padStart(2, "0")}.webp`,
                 ),
               ),
             );
@@ -1753,6 +1845,91 @@
             );
           }
         });
+
+        /* -------------------------------------------------------------------
+         G. CUSTOM OLÉ FOOTBALL MOUSE CURSOR (DESKTOP FINE-POINTER ONLY)
+         Rolls naturally as the mouse moves and bounces/ripples on click.
+      ------------------------------------------------------------------- */
+        const ballCursor = document.getElementById("ole-ball-cursor");
+        const ballImg = ballCursor ? ballCursor.querySelector("img") : null;
+        const canHoverMouse = matchMedia(
+          "(hover: hover) and (pointer: fine)",
+        ).matches;
+
+        if (ballCursor && ballImg && canHoverMouse) {
+          let lastBallX = null,
+            lastBallY = null,
+            ballAngle = 0;
+
+          const interactiveSelector =
+            'a, button, [role="button"], input, select, textarea';
+
+          function activateBallAt(e) {
+            if (e.pointerType && e.pointerType !== "mouse") {
+              ballCursor.classList.remove("visible", "is-hover", "is-pressed");
+              document.documentElement.classList.remove("ball-cursor-active");
+              return;
+            }
+            const x = e.clientX,
+              y = e.clientY;
+            if (lastBallX !== null && !prefersReducedMotion) {
+              const dx = x - lastBallX;
+              const dy = y - lastBallY;
+              ballAngle = (ballAngle + dx * 0.55 + dy * 0.18) % 360;
+              ballImg.style.transform = `rotate(${ballAngle.toFixed(1)}deg)`;
+            }
+            lastBallX = x;
+            lastBallY = y;
+
+            ballCursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+            if (!ballCursor.classList.contains("visible")) {
+              ballCursor.classList.add("visible");
+              document.documentElement.classList.add("ball-cursor-active");
+            }
+
+            const overInteractive = Boolean(
+              e.target &&
+                e.target.closest &&
+                e.target.closest(interactiveSelector),
+            );
+            ballCursor.classList.toggle("is-hover", overInteractive);
+          }
+
+          window.addEventListener("pointermove", activateBallAt, {
+            passive: true,
+          });
+          window.addEventListener(
+            "pointerdown",
+            (e) => {
+              if (e.pointerType && e.pointerType !== "mouse") return;
+              activateBallAt(e);
+              ballCursor.classList.add("is-pressed");
+
+              if (!prefersReducedMotion) {
+                const ripple = document.createElement("span");
+                ripple.className = "ball-kick-ripple";
+                ripple.style.left = `${e.clientX}px`;
+                ripple.style.top = `${e.clientY}px`;
+                document.body.appendChild(ripple);
+                ripple.addEventListener("animationend", () => ripple.remove(), {
+                  once: true,
+                });
+              }
+            },
+            { passive: true },
+          );
+          window.addEventListener(
+            "pointerup",
+            () => ballCursor.classList.remove("is-pressed"),
+            { passive: true },
+          );
+          document.documentElement.addEventListener("mouseleave", () => {
+            ballCursor.classList.remove("visible", "is-hover", "is-pressed");
+          });
+          window.addEventListener("blur", () => {
+            ballCursor.classList.remove("visible", "is-hover", "is-pressed");
+          });
+        }
       });
     </script>
   </body>
