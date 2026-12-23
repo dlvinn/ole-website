@@ -119,9 +119,9 @@
       }
     </script>
 
-    <!-- Preload Hero Pitch, Idle Frame & Ball Cursor for Instant First Paint -->
-    <link rel="preload" as="image" href="assets/hero/pitch-bg.webp" type="image/webp" />
-    <link rel="preload" as="image" href="assets/hero/man-idle.webp" type="image/webp" />
+    <!-- Preload Ultra-HD Body Pitch, HD Idle Head & Ball Cursor for Instant First Paint -->
+    <link rel="preload" as="image" href="assets/hero/hero-body-hd.webp" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/hero/head-idle-hd.webp" type="image/webp" fetchpriority="high" />
     <link rel="preload" as="image" href="assets/brand/ole-ball-cursor.webp" type="image/webp" />
 
     <!-- Google Fonts: Oswald, Montserrat & Cairo (Arabic) -->
@@ -1253,16 +1253,17 @@
         });
 
         /* -------------------------------------------------------------------
-         B. INTERACTIVE MATCHDAY HERO ENGINE (HIGH-RES HEAD-TRACKING CANVAS)
-         Uses 3200x1800 hybrid-restored stadium pitch + 20 mobile-safe crisp
-         1.5x WebP sprite strips (3384x1040 each, 12 frames per strip).
+         B. HYBRID ULTRA-HD MATCHDAY HERO ENGINE (HD BODY + LIVE HEAD TRACKING)
+         3200x1800 AI-restored HD body locked seamlessly onto the pitch +
+         20 mobile-safe 6x2 sharpened 2x Retina head strips (372x288/frame).
       ------------------------------------------------------------------- */
-        const FW = 188,
-          FH = 693,
-          SRC_FW = 282,
-          SRC_FH = 1040,
-          SX = 706,
-          SY = 207,
+        const HX = 707,
+          HY = 207,
+          HW = 186,
+          HH = 144,
+          HEAD_SRC_W = 372,
+          HEAD_SRC_H = 288,
+          HEAD_COLS = 6,
           N = 240,
           IDLE = 200,
           FRAMES_PER_STRIP = 12,
@@ -1382,34 +1383,42 @@
 
         function drawFrame(f, alpha) {
           heroCtx.globalAlpha = alpha;
-          const stripIdx = Math.floor((f - 1) / FRAMES_PER_STRIP);
-          const localIdx = (f - 1) % FRAMES_PER_STRIP;
-          const strip = stripImgs[stripIdx];
-          if (stripsReady && strip && strip.complete && strip.naturalWidth > 0) {
-            // Inset 2px horizontally in 1.5x source space to prevent adjacent-frame bleed
-            heroCtx.drawImage(
-              strip,
-              localIdx * SRC_FW + 2,
-              0,
-              SRC_FW - 4,
-              SRC_FH,
-              ox + (SX + 4 / 3) * s,
-              oy + SY * s,
-              (FW - 8 / 3) * s,
-              FH * s,
-            );
-          } else if (idleImg.complete && idleImg.naturalWidth > 0) {
-            heroCtx.drawImage(
-              idleImg,
-              2,
-              0,
-              SRC_FW - 4,
-              SRC_FH,
-              ox + (SX + 4 / 3) * s,
-              oy + SY * s,
-              (FW - 8 / 3) * s,
-              FH * s,
-            );
+          const useIdleHd =
+            !stripsReady ||
+            (f === IDLE && idleImg.complete && idleImg.naturalWidth > 0);
+          if (useIdleHd) {
+            if (idleImg.complete && idleImg.naturalWidth > 0) {
+              heroCtx.drawImage(
+                idleImg,
+                0,
+                0,
+                HEAD_SRC_W,
+                HEAD_SRC_H,
+                ox + HX * s,
+                oy + HY * s,
+                HW * s,
+                HH * s,
+              );
+            }
+          } else {
+            const stripIdx = Math.floor((f - 1) / FRAMES_PER_STRIP);
+            const localIdx = (f - 1) % FRAMES_PER_STRIP;
+            const strip = stripImgs[stripIdx];
+            if (strip && strip.complete && strip.naturalWidth > 0) {
+              const col = localIdx % HEAD_COLS;
+              const row = Math.floor(localIdx / HEAD_COLS);
+              heroCtx.drawImage(
+                strip,
+                col * HEAD_SRC_W,
+                row * HEAD_SRC_H,
+                HEAD_SRC_W,
+                HEAD_SRC_H,
+                ox + HX * s,
+                oy + HY * s,
+                HW * s,
+                HH * s,
+              );
+            }
           }
           heroCtx.globalAlpha = 1;
         }
@@ -1509,6 +1518,7 @@
         const onPointerMove = (e) => {
           pointer = [e.clientX, e.clientY];
           lastPointerMove = performance.now();
+          if (rafId === null && baseReady) startHeroLoop();
         };
         const onPointerLeave = () => {
           pointer = null;
@@ -1532,6 +1542,7 @@
         });
         document.documentElement.addEventListener("mouseleave", onPointerLeave);
         window.addEventListener("blur", onPointerLeave);
+        window.addEventListener("focus", startHeroLoop);
         window.addEventListener("resize", sizeCanvas);
         document.addEventListener("visibilitychange", () => {
           if (!document.hidden) startHeroLoop();
@@ -1544,10 +1555,10 @@
             img.src = src;
           });
 
-        // 1) Instant First Paint: 3200x1800 pitch + crisp 1.5x idle pose
+        // 1) Instant First Paint: 3200x1800 HD body pitch + AI-restored HD idle head
         Promise.all([
-          loadImg(bgImg, "assets/hero/pitch-bg.webp"),
-          loadImg(idleImg, "assets/hero/man-idle.webp"),
+          loadImg(bgImg, "assets/hero/hero-body-hd.webp"),
+          loadImg(idleImg, "assets/hero/head-idle-hd.webp"),
         ])
           .then(() => {
             baseReady = true;
@@ -1557,12 +1568,12 @@
             if (heroLoadingMsg) heroLoadingMsg.remove();
             startHeroLoop();
 
-            // 2) Load the 20 mobile-safe high-res WebP sprite strips in parallel
+            // 2) Load the 20 mobile-safe 6x2 sharpened 2x head strips in parallel
             return Promise.all(
               stripImgs.map((img, i) =>
                 loadImg(
                   img,
-                  `assets/hero/sheet-${String(i).padStart(2, "0")}.webp`,
+                  `assets/hero/head-${String(i).padStart(2, "0")}.webp`,
                 ),
               ),
             );
