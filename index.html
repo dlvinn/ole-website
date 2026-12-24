@@ -119,9 +119,8 @@
       }
     </script>
 
-    <!-- Preload Ultra-HD Body Pitch, HD Idle Head & Ball Cursor for Instant First Paint -->
-    <link rel="preload" as="image" href="assets/hero/hero-body-hd.webp" type="image/webp" fetchpriority="high" />
-    <link rel="preload" as="image" href="assets/hero/head-idle-hd.webp" type="image/webp" fetchpriority="high" />
+    <!-- Preload Stadium Pitch & Ball Cursor for Instant First Paint -->
+    <link rel="preload" as="image" href="assets/hero/pitch-bg.webp" type="image/webp" fetchpriority="high" />
     <link rel="preload" as="image" href="assets/brand/ole-ball-cursor.webp" type="image/webp" />
 
     <!-- Google Fonts: Oswald, Montserrat & Cairo (Arabic) -->
@@ -162,6 +161,16 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
+    <!-- Three.js Import Map (for Interactive 3D GLB Hero) -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+
     <style>
       :root {
         --ole-navy: #0b132b;
@@ -194,7 +203,19 @@
         border-radius: 999px;
       }
 
-      /* Interactive Matchday Hero Canvas */
+      /* 3200x1800 Stadium Pitch Backdrop + Interactive 3D WebGL Canvas */
+      #stadium-pitch-bg {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center bottom;
+        display: block;
+        user-select: none;
+        -webkit-user-drag: none;
+        pointer-events: none;
+      }
       #matchday-hero-canvas {
         position: fixed;
         inset: 0;
@@ -366,23 +387,41 @@
   </head>
   <body class="antialiased selection:bg-ole-crimson selection:text-white">
     <!-- =====================================================================
-       1. BACKGROUND MEDIA LAYER (INTERACTIVE MATCHDAY HERO CANVAS)
+       1. BACKGROUND MEDIA LAYER (3200x1800 STADIUM PITCH + 3D GLB PLAYER)
   ====================================================================== -->
     <div class="fixed inset-0 w-full h-full z-0 overflow-hidden bg-[#0d1a10]">
-      <!-- Interactive Canvas: Man on OLÉ pitch who tracks cursor / touch -->
+      <img
+        id="stadium-pitch-bg"
+        src="assets/hero/pitch-bg.webp"
+        alt="Sunlit UAE OLÉ stadium football pitch"
+        width="3200"
+        height="1800"
+        decoding="async"
+        fetchpriority="high"
+        draggable="false"
+      />
+
+      <!-- Interactive 3D WebGL Canvas: OLÉ Player GLB Model -->
       <canvas
         id="matchday-hero-canvas"
         role="img"
-        aria-label="A man standing on an OLÉ football pitch who watches your cursor"
+        aria-label="Interactive 3D OLÉ football player standing on the stadium pitch"
       ></canvas>
 
-      <!-- Subtle initial loading message (removed immediately once pitch + idle paint) -->
-      <p
+      <!-- Loading Progress Pill (fades out as soon as 3D model is ready) -->
+      <div
         id="hero-loading-msg"
-        class="fixed inset-0 z-10 grid place-items-center m-0 text-sm font-semibold tracking-widest uppercase text-white/80 pointer-events-none transition-opacity duration-300"
+        class="fixed inset-0 z-10 grid place-items-center pointer-events-none transition-opacity duration-300"
       >
-        Loading the pitch…
-      </p>
+        <div
+          class="glass-panel rounded-full px-5 py-2.5 flex items-center gap-3 text-xs font-bold tracking-widest uppercase text-white/90"
+        >
+          <span
+            class="w-2 h-2 rounded-full bg-ole-emerald animate-ping"
+          ></span>
+          <span id="hero-loading-text">Loading 3D Player…</span>
+        </div>
+      </div>
 
       <!-- Scroll-Activated Readability Scrim (0 at top so man & stadium stay crystal clear) -->
       <div
@@ -1253,339 +1292,13 @@
         });
 
         /* -------------------------------------------------------------------
-         B. HYBRID ULTRA-HD MATCHDAY HERO ENGINE (HD BODY + LIVE HEAD TRACKING)
-         3200x1800 AI-restored HD body locked seamlessly onto the pitch +
-         20 mobile-safe 6x2 sharpened 2x Retina head strips (372x288/frame).
+         B. HERO MOTION PREFERENCES & SHARED SCROLL STATE (3D MODULE BELOW)
       ------------------------------------------------------------------- */
-        const HX = 707,
-          HY = 207,
-          HW = 186,
-          HH = 144,
-          HEAD_SRC_W = 372,
-          HEAD_SRC_H = 288,
-          HEAD_COLS = 6,
-          N = 240,
-          IDLE = 200,
-          FRAMES_PER_STRIP = 12,
-          STRIP_COUNT = 20;
-
-        const heroCanvas = document.getElementById("matchday-hero-canvas");
-        const heroCtx = heroCanvas.getContext("2d");
-        const heroLoadingMsg = document.getElementById("hero-loading-msg");
         const scrollScrim = document.getElementById("scroll-scrim");
         const prefersReducedMotion = matchMedia(
           "(prefers-reduced-motion: reduce)",
         ).matches;
-
-        // [frame, gazeX, gazeY]: where he looks at key points in the clip
-        const KEYFRAMES = [
-          [5, 0, 0],
-          [33, -1, 0],
-          [53, -0.8, 1],
-          [69, -1, -0.2],
-          [85, -0.9, -1],
-          [101, 0, 0],
-          [105, 0, 0],
-          [117, 1, 0],
-          [137, 0.8, 1],
-          [153, 1, -0.2],
-          [165, 0.9, -1],
-          [189, 0, 0],
-        ];
-        const gaze = [];
-        for (let k = 0; k < KEYFRAMES.length - 1; k++) {
-          const [a, x, y] = KEYFRAMES[k],
-            [b, u, v] = KEYFRAMES[k + 1];
-          for (let f = a; f <= b; f++) {
-            const t = (f - a) / (b - a);
-            gaze[f] = [x + (u - x) * t, y + (v - y) * t];
-          }
-        }
-
-        // Frame graph: neighbours in time + jumps between matching poses (frame 1 skipped)
-        const adj = Array.from({ length: N + 1 }, () => []);
-        const linkFrames = (a, b) => {
-          adj[a].push(b);
-          adj[b].push(a);
-        };
-        for (let f = 5; f < N; f++) linkFrames(f, f + 1);
-        const hubs = [5, 101, 105, 189, IDLE];
-        hubs.forEach((a, i) =>
-          hubs.slice(i + 1).forEach((b) => linkFrames(a, b)),
-        );
-        linkFrames(33, 69);
-        linkFrames(117, 153);
-
-        let dist,
-          hop,
-          goal = 0;
-        function route(t) {
-          if (t === goal) return;
-          goal = t;
-          dist = [];
-          hop = [];
-          dist[t] = 0;
-          const q = [t];
-          for (const a of q) {
-            for (const b of adj[a]) {
-              if (dist[b] === undefined) {
-                dist[b] = dist[a] + 1;
-                hop[b] = a;
-                q.push(b);
-              }
-            }
-          }
-        }
-
-        let W = 0,
-          H = 0,
-          s = 1,
-          ox = 0,
-          oy = 0,
-          man = 630,
-          feet = 837;
-        let cur = IDLE,
-          prev = IDLE,
-          fade = 1,
-          acc = 0,
-          pointer = null,
-          lastPointerMove = 0,
-          sx = 0,
-          sy = 0,
-          pick = IDLE,
-          lastTime = 0,
-          rest = 0;
-        let scrubProgress = 0;
-        let baseReady = false;
-        let stripsReady = false;
-        let rafId = null;
-
-        const bgImg = new Image();
-        const idleImg = new Image();
-        const stripImgs = Array.from({ length: STRIP_COUNT }, () => new Image());
-
-        function sizeCanvas() {
-          const d = Math.min(window.devicePixelRatio || 1, 2);
-          W = window.innerWidth;
-          H = window.innerHeight;
-          heroCanvas.width = Math.round(W * d);
-          heroCanvas.height = Math.round(H * d);
-          heroCtx.setTransform(d, 0, 0, d, 0, 0);
-          heroCtx.imageSmoothingEnabled = true;
-          heroCtx.imageSmoothingQuality = "high";
-          s = Math.max(W / 1600, H / 900);
-          ox = (W - 1600 * s) / 2;
-          oy = H - 900 * s;
-          man = 630 * s;
-          feet = oy + 837 * s;
-          if (baseReady) drawHero();
-        }
-
-        function drawFrame(f, alpha) {
-          heroCtx.globalAlpha = alpha;
-          const useIdleHd =
-            !stripsReady ||
-            (f === IDLE && idleImg.complete && idleImg.naturalWidth > 0);
-          if (useIdleHd) {
-            if (idleImg.complete && idleImg.naturalWidth > 0) {
-              heroCtx.drawImage(
-                idleImg,
-                0,
-                0,
-                HEAD_SRC_W,
-                HEAD_SRC_H,
-                ox + HX * s,
-                oy + HY * s,
-                HW * s,
-                HH * s,
-              );
-            }
-          } else {
-            const stripIdx = Math.floor((f - 1) / FRAMES_PER_STRIP);
-            const localIdx = (f - 1) % FRAMES_PER_STRIP;
-            const strip = stripImgs[stripIdx];
-            if (strip && strip.complete && strip.naturalWidth > 0) {
-              const col = localIdx % HEAD_COLS;
-              const row = Math.floor(localIdx / HEAD_COLS);
-              heroCtx.drawImage(
-                strip,
-                col * HEAD_SRC_W,
-                row * HEAD_SRC_H,
-                HEAD_SRC_W,
-                HEAD_SRC_H,
-                ox + HX * s,
-                oy + HY * s,
-                HW * s,
-                HH * s,
-              );
-            }
-          }
-          heroCtx.globalAlpha = 1;
-        }
-
-        function drawHero() {
-          if (!bgImg.complete || !bgImg.naturalWidth) return;
-          heroCtx.drawImage(bgImg, ox, oy, 1600 * s, 900 * s);
-          if (fade < 1) drawFrame(prev, 1);
-          drawFrame(cur, fade);
-        }
-
-        function chooseFrame() {
-          const d = (f) => Math.hypot(gaze[f][0] - sx, gaze[f][1] - sy);
-          if (Math.hypot(sx, sy) < 0.16) return IDLE;
-          let best = 5;
-          for (let f = 6; f <= 189; f++) if (d(f) < d(best)) best = f;
-          return gaze[pick] && d(pick) < d(best) + 0.05 ? pick : best;
-        }
-
-        // Subtle contextual glance toward active side cards when user isn't moving cursor
-        function getScrollAutoGaze() {
-          const isRtl = document.documentElement.getAttribute("dir") === "rtl";
-          if (scrubProgress >= 0.36 && scrubProgress <= 0.59) {
-            return [isRtl ? 0.78 : -0.78, 0.55];
-          }
-          if (scrubProgress >= 0.6 && scrubProgress <= 0.81) {
-            return [isRtl ? -0.78 : 0.78, 0.55];
-          }
-          return null;
-        }
-
-        function tickHero(now) {
-          if (document.hidden) {
-            rafId = null;
-            return;
-          }
-          const dt = Math.min((now - lastTime) / 1000, 0.05);
-          lastTime = now;
-
-          const pointerActive =
-            pointer && now - lastPointerMove < 2600;
-          const autoGaze = !pointerActive ? getScrollAutoGaze() : null;
-
-          let tx = 0,
-            ty = 0;
-          if (pointerActive) {
-            tx = Math.max(-1, Math.min(1, (pointer[0] - W / 2) / (W * 0.35)));
-            ty = Math.max(
-              -1,
-              Math.min(1, (pointer[1] - (feet - man * 0.9)) / (H * 0.3)),
-            );
-          } else if (autoGaze && !prefersReducedMotion) {
-            tx = autoGaze[0];
-            ty = autoGaze[1];
-          }
-
-          const k = 1 - Math.exp(-dt * 9);
-          sx += (tx - sx) * k;
-          sy += (ty - sy) * k;
-
-          const hasTarget = Boolean(pointerActive || (autoGaze && !prefersReducedMotion));
-          pick = hasTarget ? chooseFrame() : IDLE;
-          let t = pick;
-          if (!hasTarget && !prefersReducedMotion && cur >= IDLE) {
-            rest += dt;
-            t = Math.round(IDLE + 18 - 18 * Math.cos(rest * 0.7));
-          } else {
-            rest = 0;
-          }
-
-          if (stripsReady) {
-            route(t);
-            fade = Math.min(1, fade + dt / 0.12);
-            if (cur === t) acc = 0;
-            else acc += dt * Math.min(150, 20 + dist[cur] * 4);
-            while (acc >= 1 && cur !== t) {
-              const n = hop[cur];
-              if (Math.abs(n - cur) > 1) {
-                prev = cur;
-                fade = 0;
-              }
-              cur = n;
-              acc--;
-            }
-          }
-
-          drawHero();
-          rafId = requestAnimationFrame(tickHero);
-        }
-
-        function startHeroLoop() {
-          if (rafId !== null || !baseReady) return;
-          lastTime = performance.now();
-          rafId = requestAnimationFrame(tickHero);
-        }
-
-        const onPointerMove = (e) => {
-          pointer = [e.clientX, e.clientY];
-          lastPointerMove = performance.now();
-          if (rafId === null && baseReady) startHeroLoop();
-        };
-        const onPointerLeave = () => {
-          pointer = null;
-        };
-
-        window.addEventListener("pointermove", onPointerMove, {
-          passive: true,
-        });
-        window.addEventListener("pointerdown", onPointerMove, {
-          passive: true,
-        });
-        window.addEventListener(
-          "pointerup",
-          (e) => {
-            if (e.pointerType !== "mouse") onPointerLeave();
-          },
-          { passive: true },
-        );
-        window.addEventListener("pointercancel", onPointerLeave, {
-          passive: true,
-        });
-        document.documentElement.addEventListener("mouseleave", onPointerLeave);
-        window.addEventListener("blur", onPointerLeave);
-        window.addEventListener("focus", startHeroLoop);
-        window.addEventListener("resize", sizeCanvas);
-        document.addEventListener("visibilitychange", () => {
-          if (!document.hidden) startHeroLoop();
-        });
-
-        const loadImg = (img, src) =>
-          new Promise((ok, no) => {
-            img.onload = ok;
-            img.onerror = no;
-            img.src = src;
-          });
-
-        // 1) Instant First Paint: 3200x1800 HD body pitch + AI-restored HD idle head
-        Promise.all([
-          loadImg(bgImg, "assets/hero/hero-body-hd.webp"),
-          loadImg(idleImg, "assets/hero/head-idle-hd.webp"),
-        ])
-          .then(() => {
-            baseReady = true;
-            sizeCanvas();
-            drawHero();
-            heroCanvas.classList.add("on");
-            if (heroLoadingMsg) heroLoadingMsg.remove();
-            startHeroLoop();
-
-            // 2) Load the 20 mobile-safe 6x2 sharpened 2x head strips in parallel
-            return Promise.all(
-              stripImgs.map((img, i) =>
-                loadImg(
-                  img,
-                  `assets/hero/head-${String(i).padStart(2, "0")}.webp`,
-                ),
-              ),
-            );
-          })
-          .then(() => {
-            stripsReady = true;
-          })
-          .catch(() => {
-            if (heroLoadingMsg && !baseReady) {
-              heroLoadingMsg.textContent = "Unable to load pitch visuals.";
-            }
-          });
+        window.__oleScrubProgress = 0;
 
         /* -------------------------------------------------------------------
          C. MASTER SCROLL PROGRESS & SCRIM CONTROLLER (500VH CONTAINER)
@@ -1610,7 +1323,7 @@
           scrub: 0.6,
           onUpdate: (self) => {
             const p = self.progress;
-            scrubProgress = p;
+            window.__oleScrubProgress = p;
 
             // Update Vertical Pitch Progress Indicator
             if (progressBar)
@@ -1942,6 +1655,253 @@
           });
         }
       });
+    </script>
+
+    <!-- =====================================================================
+       INTERACTIVE 3D RIGGED GLB HERO ENGINE (THREE.JS)
+       Renders assets/hero/ole-man-rigged.glb over the 3200x1800 stadium pitch
+       with real-time Mixamo Neck/Head bone cursor tracking + idle animation.
+  ====================================================================== -->
+    <script type="module">
+      import * as THREE from "three";
+      import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+      const canvas = document.getElementById("matchday-hero-canvas");
+      const loadingWrap = document.getElementById("hero-loading-msg");
+      const loadingText = document.getElementById("hero-loading-text");
+      const prefersReducedMotion = matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: "high-performance",
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.12;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(
+        34,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        50,
+      );
+
+      function updateCameraLayout() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const aspect = w / Math.max(h, 1);
+        renderer.setSize(w, h, false);
+        camera.aspect = aspect;
+        const baseZ = aspect < 0.8 ? 4.05 + (0.8 - aspect) * 1.45 : 4.05;
+        camera.userData.baseZ = baseZ;
+        camera.position.set(0, 1.06, baseZ);
+        camera.lookAt(0, 0.96, 0);
+        camera.updateProjectionMatrix();
+      }
+      updateCameraLayout();
+
+      // Healthy Warm Stadium Sunlight + Front Eye-Level Fill + Turf Bounce
+      const hemiLight = new THREE.HemisphereLight(0xf2f6ff, 0x3b582c, 1.45);
+      scene.add(hemiLight);
+
+      const sunKey = new THREE.DirectionalLight(0xfff0d4, 2.35);
+      sunKey.position.set(3.8, 5.2, 4.8);
+      sunKey.castShadow = true;
+      sunKey.shadow.mapSize.set(2048, 2048);
+      sunKey.shadow.camera.near = 0.5;
+      sunKey.shadow.camera.far = 20;
+      sunKey.shadow.camera.left = -2.2;
+      sunKey.shadow.camera.right = 2.2;
+      sunKey.shadow.camera.top = 2.6;
+      sunKey.shadow.camera.bottom = -1.2;
+      sunKey.shadow.bias = -0.0005;
+      scene.add(sunKey);
+
+      // Soft warm front eye-level fill so eyes & cheeks look healthy and natural (no dark eye-socket shadows)
+      const frontFill = new THREE.DirectionalLight(0xffe8d2, 1.35);
+      frontFill.position.set(-1.2, 1.85, 5.0);
+      scene.add(frontFill);
+
+      const rimLight = new THREE.DirectionalLight(0xffcf87, 1.5);
+      rimLight.position.set(3.2, 3.6, -3.5);
+      scene.add(rimLight);
+
+      // Soft Real-Time Ground Shadow Receiver at y = 0
+      const shadowGround = new THREE.Mesh(
+        new THREE.PlaneGeometry(8, 8),
+        new THREE.ShadowMaterial({ opacity: 0.38 }),
+      );
+      shadowGround.rotation.x = -Math.PI / 2;
+      shadowGround.position.y = 0;
+      shadowGround.receiveShadow = true;
+      scene.add(shadowGround);
+
+      const manPivot = new THREE.Group();
+      scene.add(manPivot);
+
+      let modelLoaded = false;
+      let headBone = null;
+      let neckBone = null;
+      const headRestQuat = new THREE.Quaternion();
+      const neckRestQuat = new THREE.Quaternion();
+
+      let pointerNX = 0;
+      let pointerNY = 0;
+      let lastPointerMove = 0;
+      let smoothGazeX = 0;
+      let smoothGazeY = 0;
+
+      const tmpEuler = new THREE.Euler(0, 0, 0, "YXZ");
+      const tmpQuat = new THREE.Quaternion();
+
+      function findBone(root, patterns) {
+        let found = null;
+        root.traverse((obj) => {
+          if (found || !obj.isBone) return;
+          const n = (obj.name || "").toLowerCase();
+          if (patterns.some((p) => n.includes(p))) found = obj;
+        });
+        return found;
+      }
+
+      const loader = new GLTFLoader();
+      loader.load(
+        "assets/hero/ole-man-rigged.glb",
+        (gltf) => {
+          const model = gltf.scene;
+
+          // Keep body 100% still in its upright natural standing pose (no body/idle animation)
+          headBone = findBone(model, ["head"]);
+          neckBone = findBone(model, ["neck"]);
+
+          // Capture clean upright rest rotations (level chin slightly so he looks confident & straight ahead)
+          if (neckBone) neckRestQuat.copy(neckBone.quaternion);
+          if (headBone) {
+            headRestQuat.copy(headBone.quaternion);
+            tmpEuler.set(-0.08, 0, 0, "YXZ");
+            tmpQuat.setFromEuler(tmpEuler);
+            headRestQuat.multiply(tmpQuat);
+            headBone.quaternion.copy(headRestQuat);
+          }
+
+          model.updateMatrixWorld(true);
+          const box = new THREE.Box3().setFromObject(model);
+          const size = new THREE.Vector3();
+          const center = new THREE.Vector3();
+          box.getSize(size);
+          box.getCenter(center);
+
+          // Normalize height to 1.90 units, centered on X/Z with feet grounded at y = 0
+          const scale = size.y > 0 ? 1.9 / size.y : 1;
+          model.scale.setScalar(scale);
+          model.position.set(
+            -center.x * scale,
+            -box.min.y * scale,
+            -center.z * scale,
+          );
+
+          model.traverse((child) => {
+            if (child.isMesh) {
+              child.castShadow = true;
+              child.receiveShadow = true;
+              child.frustumCulled = false;
+              if (child.material) {
+                child.material.envMapIntensity = 0.85;
+              }
+            }
+          });
+
+          manPivot.add(model);
+          modelLoaded = true;
+          canvas.classList.add("on");
+          if (loadingWrap) loadingWrap.remove();
+        },
+        (xhr) => {
+          if (loadingText && xhr.total > 0) {
+            const pct = Math.min(100, Math.round((xhr.loaded / xhr.total) * 100));
+            loadingText.textContent = `Loading 3D Player… ${pct}%`;
+          }
+        },
+        (err) => {
+          console.error("Failed to load rigged 3D hero model:", err);
+          if (loadingText) {
+            loadingText.textContent = "Unable to load 3D player model.";
+          }
+        },
+      );
+
+      // Track mouse/pointer movement only — body stays completely still
+      window.addEventListener(
+        "pointermove",
+        (e) => {
+          const w = window.innerWidth || 1;
+          const h = window.innerHeight || 1;
+          pointerNX = (e.clientX / w) * 2 - 1;
+          pointerNY = (e.clientY / h) * 2 - 1;
+          lastPointerMove = performance.now();
+        },
+        { passive: true },
+      );
+
+      const clearPointer = () => {
+        lastPointerMove = 0;
+      };
+      document.documentElement.addEventListener("mouseleave", clearPointer);
+      window.addEventListener("blur", clearPointer);
+      window.addEventListener("resize", updateCameraLayout);
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!modelLoaded) return;
+
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const now = performance.now();
+        const p = window.__oleScrubProgress || 0;
+        const pointerActive = lastPointerMove > 0 && now - lastPointerMove < 2500;
+
+        // Only move the head/neck when mouse is moving; otherwise return smoothly to straight & still
+        let targetGX = 0;
+        let targetGY = 0;
+        if (pointerActive && !prefersReducedMotion) {
+          targetGX = Math.max(-1, Math.min(1, pointerNX * 1.1));
+          targetGY = Math.max(-1, Math.min(1, (pointerNY + 0.35) * 0.85));
+        }
+
+        const ease = 1 - Math.exp(-dt * 8.5);
+        smoothGazeX += (targetGX - smoothGazeX) * ease;
+        smoothGazeY += (targetGY - smoothGazeY) * ease;
+
+        const yaw = smoothGazeX * 0.85;
+        const pitch = smoothGazeY * 0.36;
+
+        if (neckBone) {
+          tmpEuler.set(pitch * 0.35, yaw * 0.35, 0, "YXZ");
+          tmpQuat.setFromEuler(tmpEuler);
+          neckBone.quaternion.copy(neckRestQuat).multiply(tmpQuat);
+        }
+        if (headBone) {
+          tmpEuler.set(pitch * 0.65, yaw * 0.65, 0, "YXZ");
+          tmpQuat.setFromEuler(tmpEuler);
+          headBone.quaternion.copy(headRestQuat).multiply(tmpQuat);
+        }
+
+        // Subtle cinematic camera push on scroll (body itself stays 100% still)
+        const baseZ = camera.userData.baseZ || 4.05;
+        camera.position.z = baseZ - p * 0.35;
+        camera.lookAt(0, 0.96, 0);
+
+        renderer.render(scene, camera);
+      }
+      animate();
     </script>
   </body>
 </html>
