@@ -1750,24 +1750,52 @@
       let modelLoaded = false;
       let headBone = null;
       let neckBone = null;
+      let chestBone = null;
+      let leftShoulderBone = null;
+      let rightShoulderBone = null;
+
       const headRestQuat = new THREE.Quaternion();
       const neckRestQuat = new THREE.Quaternion();
+      const chestRestQuat = new THREE.Quaternion();
+      const leftShoulderRestQuat = new THREE.Quaternion();
+      const rightShoulderRestQuat = new THREE.Quaternion();
 
       let pointerNX = 0;
       let pointerNY = 0;
       let lastPointerMove = 0;
-      let smoothGazeX = 0;
-      let smoothGazeY = 0;
+
+      // Cascaded per-joint smoothed gaze state for organic follow-through (Head leads -> Neck -> Chest)
+      let headGX = 0,
+        headGY = 0;
+      let neckGX = 0,
+        neckGY = 0;
+      let chestGX = 0,
+        chestGY = 0;
+
+      // Subtle organic idle micro-glance state (prevents frozen mannequin look)
+      let nextMicroGlance = 3.2;
+      let microGlanceTargetX = 0;
+      let microGlanceTargetY = 0;
+      let microGlanceX = 0;
+      let microGlanceY = 0;
 
       const tmpEuler = new THREE.Euler(0, 0, 0, "YXZ");
       const tmpQuat = new THREE.Quaternion();
 
-      function findBone(root, patterns) {
+      function findBone(root, exactOrPatterns) {
         let found = null;
         root.traverse((obj) => {
           if (found || !obj.isBone) return;
           const n = (obj.name || "").toLowerCase();
-          if (patterns.some((p) => n.includes(p))) found = obj;
+          if (exactOrPatterns.some((p) => n === p || n.endsWith(":" + p))) {
+            found = obj;
+          }
+        });
+        if (found) return found;
+        root.traverse((obj) => {
+          if (found || !obj.isBone) return;
+          const n = (obj.name || "").toLowerCase();
+          if (exactOrPatterns.some((p) => n.includes(p))) found = obj;
         });
         return found;
       }
@@ -1778,11 +1806,17 @@
         (gltf) => {
           const model = gltf.scene;
 
-          // Keep body 100% still in its upright natural standing pose (no body/idle animation)
+          // Locate full upper-body bone chain: Spine2 (chest) -> Neck -> Head + Shoulders
           headBone = findBone(model, ["head"]);
           neckBone = findBone(model, ["neck"]);
+          chestBone = findBone(model, ["spine2", "upperchest", "chest"]);
+          leftShoulderBone = findBone(model, ["leftshoulder"]);
+          rightShoulderBone = findBone(model, ["rightshoulder"]);
 
           // Capture clean upright rest rotations (level chin slightly so he looks confident & straight ahead)
+          if (chestBone) chestRestQuat.copy(chestBone.quaternion);
+          if (leftShoulderBone) leftShoulderRestQuat.copy(leftShoulderBone.quaternion);
+          if (rightShoulderBone) rightShoulderRestQuat.copy(rightShoulderBone.quaternion);
           if (neckBone) neckRestQuat.copy(neckBone.quaternion);
           if (headBone) {
             headRestQuat.copy(headBone.quaternion);
@@ -1838,7 +1872,7 @@
         },
       );
 
-      // Track mouse/pointer movement only — body stays completely still
+      // Track mouse/pointer movement smoothly across the upper-body chain
       window.addEventListener(
         "pointermove",
         (e) => {
@@ -1864,37 +1898,118 @@
         if (!modelLoaded) return;
 
         const dt = Math.min(clock.getDelta(), 0.05);
+        const elapsed = clock.elapsedTime;
         const now = performance.now();
         const p = window.__oleScrubProgress || 0;
-        const pointerActive = lastPointerMove > 0 && now - lastPointerMove < 2500;
+        const pointerActive = lastPointerMove > 0 && now - lastPointerMove < 2800;
 
-        // Only move the head/neck when mouse is moving; otherwise return smoothly to straight & still
+        // 1) Target gaze from cursor (or gentle natural micro-glances when idle)
         let targetGX = 0;
         let targetGY = 0;
+
         if (pointerActive && !prefersReducedMotion) {
           targetGX = Math.max(-1, Math.min(1, pointerNX * 1.1));
           targetGY = Math.max(-1, Math.min(1, (pointerNY + 0.35) * 0.85));
+          microGlanceTargetX = 0;
+          microGlanceTargetY = 0;
+        } else if (!prefersReducedMotion) {
+          // Subtle natural micro-glances every 3.5 - 6.5s so he feels alive when idle
+          if (elapsed >= nextMicroGlance) {
+            nextMicroGlance = elapsed + 3.5 + Math.random() * 3.0;
+            if (Math.abs(microGlanceTargetX) > 0.04) {
+              // Return to center gaze
+              microGlanceTargetX = 0;
+              microGlanceTargetY = 0;
+            } else {
+              microGlanceTargetX = (Math.random() - 0.5) * 0.24;
+              microGlanceTargetY = (Math.random() - 0.5) * 0.08;
+            }
+          }
+          const idleDriftX = Math.sin(elapsed * 0.45) * 0.025 + Math.sin(elapsed * 1.13) * 0.01;
+          const idleDriftY = Math.cos(elapsed * 0.38) * 0.014;
+          const mgEase = 1 - Math.exp(-dt * 2.2);
+          microGlanceX += (microGlanceTargetX - microGlanceX) * mgEase;
+          microGlanceY += (microGlanceTargetY - microGlanceY) * mgEase;
+          targetGX = microGlanceX + idleDriftX;
+          targetGY = microGlanceY + idleDriftY;
         }
 
-        const ease = 1 - Math.exp(-dt * 8.5);
-        smoothGazeX += (targetGX - smoothGazeX) * ease;
-        smoothGazeY += (targetGY - smoothGazeY) * ease;
+        // 2) Cascaded damping across Spine2 (chest) -> Neck -> Head for natural weight & follow-through
+        const headEase = 1 - Math.exp(-dt * 9.5);
+        const neckEase = 1 - Math.exp(-dt * 6.5);
+        const chestEase = 1 - Math.exp(-dt * 4.0);
 
-        const yaw = smoothGazeX * 0.85;
-        const pitch = smoothGazeY * 0.36;
+        headGX += (targetGX - headGX) * headEase;
+        headGY += (targetGY - headGY) * headEase;
+        neckGX += (targetGX - neckGX) * neckEase;
+        neckGY += (targetGY - neckGY) * neckEase;
+        chestGX += (targetGX - chestGX) * chestEase;
+        chestGY += (targetGY - chestGY) * chestEase;
 
+        const maxYaw = 0.88; // ~50 deg total distributed across chest + neck + head
+        const maxPitch = 0.38; // ~22 deg total distributed vertically
+
+        // 3) Subtle healthy resting breath (~14 breaths/min, zero slouching)
+        const breath = prefersReducedMotion
+          ? 0
+          : (Math.sin(elapsed * 1.48) * 0.5 + 0.5);
+        const breathPitch = -breath * 0.016; // slight upright chest lift on inhale
+
+        // Upper Chest (Spine2): ~15% yaw, ~12% pitch + subtle breathing expansion
+        if (chestBone) {
+          tmpEuler.set(
+            chestGY * maxPitch * 0.12 + breathPitch,
+            chestGX * maxYaw * 0.15,
+            -chestGX * 0.02,
+            "YXZ",
+          );
+          tmpQuat.setFromEuler(tmpEuler);
+          chestBone.quaternion.copy(chestRestQuat).multiply(tmpQuat);
+          if (!prefersReducedMotion) {
+            chestBone.scale.set(
+              1 + breath * 0.008,
+              1 + breath * 0.004,
+              1 + breath * 0.012,
+            );
+          }
+        }
+
+        // Subtle accompanying shoulder lift on inhale
+        if (!prefersReducedMotion && leftShoulderBone && rightShoulderBone) {
+          tmpEuler.set(0, 0, -breath * 0.014, "YXZ");
+          tmpQuat.setFromEuler(tmpEuler);
+          leftShoulderBone.quaternion.copy(leftShoulderRestQuat).multiply(tmpQuat);
+
+          tmpEuler.set(0, 0, breath * 0.014, "YXZ");
+          tmpQuat.setFromEuler(tmpEuler);
+          rightShoulderBone.quaternion.copy(rightShoulderRestQuat).multiply(tmpQuat);
+        }
+
+        // Neck: ~25% yaw, ~28% pitch (smoothly bridges chest & head)
         if (neckBone) {
-          tmpEuler.set(pitch * 0.35, yaw * 0.35, 0, "YXZ");
+          tmpEuler.set(
+            neckGY * maxPitch * 0.28 - breathPitch * 0.4,
+            neckGX * maxYaw * 0.25,
+            -neckGX * 0.03,
+            "YXZ",
+          );
           tmpQuat.setFromEuler(tmpEuler);
           neckBone.quaternion.copy(neckRestQuat).multiply(tmpQuat);
         }
+
+        // Head: ~60% yaw, ~60% pitch + subtle natural head tilt
         if (headBone) {
-          tmpEuler.set(pitch * 0.65, yaw * 0.65, 0, "YXZ");
+          tmpEuler.set(
+            headGY * maxPitch * 0.6 - breathPitch * 0.6,
+            headGX * maxYaw * 0.6,
+            -headGX * 0.06,
+            "YXZ",
+          );
           tmpQuat.setFromEuler(tmpEuler);
           headBone.quaternion.copy(headRestQuat).multiply(tmpQuat);
         }
 
-        // Subtle cinematic camera push on scroll (body itself stays 100% still)
+        // Subtle cinematic camera push on scroll
         const baseZ = camera.userData.baseZ || 4.05;
         camera.position.z = baseZ - p * 0.35;
         camera.lookAt(0, 0.96, 0);
