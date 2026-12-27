@@ -120,8 +120,19 @@
     </script>
 
     <!-- Preload Stadium Pitch & Ball Cursor for Instant First Paint -->
-    <link rel="preload" as="image" href="assets/hero/pitch-bg.webp" type="image/webp" fetchpriority="high" />
-    <link rel="preload" as="image" href="assets/brand/ole-ball-cursor.webp" type="image/webp" />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/hero/pitch-bg.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/brand/ole-ball-cursor.webp"
+      type="image/webp"
+    />
 
     <!-- Google Fonts: Oswald, Montserrat & Cairo (Arabic) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -416,9 +427,7 @@
         <div
           class="glass-panel rounded-full px-5 py-2.5 flex items-center gap-3 text-xs font-bold tracking-widest uppercase text-white/90"
         >
-          <span
-            class="w-2 h-2 rounded-full bg-ole-emerald animate-ping"
-          ></span>
+          <span class="w-2 h-2 rounded-full bg-ole-emerald animate-ping"></span>
           <span id="hero-loading-text">Loading 3D Player…</span>
         </div>
       </div>
@@ -1613,8 +1622,8 @@
 
             const overInteractive = Boolean(
               e.target &&
-                e.target.closest &&
-                e.target.closest(interactiveSelector),
+              e.target.closest &&
+              e.target.closest(interactiveSelector),
             );
             ballCursor.classList.toggle("is-hover", overInteractive);
           }
@@ -1708,7 +1717,7 @@
       }
       updateCameraLayout();
 
-      // Healthy Warm Stadium Sunlight + Front Eye-Level Fill + Turf Bounce
+      // Exact Stadium Lighting matching ole-website-zeta.vercel.app (fb66f69)
       const hemiLight = new THREE.HemisphereLight(0xf2f6ff, 0x3b582c, 1.45);
       scene.add(hemiLight);
 
@@ -1725,7 +1734,6 @@
       sunKey.shadow.bias = -0.0005;
       scene.add(sunKey);
 
-      // Soft warm front eye-level fill so eyes & cheeks look healthy and natural (no dark eye-socket shadows)
       const frontFill = new THREE.DirectionalLight(0xffe8d2, 1.35);
       frontFill.position.set(-1.2, 1.85, 5.0);
       scene.add(frontFill);
@@ -1753,18 +1761,24 @@
       let chestBone = null;
       let leftShoulderBone = null;
       let rightShoulderBone = null;
+      let leftEyeBone = null;
+      let rightEyeBone = null;
 
       const headRestQuat = new THREE.Quaternion();
       const neckRestQuat = new THREE.Quaternion();
       const chestRestQuat = new THREE.Quaternion();
       const leftShoulderRestQuat = new THREE.Quaternion();
       const rightShoulderRestQuat = new THREE.Quaternion();
+      const leftEyeRestQuat = new THREE.Quaternion();
+      const rightEyeRestQuat = new THREE.Quaternion();
 
       let pointerNX = 0;
       let pointerNY = 0;
       let lastPointerMove = 0;
 
-      // Cascaded per-joint smoothed gaze state for organic follow-through (Head leads -> Neck -> Chest)
+      // Cascaded per-joint smoothed gaze state (Eyes lead -> Head -> Neck -> Chest)
+      let eyeGX = 0,
+        eyeGY = 0;
       let headGX = 0,
         headGY = 0;
       let neckGX = 0,
@@ -1802,22 +1816,29 @@
 
       const loader = new GLTFLoader();
       loader.load(
-        "assets/hero/ole-man-rigged.glb",
+        "assets/hero/old_man_1.glb",
         (gltf) => {
           const model = gltf.scene;
 
-          // Locate full upper-body bone chain: Spine2 (chest) -> Neck -> Head + Shoulders
+          // Locate full upper-body bone chain + model's own eye.L / eye.R eyeball bones
+          // (Note: Three.js GLTFLoader strips dots from node names, so "eye.L" becomes "eyeL"!)
           headBone = findBone(model, ["head"]);
           neckBone = findBone(model, ["neck"]);
           chestBone = findBone(model, ["spine2", "upperchest", "chest"]);
           leftShoulderBone = findBone(model, ["leftshoulder"]);
           rightShoulderBone = findBone(model, ["rightshoulder"]);
+          leftEyeBone = findBone(model, ["eye.l", "eyel", "eye_l", "lefteye"]);
+          rightEyeBone = findBone(model, ["eye.r", "eyer", "eye_r", "righteye"]);
 
           // Capture clean upright rest rotations (level chin slightly so he looks confident & straight ahead)
           if (chestBone) chestRestQuat.copy(chestBone.quaternion);
-          if (leftShoulderBone) leftShoulderRestQuat.copy(leftShoulderBone.quaternion);
-          if (rightShoulderBone) rightShoulderRestQuat.copy(rightShoulderBone.quaternion);
+          if (leftShoulderBone)
+            leftShoulderRestQuat.copy(leftShoulderBone.quaternion);
+          if (rightShoulderBone)
+            rightShoulderRestQuat.copy(rightShoulderBone.quaternion);
           if (neckBone) neckRestQuat.copy(neckBone.quaternion);
+          if (leftEyeBone) leftEyeRestQuat.copy(leftEyeBone.quaternion);
+          if (rightEyeBone) rightEyeRestQuat.copy(rightEyeBone.quaternion);
           if (headBone) {
             headRestQuat.copy(headBone.quaternion);
             tmpEuler.set(-0.08, 0, 0, "YXZ");
@@ -1844,11 +1865,24 @@
 
           model.traverse((child) => {
             if (child.isMesh) {
-              child.castShadow = true;
-              child.receiveShadow = true;
+              const matName = (child.material?.name || "").toLowerCase();
+              const isEyeMesh =
+                matName.includes("eye") || /^eye[._]?[lr]$/i.test(child.name || "");
+              child.castShadow = !isEyeMesh;
+              child.receiveShadow = !isEyeMesh;
               child.frustumCulled = false;
               if (child.material) {
-                child.material.envMapIntensity = 0.85;
+                if (isEyeMesh) {
+                  // Keep the model's original pupil texture, just clear accidental body normal/roughness maps
+                  child.material.normalMap = null;
+                  child.material.roughnessMap = null;
+                  child.material.metalnessMap = null;
+                  child.material.roughness = 0.35;
+                  child.material.metalness = 0.0;
+                  child.material.needsUpdate = true;
+                } else {
+                  child.material.envMapIntensity = 0.85;
+                }
               }
             }
           });
@@ -1860,7 +1894,10 @@
         },
         (xhr) => {
           if (loadingText && xhr.total > 0) {
-            const pct = Math.min(100, Math.round((xhr.loaded / xhr.total) * 100));
+            const pct = Math.min(
+              100,
+              Math.round((xhr.loaded / xhr.total) * 100),
+            );
             loadingText.textContent = `Loading 3D Player… ${pct}%`;
           }
         },
@@ -1901,7 +1938,8 @@
         const elapsed = clock.elapsedTime;
         const now = performance.now();
         const p = window.__oleScrubProgress || 0;
-        const pointerActive = lastPointerMove > 0 && now - lastPointerMove < 2800;
+        const pointerActive =
+          lastPointerMove > 0 && now - lastPointerMove < 2800;
 
         // 1) Target gaze from cursor (or gentle natural micro-glances when idle)
         let targetGX = 0;
@@ -1925,7 +1963,8 @@
               microGlanceTargetY = (Math.random() - 0.5) * 0.08;
             }
           }
-          const idleDriftX = Math.sin(elapsed * 0.45) * 0.025 + Math.sin(elapsed * 1.13) * 0.01;
+          const idleDriftX =
+            Math.sin(elapsed * 0.45) * 0.025 + Math.sin(elapsed * 1.13) * 0.01;
           const idleDriftY = Math.cos(elapsed * 0.38) * 0.014;
           const mgEase = 1 - Math.exp(-dt * 2.2);
           microGlanceX += (microGlanceTargetX - microGlanceX) * mgEase;
@@ -1934,25 +1973,34 @@
           targetGY = microGlanceY + idleDriftY;
         }
 
-        // 2) Cascaded damping across Spine2 (chest) -> Neck -> Head for natural weight & follow-through
-        const headEase = 1 - Math.exp(-dt * 9.5);
-        const neckEase = 1 - Math.exp(-dt * 6.5);
-        const chestEase = 1 - Math.exp(-dt * 4.0);
+        // 2) Cascaded damping: Eyes dart FIRST (24) -> Head follows smoothly (6.5) -> Neck (4.8) -> Chest (3.2)
+        const eyeEase = 1 - Math.exp(-dt * 24.0);
+        const headEase = 1 - Math.exp(-dt * 6.5);
+        const neckEase = 1 - Math.exp(-dt * 4.8);
+        const chestEase = 1 - Math.exp(-dt * 3.2);
 
-        headGX += (targetGX - headGX) * headEase;
-        headGY += (targetGY - headGY) * headEase;
-        neckGX += (targetGX - neckGX) * neckEase;
-        neckGY += (targetGY - neckGY) * neckEase;
-        chestGX += (targetGX - chestGX) * chestEase;
-        chestGY += (targetGY - chestGY) * chestEase;
+        // Near center, eyes do most of the tracking; farther out, Head -> Neck -> Chest follow smoothly
+        const headTargetX =
+          Math.sign(targetGX) * Math.pow(Math.abs(targetGX), 1.3);
+        const headTargetY =
+          Math.sign(targetGY) * Math.pow(Math.abs(targetGY), 1.2);
 
-        const maxYaw = 0.88; // ~50 deg total distributed across chest + neck + head
-        const maxPitch = 0.38; // ~22 deg total distributed vertically
+        eyeGX += (targetGX - eyeGX) * eyeEase;
+        eyeGY += (targetGY - eyeGY) * eyeEase;
+        headGX += (headTargetX - headGX) * headEase;
+        headGY += (headTargetY - headGY) * headEase;
+        neckGX += (headTargetX - neckGX) * neckEase;
+        neckGY += (headTargetY - neckGY) * neckEase;
+        chestGX += (headTargetX - chestGX) * chestEase;
+        chestGY += (headTargetY - chestGY) * chestEase;
+
+        const maxYaw = 0.68; // ~39 deg total distributed across chest + neck + head (leaving room for unmistakable eye tracking!)
+        const maxPitch = 0.3;
 
         // 3) Subtle healthy resting breath (~14 breaths/min, zero slouching)
         const breath = prefersReducedMotion
           ? 0
-          : (Math.sin(elapsed * 1.48) * 0.5 + 0.5);
+          : Math.sin(elapsed * 1.48) * 0.5 + 0.5;
         const breathPitch = -breath * 0.016; // slight upright chest lift on inhale
 
         // Upper Chest (Spine2): ~15% yaw, ~12% pitch + subtle breathing expansion
@@ -1978,11 +2026,15 @@
         if (!prefersReducedMotion && leftShoulderBone && rightShoulderBone) {
           tmpEuler.set(0, 0, -breath * 0.014, "YXZ");
           tmpQuat.setFromEuler(tmpEuler);
-          leftShoulderBone.quaternion.copy(leftShoulderRestQuat).multiply(tmpQuat);
+          leftShoulderBone.quaternion
+            .copy(leftShoulderRestQuat)
+            .multiply(tmpQuat);
 
           tmpEuler.set(0, 0, breath * 0.014, "YXZ");
           tmpQuat.setFromEuler(tmpEuler);
-          rightShoulderBone.quaternion.copy(rightShoulderRestQuat).multiply(tmpQuat);
+          rightShoulderBone.quaternion
+            .copy(rightShoulderRestQuat)
+            .multiply(tmpQuat);
         }
 
         // Neck: ~25% yaw, ~28% pitch (smoothly bridges chest & head)
@@ -2007,6 +2059,22 @@
           );
           tmpQuat.setFromEuler(tmpEuler);
           headBone.quaternion.copy(headRestQuat).multiply(tmpQuat);
+        }
+
+        // Model's own 3D Eyeballs (eyeL & eyeR): pre-multiply in Head space so they visibly track the mouse!
+        if (leftEyeBone && rightEyeBone) {
+          const eyeYaw = Math.max(
+            -0.42,
+            Math.min(0.42, eyeGX * 0.36 + (eyeGX - headGX) * 0.32),
+          );
+          const eyePitch = Math.max(
+            -0.22,
+            Math.min(0.22, eyeGY * 0.18 + (eyeGY - headGY) * 0.16),
+          );
+          tmpEuler.set(eyePitch, eyeYaw, 0, "YXZ");
+          tmpQuat.setFromEuler(tmpEuler);
+          leftEyeBone.quaternion.copy(tmpQuat).multiply(leftEyeRestQuat);
+          rightEyeBone.quaternion.copy(tmpQuat).multiply(rightEyeRestQuat);
         }
 
         // Subtle cinematic camera push on scroll
