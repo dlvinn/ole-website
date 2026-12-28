@@ -1816,54 +1816,20 @@
 
       const loader = new GLTFLoader();
       loader.load(
-        "assets/hero/ole-mascot-rigged.glb",
+        "assets/hero/ole-faceted-rigged.glb",
         (gltf) => {
           const model = gltf.scene;
 
-          // Locate full upper-body bone chain + model's own eye.L / eye.R eyeball bones
-          // (Note: Three.js GLTFLoader strips dots from node names, so "eye.L" becomes "eyeL"!)
+          // Locate full upper-body bone chain (supports both Mixamo "Spine2" and Meshy "Spine02" naming)
           headBone = findBone(model, ["head"]);
           neckBone = findBone(model, ["neck"]);
-          chestBone = findBone(model, ["spine2", "upperchest", "chest"]);
+          chestBone = findBone(model, ["spine2", "spine02", "upperchest", "chest"]);
           leftShoulderBone = findBone(model, ["leftshoulder"]);
           rightShoulderBone = findBone(model, ["rightshoulder"]);
           leftEyeBone = findBone(model, ["eye.l", "eyel", "eye_l", "lefteye"]);
           rightEyeBone = findBone(model, ["eye.r", "eyer", "eye_r", "righteye"]);
 
-          // Helper: apply a world-space rotation delta cleanly to any bone regardless of Mixamo local axes
-          function rotateBoneInWorld(bone, rx, ry, rz) {
-            if (!bone || !bone.parent) return;
-            model.updateMatrixWorld(true);
-            const pWorld = new THREE.Quaternion();
-            bone.parent.getWorldQuaternion(pWorld);
-            const deltaWorld = new THREE.Quaternion().setFromEuler(
-              new THREE.Euler(rx, ry, rz, "XYZ"),
-            );
-            const deltaLocal = pWorld
-              .clone()
-              .invert()
-              .multiply(deltaWorld)
-              .multiply(pWorld);
-            bone.quaternion.premultiply(deltaLocal);
-            bone.updateMatrixWorld(true);
-          }
-
-          // Relax A-pose arms down naturally at his sides with slight elbow bend & relaxed hands
-          const leftArmBone = findBone(model, ["leftarm"]);
-          const rightArmBone = findBone(model, ["rightarm"]);
-          const leftForeArmBone = findBone(model, ["leftforearm"]);
-          const rightForeArmBone = findBone(model, ["rightforearm"]);
-          const leftHandBone = findBone(model, ["lefthand"]);
-          const rightHandBone = findBone(model, ["righthand"]);
-
-          rotateBoneInWorld(leftArmBone, -0.04, 0, -0.58);
-          rotateBoneInWorld(rightArmBone, -0.04, 0, 0.58);
-          rotateBoneInWorld(leftForeArmBone, -0.14, 0, 0.08);
-          rotateBoneInWorld(rightForeArmBone, -0.14, 0, -0.08);
-          rotateBoneInWorld(leftHandBone, 0, -0.18, 0.06);
-          rotateBoneInWorld(rightHandBone, 0, 0.18, -0.06);
-
-          // Capture clean upright rest rotations (level chin slightly so he looks confident & straight ahead)
+          // Capture clean upright rest rotations (arms are already posed naturally at his sides)
           if (chestBone) chestRestQuat.copy(chestBone.quaternion);
           if (leftShoulderBone)
             leftShoulderRestQuat.copy(leftShoulderBone.quaternion);
@@ -1872,13 +1838,7 @@
           if (neckBone) neckRestQuat.copy(neckBone.quaternion);
           if (leftEyeBone) leftEyeRestQuat.copy(leftEyeBone.quaternion);
           if (rightEyeBone) rightEyeRestQuat.copy(rightEyeBone.quaternion);
-          if (headBone) {
-            headRestQuat.copy(headBone.quaternion);
-            tmpEuler.set(-0.06, 0, 0, "YXZ");
-            tmpQuat.setFromEuler(tmpEuler);
-            headRestQuat.multiply(tmpQuat);
-            headBone.quaternion.copy(headRestQuat);
-          }
+          if (headBone) headRestQuat.copy(headBone.quaternion);
 
           model.updateMatrixWorld(true);
           const box = new THREE.Box3().setFromObject(model);
@@ -2108,6 +2068,15 @@
           tmpQuat.setFromEuler(tmpEuler);
           leftEyeBone.quaternion.copy(tmpQuat).multiply(leftEyeRestQuat);
           rightEyeBone.quaternion.copy(tmpQuat).multiply(rightEyeRestQuat);
+        }
+
+        // Unrigged model fallback: smoothly rotate the character toward the cursor + subtle breathing lift
+        if (!headBone && !neckBone && !chestBone) {
+          manPivot.rotation.y = headGX * 0.45;
+          manPivot.rotation.x = headGY * 0.08;
+          if (!prefersReducedMotion) {
+            manPivot.position.y = Math.sin(elapsed * 1.48) * 0.008;
+          }
         }
 
         // Subtle cinematic camera push on scroll
