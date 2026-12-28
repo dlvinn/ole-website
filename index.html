@@ -1816,7 +1816,7 @@
 
       const loader = new GLTFLoader();
       loader.load(
-        "assets/hero/old_man_1.glb",
+        "assets/hero/ole-mascot-rigged.glb",
         (gltf) => {
           const model = gltf.scene;
 
@@ -1830,6 +1830,39 @@
           leftEyeBone = findBone(model, ["eye.l", "eyel", "eye_l", "lefteye"]);
           rightEyeBone = findBone(model, ["eye.r", "eyer", "eye_r", "righteye"]);
 
+          // Helper: apply a world-space rotation delta cleanly to any bone regardless of Mixamo local axes
+          function rotateBoneInWorld(bone, rx, ry, rz) {
+            if (!bone || !bone.parent) return;
+            model.updateMatrixWorld(true);
+            const pWorld = new THREE.Quaternion();
+            bone.parent.getWorldQuaternion(pWorld);
+            const deltaWorld = new THREE.Quaternion().setFromEuler(
+              new THREE.Euler(rx, ry, rz, "XYZ"),
+            );
+            const deltaLocal = pWorld
+              .clone()
+              .invert()
+              .multiply(deltaWorld)
+              .multiply(pWorld);
+            bone.quaternion.premultiply(deltaLocal);
+            bone.updateMatrixWorld(true);
+          }
+
+          // Relax A-pose arms down naturally at his sides with slight elbow bend & relaxed hands
+          const leftArmBone = findBone(model, ["leftarm"]);
+          const rightArmBone = findBone(model, ["rightarm"]);
+          const leftForeArmBone = findBone(model, ["leftforearm"]);
+          const rightForeArmBone = findBone(model, ["rightforearm"]);
+          const leftHandBone = findBone(model, ["lefthand"]);
+          const rightHandBone = findBone(model, ["righthand"]);
+
+          rotateBoneInWorld(leftArmBone, -0.04, 0, -0.58);
+          rotateBoneInWorld(rightArmBone, -0.04, 0, 0.58);
+          rotateBoneInWorld(leftForeArmBone, -0.14, 0, 0.08);
+          rotateBoneInWorld(rightForeArmBone, -0.14, 0, -0.08);
+          rotateBoneInWorld(leftHandBone, 0, -0.18, 0.06);
+          rotateBoneInWorld(rightHandBone, 0, 0.18, -0.06);
+
           // Capture clean upright rest rotations (level chin slightly so he looks confident & straight ahead)
           if (chestBone) chestRestQuat.copy(chestBone.quaternion);
           if (leftShoulderBone)
@@ -1841,7 +1874,7 @@
           if (rightEyeBone) rightEyeRestQuat.copy(rightEyeBone.quaternion);
           if (headBone) {
             headRestQuat.copy(headBone.quaternion);
-            tmpEuler.set(-0.08, 0, 0, "YXZ");
+            tmpEuler.set(-0.06, 0, 0, "YXZ");
             tmpQuat.setFromEuler(tmpEuler);
             headRestQuat.multiply(tmpQuat);
             headBone.quaternion.copy(headRestQuat);
